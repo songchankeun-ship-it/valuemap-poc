@@ -42,6 +42,13 @@ Add stable human notes below this managed block or in separate docs. The AI Dev 
 
 ## Manual Notes
 
+### 2026-12-02 - [codex] - Daum Webmaster ownership
+
+- Replaced the generated robots metadata route with a static text route at the same `/robots.txt` URL so the owner's Daum verification comment can be included verbatim.
+- Preserved every existing Allow/Disallow, Host, and Sitemap directive. The PIN itself is not stored.
+- Validation passed: Next production build (194 static pages), existing robots contract, byte-for-byte preservation of production crawler directives, and framework baseline freshness/build classification (3/3). Updated only the source-route inventory for the equivalent static text handler.
+- Deployment uses the existing main-to-Vercel workflow; verify the Daum line at the public `/robots.txt` after pushing.
+
 ### 2026-07-29 - [codex] - Measurable public launch preparation
 
 - Added a strict allow-list for `route_view_public.campaign`. Only the eight

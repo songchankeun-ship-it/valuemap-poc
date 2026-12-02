@@ -103,12 +103,11 @@
       }
     },
     "sourceRoutes": {
-      "count": 46,
+      "count": 47,
       "metadataRoutes": [
         "/compare/[pair]/opengraph-image",
         "/icon",
         "/manifest",
-        "/robots",
         "/sitemap",
         "/stock/[ticker]/opengraph-image",
         "/topics/[slug]/opengraph-image"
@@ -170,7 +169,8 @@
         "/api/report-data-issue",
         "/api/themes",
         "/api/waitlist",
-        "/auth/callback"
+        "/auth/callback",
+        "/robots.txt"
       ]
     }
   },
