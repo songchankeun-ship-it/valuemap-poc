@@ -12,17 +12,19 @@ import { COMPARE_QUERY_MAX, parseCompareQuery } from "@/lib/compareQuery";
 import { metricKeywords, stockDiscoveryKeywords, uniqueKeywords } from "@/lib/seoKeywords";
 import { curatedComparisonCards } from "@/lib/comparison";
 
-const compareDescription = "선택한 종목의 PER·PBR·ROE, 배당수익률, 추세, 밸류, 위험조정, 최근 공시 신호를 한눈에 비교합니다.";
+const compareTitle = "한국 주식 비교 | PER·PBR·ROE 나란히 보기 — 오른스코어";
+const compareDescription =
+  "종목명이나 코드로 한국 주식 2~4개를 골라 장마감 종가와 PER·PBR·ROE를 비교하세요. 삼성전자와 SK하이닉스 비교 예시도 볼 수 있습니다.";
 
 // 공시 페이지와 동일하게 최근 신호를 서버에서 추출(라이브 실패 시 샘플 fallback). 30분 캐시.
 export const revalidate = 1800;
 
 export const metadata = {
-  title: "종목 비교·PER PBR ROE 비교 — 오른스코어",
+  title: compareTitle,
   description: compareDescription,
   keywords: uniqueKeywords(["종목 비교", "주식 비교", "PER PBR ROE 비교"], metricKeywords, stockDiscoveryKeywords),
   openGraph: {
-    title: "종목 비교·PER PBR ROE 비교 — 오른스코어",
+    title: compareTitle,
     description: compareDescription,
     url: "/compare",
     siteName: "오른스코어",
@@ -33,7 +35,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "종목 비교·PER PBR ROE 비교 — 오른스코어",
+    title: compareTitle,
     description: compareDescription,
   },
   alternates: { canonical: "/compare" },
