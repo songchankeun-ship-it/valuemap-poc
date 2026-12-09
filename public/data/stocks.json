@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:25:46.100011",
+  "generatedAt": "2026-12-09T23:29:00.834083",
   "source": "FDR + Naver + yfinance",
   "count": 138,
   "stocks": [
@@ -14,8 +14,8 @@
         "밸류업"
       ],
       "market": "KOSPI",
-      "currentPrice": 186200,
-      "changePct": 0.05,
+      "currentPrice": 182400,
+      "changePct": -2.04,
       "volume": 34314920,
       "marketCap": 2060813209320000,
       "per": 36.84,
@@ -26,30 +26,30 @@
       "dividendYield": 0.41,
       "beta": 1.33,
       "peg": 0.21,
-      "momentum": 10.9,
+      "momentum": 9.4,
       "returns": {
-        "r1m": -0.43,
-        "r3m": -27.12,
-        "r6m": -43.4,
-        "r1y": 81.13
+        "r1m": -7.55,
+        "r3m": -32.44,
+        "r6m": -38.27,
+        "r1y": 76.23
       },
-      "volScore": 92.0,
+      "volScore": 91.3,
       "volStats": {
-        "annualReturn": 90.94,
-        "annualStd": 79.73,
-        "sharpe": 1.1,
+        "annualReturn": 88.22,
+        "annualStd": 79.77,
+        "sharpe": 1.06,
         "days": 253,
         "maxDrawdown": -53.96,
         "worstDay": -13.39
       },
-      "flow": 48.6,
+      "flow": 45.4,
       "flowStats": {
-        "recent5dAvg": 16897802,
-        "recent20dAvg": 17200141,
-        "ratio": 0.98
+        "recent5dAvg": 16025391,
+        "recent20dAvg": 17012038,
+        "ratio": 0.94
       },
       "value": 42.0,
-      "compositeScore": 48.4,
+      "compositeScore": 47.0,
       "valueNA": false
     },
     {
@@ -62,8 +62,8 @@
         "SK그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 1261000,
-      "changePct": 2.77,
+      "currentPrice": 1232000,
+      "changePct": -2.3,
       "volume": 3659482,
       "marketCap": 1630663011120000,
       "per": 6.4,
@@ -74,30 +74,30 @@
       "dividendYield": 0.13,
       "beta": 2.03,
       "peg": 3.34,
-      "momentum": 25.4,
+      "momentum": 16.7,
       "returns": {
-        "r1m": 13.09,
-        "r3m": -23.44,
-        "r6m": -39.08,
-        "r1y": 140.65
+        "r1m": 2.84,
+        "r3m": -30.9,
+        "r6m": -35.53,
+        "r1y": 126.47
       },
       "volScore": 95.7,
       "volStats": {
-        "annualReturn": 132.4,
-        "annualStd": 94.68,
-        "sharpe": 1.36,
+        "annualReturn": 126.28,
+        "annualStd": 94.66,
+        "sharpe": 1.3,
         "days": 253,
         "maxDrawdown": -65.26,
         "worstDay": -15.37
       },
-      "flow": 49.2,
+      "flow": 43.8,
       "flowStats": {
-        "recent5dAvg": 3862334,
-        "recent20dAvg": 3900643,
-        "ratio": 0.99
+        "recent5dAvg": 3535300,
+        "recent20dAvg": 3834530,
+        "ratio": 0.92
       },
       "value": 63.1,
-      "compositeScore": 58.4,
+      "compositeScore": 54.8,
       "valueNA": false
     },
     {
@@ -108,8 +108,8 @@
         "HBM/HBM3E"
       ],
       "market": "KOSPI",
-      "currentPrice": 170200,
-      "changePct": 1.61,
+      "currentPrice": 170600,
+      "changePct": 0.24,
       "volume": 2394664,
       "marketCap": 28974908800000,
       "per": 22.48,
@@ -120,30 +120,30 @@
       "dividendYield": 0.29,
       "beta": 2.27,
       "peg": 1.53,
-      "momentum": 20.3,
+      "momentum": 17.4,
       "returns": {
-        "r1m": 8.06,
-        "r3m": -26.0,
-        "r6m": -39.86,
-        "r1y": 32.45
+        "r1m": -0.64,
+        "r3m": -29.06,
+        "r6m": -32.7,
+        "r1y": 37.25
       },
       "volScore": 81.9,
       "volStats": {
-        "annualReturn": 82.26,
-        "annualStd": 106.75,
-        "sharpe": 0.74,
+        "annualReturn": 85.76,
+        "annualStd": 106.69,
+        "sharpe": 0.77,
         "days": 253,
         "maxDrawdown": -65.08,
         "worstDay": -14.43
       },
-      "flow": 45.6,
+      "flow": 45.3,
       "flowStats": {
-        "recent5dAvg": 617854,
-        "recent20dAvg": 653421,
-        "ratio": 0.95
+        "recent5dAvg": 601593,
+        "recent20dAvg": 639169,
+        "ratio": 0.94
       },
       "value": 27.4,
-      "compositeScore": 43.8,
+      "compositeScore": 43.0,
       "valueNA": false
     },
     {
@@ -155,8 +155,8 @@
         "DB그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 77600,
-      "changePct": 3.19,
+      "currentPrice": 76600,
+      "changePct": -1.29,
       "volume": 795273,
       "marketCap": 7709012993600,
       "per": 9.87,
@@ -167,30 +167,30 @@
       "dividendYield": 0.48,
       "beta": 2.19,
       "peg": null,
-      "momentum": 12.3,
+      "momentum": 6.5,
       "returns": {
-        "r1m": -4.2,
-        "r3m": -13.68,
-        "r6m": -55.35,
-        "r1y": 25.36
+        "r1m": -11.55,
+        "r3m": -24.01,
+        "r6m": -51.76,
+        "r1y": 20.44
       },
-      "volScore": 78.3,
+      "volScore": 76.8,
       "volStats": {
-        "annualReturn": 69.15,
-        "annualStd": 96.74,
-        "sharpe": 0.68,
+        "annualReturn": 65.12,
+        "annualStd": 96.72,
+        "sharpe": 0.64,
         "days": 253,
         "maxDrawdown": -71.16,
         "worstDay": -17.49
       },
-      "flow": 22.6,
+      "flow": 20.6,
       "flowStats": {
-        "recent5dAvg": 302615,
-        "recent20dAvg": 460454,
-        "ratio": 0.66
+        "recent5dAvg": 281787,
+        "recent20dAvg": 445133,
+        "ratio": 0.63
       },
       "value": 64.6,
-      "compositeScore": 44.4,
+      "compositeScore": 42.1,
       "valueNA": false
     },
     {
@@ -200,8 +200,8 @@
         "반도체 후공정"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 53900,
-      "changePct": 2.28,
+      "currentPrice": 52000,
+      "changePct": -3.53,
       "volume": 1156169,
       "marketCap": 7590700260000,
       "per": 27.83,
@@ -212,30 +212,30 @@
       "dividendYield": 0.86,
       "beta": 0.32,
       "peg": null,
-      "momentum": 30.4,
+      "momentum": 23.9,
       "returns": {
-        "r1m": 17.56,
-        "r3m": -19.07,
-        "r6m": -42.72,
-        "r1y": -16.43
+        "r1m": 7.77,
+        "r3m": -23.98,
+        "r6m": -38.9,
+        "r1y": -19.75
       },
-      "volScore": 50.7,
+      "volScore": 45.7,
       "volStats": {
-        "annualReturn": 14.16,
-        "annualStd": 80.43,
-        "sharpe": 0.13,
+        "annualReturn": 10.17,
+        "annualStd": 80.51,
+        "sharpe": 0.08,
         "days": 253,
         "maxDrawdown": -64.61,
         "worstDay": -14.2
       },
-      "flow": 41.4,
+      "flow": 36.4,
       "flowStats": {
-        "recent5dAvg": 522818,
-        "recent20dAvg": 585789,
-        "ratio": 0.89
+        "recent5dAvg": 482762,
+        "recent20dAvg": 581931,
+        "ratio": 0.83
       },
       "value": 28.1,
-      "compositeScore": 37.7,
+      "compositeScore": 33.5,
       "valueNA": false
     },
     {
@@ -245,8 +245,8 @@
         "반도체 후공정"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 118400,
-      "changePct": 0.0,
+      "currentPrice": 114600,
+      "changePct": -3.21,
       "volume": 276417,
       "marketCap": 4546768941000,
       "per": 111.45,
@@ -257,30 +257,30 @@
       "dividendYield": 0,
       "beta": null,
       "peg": null,
-      "momentum": 5.8,
+      "momentum": 4.3,
       "returns": {
-        "r1m": -4.13,
-        "r3m": -34.95,
-        "r6m": -41.39,
-        "r1y": 13.52
+        "r1m": -13.25,
+        "r3m": -38.39,
+        "r6m": -34.48,
+        "r1y": 11.26
       },
-      "volScore": 73.2,
+      "volScore": 71.7,
       "volStats": {
-        "annualReturn": 60.91,
-        "annualStd": 98.73,
-        "sharpe": 0.58,
+        "annualReturn": 58.95,
+        "annualStd": 98.78,
+        "sharpe": 0.56,
         "days": 253,
         "maxDrawdown": -60.7,
         "worstDay": -18.46
       },
-      "flow": 53.9,
+      "flow": 54.3,
       "flowStats": {
-        "recent5dAvg": 189479,
-        "recent20dAvg": 164086,
-        "ratio": 1.15
+        "recent5dAvg": 190565,
+        "recent20dAvg": 162603,
+        "ratio": 1.17
       },
       "value": 17.5,
-      "compositeScore": 37.6,
+      "compositeScore": 37.0,
       "valueNA": false
     },
     {
@@ -291,8 +291,8 @@
         "원익그룹"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 72400,
-      "changePct": 2.7,
+      "currentPrice": 70400,
+      "changePct": -2.76,
       "volume": 1192341,
       "marketCap": 6243472207200,
       "per": 52.87,
@@ -303,30 +303,30 @@
       "dividendYield": 0.2,
       "beta": 1.59,
       "peg": null,
-      "momentum": 6.5,
+      "momentum": 12.3,
       "returns": {
-        "r1m": 9.53,
-        "r3m": -36.93,
-        "r6m": -45.44,
-        "r1y": 18.11
+        "r1m": 3.99,
+        "r3m": -40.14,
+        "r6m": -32.89,
+        "r1y": 16.75
       },
       "volScore": 79.7,
       "volStats": {
-        "annualReturn": 90.22,
-        "annualStd": 123.02,
+        "annualReturn": 89.09,
+        "annualStd": 123.05,
         "sharpe": 0.7,
         "days": 253,
         "maxDrawdown": -66.34,
         "worstDay": -20.95
       },
-      "flow": 33.9,
+      "flow": 30.2,
       "flowStats": {
-        "recent5dAvg": 614557,
-        "recent20dAvg": 769553,
-        "ratio": 0.8
+        "recent5dAvg": 544944,
+        "recent20dAvg": 723702,
+        "ratio": 0.75
       },
       "value": 31.4,
-      "compositeScore": 37.9,
+      "compositeScore": 38.4,
       "valueNA": false
     },
     {
@@ -336,8 +336,8 @@
         "반도체 후공정"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 44000,
-      "changePct": 0.92,
+      "currentPrice": 45750,
+      "changePct": 3.98,
       "volume": 799252,
       "marketCap": 532568026800,
       "per": 74.17,
@@ -348,30 +348,30 @@
       "dividendYield": 0,
       "beta": 2.23,
       "peg": null,
-      "momentum": 85.5,
+      "momentum": 90.6,
       "returns": {
-        "r1m": 14.43,
-        "r3m": 9.59,
-        "r6m": 13.4,
-        "r1y": 286.98
+        "r1m": 10.64,
+        "r3m": 12.68,
+        "r6m": 34.76,
+        "r1y": 290.36
       },
-      "volScore": 97.8,
+      "volScore": 98.6,
       "volStats": {
-        "annualReturn": 200.42,
-        "annualStd": 115.33,
+        "annualReturn": 201.32,
+        "annualStd": 115.35,
         "sharpe": 1.71,
         "days": 253,
         "maxDrawdown": -57.14,
         "worstDay": -19.45
       },
-      "flow": 36.5,
+      "flow": 29.1,
       "flowStats": {
-        "recent5dAvg": 414393,
-        "recent20dAvg": 498606,
-        "ratio": 0.83
+        "recent5dAvg": 358194,
+        "recent20dAvg": 484515,
+        "ratio": 0.74
       },
       "value": 17.2,
-      "compositeScore": 59.2,
+      "compositeScore": 58.9,
       "valueNA": false
     },
     {
@@ -382,8 +382,8 @@
         "반도체 기술(GAA)"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 41400,
-      "changePct": 1.6,
+      "currentPrice": 40150,
+      "changePct": -3.02,
       "volume": 4259435,
       "marketCap": 3888675000000,
       "per": 44.33,
@@ -394,30 +394,30 @@
       "dividendYield": 1.13,
       "beta": 1.6,
       "peg": null,
-      "momentum": 55.8,
+      "momentum": 40.6,
       "returns": {
-        "r1m": 22.3,
-        "r3m": -18.5,
-        "r6m": -17.69,
-        "r1y": 43.75
+        "r1m": 10.61,
+        "r3m": -24.67,
+        "r6m": -14.85,
+        "r1y": 39.41
       },
-      "volScore": 85.5,
+      "volScore": 84.1,
       "volStats": {
-        "annualReturn": 89.65,
-        "annualStd": 104.14,
-        "sharpe": 0.83,
+        "annualReturn": 86.63,
+        "annualStd": 104.19,
+        "sharpe": 0.8,
         "days": 253,
         "maxDrawdown": -65.81,
         "worstDay": -20.6
       },
-      "flow": 50.1,
+      "flow": 33.0,
       "flowStats": {
-        "recent5dAvg": 1960297,
-        "recent20dAvg": 1952099,
-        "ratio": 1.0
+        "recent5dAvg": 1511344,
+        "recent20dAvg": 1919917,
+        "ratio": 0.79
       },
       "value": 16.8,
-      "compositeScore": 52.0,
+      "compositeScore": 43.6,
       "valueNA": false
     },
     {
@@ -431,8 +431,8 @@
         "전고체 배터리"
       ],
       "market": "KOSPI",
-      "currentPrice": 324500,
-      "changePct": 6.57,
+      "currentPrice": 331500,
+      "changePct": 2.16,
       "volume": 707995,
       "marketCap": 99450000000000,
       "per": 80.86,
@@ -443,30 +443,30 @@
       "dividendYield": 0,
       "beta": 1.01,
       "peg": 7.45,
-      "momentum": 45.7,
+      "momentum": 50.7,
       "returns": {
-        "r1m": 2.04,
-        "r3m": -9.48,
-        "r6m": -21.62,
-        "r1y": -25.49
+        "r1m": 1.07,
+        "r3m": -8.55,
+        "r6m": -14.67,
+        "r1y": -24.32
       },
-      "volScore": 26.8,
+      "volScore": 27.5,
       "volStats": {
-        "annualReturn": -11.22,
-        "annualStd": 60.8,
-        "sharpe": -0.24,
+        "annualReturn": -9.64,
+        "annualStd": 60.84,
+        "sharpe": -0.22,
         "days": 253,
         "maxDrawdown": -39.53,
         "worstDay": -11.58
       },
       "flow": 10,
       "flowStats": {
-        "recent5dAvg": 306723,
-        "recent20dAvg": 671142,
-        "ratio": 0.46
+        "recent5dAvg": 321846,
+        "recent20dAvg": 675293,
+        "ratio": 0.48
       },
       "value": 17.9,
-      "compositeScore": 25.1,
+      "compositeScore": 26.5,
       "valueNA": false
     },
     {
@@ -479,8 +479,8 @@
         "전고체 배터리"
       ],
       "market": "KOSPI",
-      "currentPrice": 472500,
-      "changePct": 6.42,
+      "currentPrice": 461000,
+      "changePct": -2.43,
       "volume": 466380,
       "marketCap": 48512489060000,
       "per": 16.63,
@@ -491,30 +491,30 @@
       "dividendYield": 0.36,
       "beta": 1.62,
       "peg": 12.29,
-      "momentum": 57.2,
+      "momentum": 49.3,
       "returns": {
-        "r1m": 15.53,
-        "r3m": -13.78,
-        "r6m": -16.81,
-        "r1y": 55.17
+        "r1m": 2.67,
+        "r3m": -14.79,
+        "r6m": -8.35,
+        "r1y": 52.15
       },
-      "volScore": 86.2,
+      "volScore": 87.0,
       "volStats": {
-        "annualReturn": 75.71,
-        "annualStd": 79.99,
-        "sharpe": 0.9,
+        "annualReturn": 73.77,
+        "annualStd": 80.03,
+        "sharpe": 0.88,
         "days": 253,
         "maxDrawdown": -49.65,
         "worstDay": -13.97
       },
-      "flow": 41.1,
+      "flow": 41.4,
       "flowStats": {
-        "recent5dAvg": 490843,
-        "recent20dAvg": 552619,
+        "recent5dAvg": 484595,
+        "recent20dAvg": 543201,
         "ratio": 0.89
       },
       "value": 50.4,
-      "compositeScore": 58.7,
+      "compositeScore": 57.0,
       "valueNA": false
     },
     {
@@ -527,7 +527,7 @@
       ],
       "market": "KOSPI",
       "currentPrice": 99400,
-      "changePct": 2.16,
+      "changePct": 0.0,
       "volume": 410852,
       "marketCap": 19796081474800,
       "per": 53.47,
@@ -538,30 +538,30 @@
       "dividendYield": 1.84,
       "beta": 1.58,
       "peg": null,
-      "momentum": 24.6,
+      "momentum": 32.6,
       "returns": {
-        "r1m": -6.75,
-        "r3m": -28.13,
-        "r6m": -13.49,
-        "r1y": -15.19
+        "r1m": -9.22,
+        "r3m": -27.92,
+        "r6m": -4.97,
+        "r1y": -14.6
       },
-      "volScore": 42.8,
+      "volScore": 43.5,
       "volStats": {
-        "annualReturn": 5.92,
+        "annualReturn": 6.61,
         "annualStd": 67.0,
-        "sharpe": 0.04,
+        "sharpe": 0.05,
         "days": 253,
         "maxDrawdown": -45.21,
         "worstDay": -16.73
       },
-      "flow": 38.9,
+      "flow": 29.6,
       "flowStats": {
-        "recent5dAvg": 392322,
-        "recent20dAvg": 455774,
-        "ratio": 0.86
+        "recent5dAvg": 335021,
+        "recent20dAvg": 449354,
+        "ratio": 0.75
       },
       "value": 50.7,
-      "compositeScore": 39.2,
+      "compositeScore": 39.1,
       "valueNA": false
     },
     {
@@ -573,8 +573,8 @@
         "에코프로그룹"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 97000,
-      "changePct": 10.48,
+      "currentPrice": 96900,
+      "changePct": -0.1,
       "volume": 656104,
       "marketCap": 19253029411200,
       "per": 364.17,
@@ -585,30 +585,30 @@
       "dividendYield": 0.05,
       "beta": 0.93,
       "peg": null,
-      "momentum": 49.3,
+      "momentum": 46.4,
       "returns": {
-        "r1m": 27.97,
-        "r3m": -8.49,
-        "r6m": -45.28,
-        "r1y": -34.3
+        "r1m": 19.33,
+        "r3m": -9.18,
+        "r6m": -38.35,
+        "r1y": -33.03
       },
-      "volScore": 34.8,
+      "volScore": 36.2,
       "volStats": {
-        "annualReturn": -5.67,
-        "annualStd": 85.62,
-        "sharpe": -0.11,
+        "annualReturn": -3.77,
+        "annualStd": 85.6,
+        "sharpe": -0.08,
         "days": 253,
         "maxDrawdown": -68.69,
         "worstDay": -16.99
       },
-      "flow": 44.4,
+      "flow": 49.4,
       "flowStats": {
-        "recent5dAvg": 379864,
-        "recent20dAvg": 408366,
-        "ratio": 0.93
+        "recent5dAvg": 391009,
+        "recent20dAvg": 393795,
+        "ratio": 0.99
       },
       "value": 4.4,
-      "compositeScore": 33.2,
+      "compositeScore": 34.1,
       "valueNA": false
     },
     {
@@ -619,8 +619,8 @@
         "에코프로그룹"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 74900,
-      "changePct": 7.46,
+      "currentPrice": 73700,
+      "changePct": -1.6,
       "volume": 1370132,
       "marketCap": 17569434068800,
       "per": 336.78,
@@ -631,30 +631,30 @@
       "dividendYield": 0,
       "beta": null,
       "peg": null,
-      "momentum": 50.7,
+      "momentum": 45.7,
       "returns": {
-        "r1m": 24.63,
-        "r3m": -9.1,
-        "r6m": -36.79,
-        "r1y": -10.3
+        "r1m": 12.52,
+        "r3m": -10.67,
+        "r6m": -29.94,
+        "r1y": -10.01
       },
       "volScore": 61.6,
       "volStats": {
-        "annualReturn": 32.08,
-        "annualStd": 94.04,
-        "sharpe": 0.3,
+        "annualReturn": 32.4,
+        "annualStd": 94.03,
+        "sharpe": 0.31,
         "days": 253,
         "maxDrawdown": -67.51,
         "worstDay": -18.41
       },
-      "flow": 39.6,
+      "flow": 42.9,
       "flowStats": {
-        "recent5dAvg": 635719,
-        "recent20dAvg": 731105,
-        "ratio": 0.87
+        "recent5dAvg": 636933,
+        "recent20dAvg": 699081,
+        "ratio": 0.91
       },
       "value": 6.9,
-      "compositeScore": 39.7,
+      "compositeScore": 39.3,
       "valueNA": false
     },
     {
@@ -664,8 +664,8 @@
         "2차전지 소재부품"
       ],
       "market": "KOSPI",
-      "currentPrice": 76700,
-      "changePct": 8.79,
+      "currentPrice": 78400,
+      "changePct": 2.22,
       "volume": 376950,
       "marketCap": 6076414147400,
       "per": 180.38,
@@ -676,30 +676,30 @@
       "dividendYield": 0,
       "beta": 0.86,
       "peg": null,
-      "momentum": 7.2,
+      "momentum": 14.5,
       "returns": {
-        "r1m": 9.73,
-        "r3m": -36.77,
-        "r6m": -45.18,
-        "r1y": -38.2
+        "r1m": 2.89,
+        "r3m": -31.53,
+        "r6m": -37.08,
+        "r1y": -38.02
       },
       "volScore": 34.1,
       "volStats": {
-        "annualReturn": -7.06,
-        "annualStd": 90.97,
-        "sharpe": -0.12,
+        "annualReturn": -6.78,
+        "annualStd": 90.98,
+        "sharpe": -0.11,
         "days": 253,
         "maxDrawdown": -69.2,
         "worstDay": -17.08
       },
-      "flow": 71.1,
+      "flow": 57.1,
       "flowStats": {
-        "recent5dAvg": 726231,
-        "recent20dAvg": 394172,
-        "ratio": 1.84
+        "recent5dAvg": 516572,
+        "recent20dAvg": 402776,
+        "ratio": 1.28
       },
       "value": 12.0,
-      "compositeScore": 31.1,
+      "compositeScore": 29.4,
       "valueNA": false
     },
     {
@@ -710,8 +710,8 @@
         "실리콘 음극재"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 73500,
-      "changePct": 3.38,
+      "currentPrice": 70000,
+      "changePct": -4.76,
       "volume": 68348,
       "marketCap": 764630318400,
       "per": 88.0,
@@ -722,30 +722,30 @@
       "dividendYield": 0.4,
       "beta": 0.8,
       "peg": null,
-      "momentum": 98.6,
+      "momentum": 94.9,
       "returns": {
-        "r1m": 22.91,
-        "r3m": 56.38,
-        "r6m": 26.94,
-        "r1y": 38.94
+        "r1m": 9.03,
+        "r3m": 47.99,
+        "r6m": 30.84,
+        "r1y": 31.33
       },
-      "volScore": 83.3,
+      "volScore": 79.7,
       "volStats": {
-        "annualReturn": 67.26,
-        "annualStd": 83.48,
-        "sharpe": 0.76,
+        "annualReturn": 61.74,
+        "annualStd": 83.62,
+        "sharpe": 0.7,
         "days": 253,
         "maxDrawdown": -60.19,
         "worstDay": -18.1
       },
-      "flow": 43.9,
+      "flow": 44.3,
       "flowStats": {
-        "recent5dAvg": 198841,
-        "recent20dAvg": 215366,
-        "ratio": 0.92
+        "recent5dAvg": 183749,
+        "recent20dAvg": 197975,
+        "ratio": 0.93
       },
       "value": 16.1,
-      "compositeScore": 60.5,
+      "compositeScore": 58.8,
       "valueNA": false
     },
     {
@@ -755,8 +755,8 @@
         "2차전지 소재부품"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 7960,
-      "changePct": -3.52,
+      "currentPrice": 6780,
+      "changePct": -14.82,
       "volume": 149286,
       "marketCap": 777840251500,
       "per": 15519.0,
@@ -769,28 +769,28 @@
       "peg": null,
       "momentum": 0.0,
       "returns": {
-        "r1m": -46.58,
-        "r3m": -61.55,
-        "r6m": -75.92,
-        "r1y": -87.01
+        "r1m": -55.97,
+        "r3m": -68.09,
+        "r6m": -78.13,
+        "r1y": -89.62
       },
-      "volScore": 1.4,
+      "volScore": 0.7,
       "volStats": {
-        "annualReturn": -137.08,
-        "annualStd": 115.66,
-        "sharpe": -1.22,
+        "annualReturn": -158.43,
+        "annualStd": 116.32,
+        "sharpe": -1.39,
         "days": 253,
-        "maxDrawdown": -91.72,
+        "maxDrawdown": -92.94,
         "worstDay": -29.94
       },
-      "flow": 61.2,
+      "flow": 64.1,
       "flowStats": {
-        "recent5dAvg": 823884,
-        "recent20dAvg": 568228,
-        "ratio": 1.45
+        "recent5dAvg": 1003825,
+        "recent20dAvg": 641251,
+        "ratio": 1.57
       },
       "value": 7.3,
-      "compositeScore": 17.5,
+      "compositeScore": 18.0,
       "valueNA": false
     },
     {
@@ -801,8 +801,8 @@
         "삼성그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 1357000,
-      "changePct": 1.57,
+      "currentPrice": 1425000,
+      "changePct": 5.01,
       "volume": 69504,
       "marketCap": 62400201948000,
       "per": 92.82,
@@ -813,30 +813,30 @@
       "dividendYield": 0,
       "beta": 0.26,
       "peg": 2.06,
-      "momentum": 60.9,
+      "momentum": 68.8,
       "returns": {
-        "r1m": -10.55,
-        "r3m": -5.49,
-        "r6m": 2.05,
-        "r1y": -17.17
+        "r1m": -3.32,
+        "r3m": -2.04,
+        "r6m": 15.53,
+        "r1y": -12.75
       },
-      "volScore": 24.6,
+      "volScore": 29.7,
       "volStats": {
-        "annualReturn": -10.06,
-        "annualStd": 42.0,
-        "sharpe": -0.32,
+        "annualReturn": -4.74,
+        "annualStd": 42.3,
+        "sharpe": -0.19,
         "days": 253,
         "maxDrawdown": -39.53,
         "worstDay": -9.82
       },
-      "flow": 47.6,
+      "flow": 50.4,
       "flowStats": {
-        "recent5dAvg": 57590,
-        "recent20dAvg": 59359,
-        "ratio": 0.97
+        "recent5dAvg": 59636,
+        "recent20dAvg": 58792,
+        "ratio": 1.01
       },
       "value": 13.9,
-      "compositeScore": 36.8,
+      "compositeScore": 40.7,
       "valueNA": false
     },
     {
@@ -847,8 +847,8 @@
         "제약"
       ],
       "market": "KOSPI",
-      "currentPrice": 219500,
-      "changePct": 0.92,
+      "currentPrice": 222000,
+      "changePct": 1.14,
       "volume": 581517,
       "marketCap": 39129370414200,
       "per": 55.43,
@@ -859,30 +859,30 @@
       "dividendYield": 0.4,
       "beta": 0.35,
       "peg": 0.85,
-      "momentum": 90.6,
+      "momentum": 92.0,
       "returns": {
-        "r1m": 4.03,
-        "r3m": 16.69,
-        "r6m": 28.06,
-        "r1y": 22.88
+        "r1m": 8.56,
+        "r3m": 19.16,
+        "r6m": 39.27,
+        "r1y": 25.76
       },
-      "volScore": 74.6,
+      "volScore": 77.5,
       "volStats": {
-        "annualReturn": 29.21,
-        "annualStd": 41.58,
-        "sharpe": 0.62,
+        "annualReturn": 31.53,
+        "annualStd": 41.57,
+        "sharpe": 0.67,
         "days": 253,
         "maxDrawdown": -32.7,
         "worstDay": -12.27
       },
-      "flow": 45.8,
+      "flow": 41.6,
       "flowStats": {
-        "recent5dAvg": 480267,
-        "recent20dAvg": 506671,
-        "ratio": 0.95
+        "recent5dAvg": 434669,
+        "recent20dAvg": 485723,
+        "ratio": 0.89
       },
       "value": 25.5,
-      "compositeScore": 59.1,
+      "compositeScore": 59.2,
       "valueNA": false
     },
     {
@@ -893,8 +893,8 @@
         "바이오AI(신약개발)"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 182700,
-      "changePct": 1.44,
+      "currentPrice": 179100,
+      "changePct": -1.97,
       "volume": 393265,
       "marketCap": 18567667849500,
       "per": 264.19,
@@ -907,25 +907,25 @@
       "peg": null,
       "momentum": 18.1,
       "returns": {
-        "r1m": 9.47,
-        "r3m": -36.67,
-        "r6m": -28.59,
-        "r1y": -54.16
+        "r1m": 2.4,
+        "r3m": -37.38,
+        "r6m": -19.6,
+        "r1y": -55.32
       },
-      "volScore": 13.0,
+      "volScore": 11.6,
       "volStats": {
-        "annualReturn": -48.77,
-        "annualStd": 75.93,
-        "sharpe": -0.69,
+        "annualReturn": -51.32,
+        "annualStd": 75.95,
+        "sharpe": -0.72,
         "days": 253,
         "maxDrawdown": -62.07,
         "worstDay": -22.35
       },
-      "flow": 28.0,
+      "flow": 29.4,
       "flowStats": {
-        "recent5dAvg": 340180,
-        "recent20dAvg": 468823,
-        "ratio": 0.73
+        "recent5dAvg": 340489,
+        "recent20dAvg": 458278,
+        "ratio": 0.74
       },
       "value": 5.1,
       "compositeScore": 16.0,
@@ -939,8 +939,8 @@
         "바이오AI(신약개발)"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 15650,
-      "changePct": -0.57,
+      "currentPrice": 15870,
+      "changePct": 1.41,
       "volume": 378931,
       "marketCap": 1132103719920,
       "per": 3830.0,
@@ -951,30 +951,30 @@
       "dividendYield": 0,
       "beta": 1.31,
       "peg": null,
-      "momentum": 94.9,
+      "momentum": 96.4,
       "returns": {
-        "r1m": -3.93,
-        "r3m": 73.89,
-        "r6m": 6.46,
-        "r1y": -5.68
+        "r1m": -5.42,
+        "r3m": 78.92,
+        "r6m": 9.68,
+        "r1y": -9.95
       },
-      "volScore": 63.0,
+      "volScore": 59.4,
       "volStats": {
-        "annualReturn": 30.42,
-        "annualStd": 86.07,
-        "sharpe": 0.31,
+        "annualReturn": 25.62,
+        "annualStd": 85.86,
+        "sharpe": 0.26,
         "days": 253,
         "maxDrawdown": -64.12,
         "worstDay": -18.04
       },
-      "flow": 22.5,
+      "flow": 20.7,
       "flowStats": {
-        "recent5dAvg": 1423632,
-        "recent20dAvg": 2171362,
-        "ratio": 0.66
+        "recent5dAvg": 1266441,
+        "recent20dAvg": 2000053,
+        "ratio": 0.63
       },
       "value": 4.7,
-      "compositeScore": 46.3,
+      "compositeScore": 45.3,
       "valueNA": false
     },
     {
@@ -985,8 +985,8 @@
         "미용기기"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 201000,
-      "changePct": 2.29,
+      "currentPrice": 210000,
+      "changePct": 4.48,
       "volume": 69435,
       "marketCap": 3106768332500,
       "per": 19.88,
@@ -997,30 +997,30 @@
       "dividendYield": 0,
       "beta": 0.54,
       "peg": null,
-      "momentum": 42.8,
+      "momentum": 52.9,
       "returns": {
-        "r1m": 6.69,
-        "r3m": -17.62,
-        "r6m": -18.29,
-        "r1y": -8.43
+        "r1m": 6.06,
+        "r3m": -13.58,
+        "r6m": -7.89,
+        "r1y": -4.55
       },
-      "volScore": 44.9,
+      "volScore": 50.0,
       "volStats": {
-        "annualReturn": 7.58,
-        "annualStd": 57.61,
-        "sharpe": 0.07,
+        "annualReturn": 11.83,
+        "annualStd": 57.78,
+        "sharpe": 0.14,
         "days": 253,
         "maxDrawdown": -43.84,
         "worstDay": -8.59
       },
-      "flow": 26.5,
+      "flow": 31.2,
       "flowStats": {
-        "recent5dAvg": 33762,
-        "recent20dAvg": 47835,
-        "ratio": 0.71
+        "recent5dAvg": 36021,
+        "recent20dAvg": 47109,
+        "ratio": 0.76
       },
       "value": 40.9,
-      "compositeScore": 38.8,
+      "compositeScore": 43.8,
       "valueNA": false
     },
     {
@@ -1031,8 +1031,8 @@
         "의료기기"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 22750,
-      "changePct": 0.89,
+      "currentPrice": 22300,
+      "changePct": -1.98,
       "volume": 240719,
       "marketCap": 2837751166500,
       "per": 32.94,
@@ -1043,30 +1043,30 @@
       "dividendYield": 2.34,
       "beta": 0.71,
       "peg": null,
-      "momentum": 4.3,
+      "momentum": 3.6,
       "returns": {
-        "r1m": -10.78,
-        "r3m": -28.46,
-        "r6m": -46.91,
-        "r1y": -56.25
+        "r1m": -13.57,
+        "r3m": -30.31,
+        "r6m": -46.9,
+        "r1y": -57.2
       },
       "volScore": 2.2,
       "volStats": {
-        "annualReturn": -64.74,
-        "annualStd": 59.79,
-        "sharpe": -1.14,
+        "annualReturn": -66.91,
+        "annualStd": 59.81,
+        "sharpe": -1.18,
         "days": 253,
         "maxDrawdown": -73.08,
         "worstDay": -11.9
       },
-      "flow": 10.6,
+      "flow": 10,
       "flowStats": {
-        "recent5dAvg": 185859,
-        "recent20dAvg": 366667,
-        "ratio": 0.51
+        "recent5dAvg": 156766,
+        "recent20dAvg": 360065,
+        "ratio": 0.44
       },
       "value": 23.7,
-      "compositeScore": 10.2,
+      "compositeScore": 9.9,
       "valueNA": false
     },
     {
@@ -1078,8 +1078,8 @@
         "K-콘텐츠"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 28450,
-      "changePct": -7.93,
+      "currentPrice": 28100,
+      "changePct": -1.23,
       "volume": 56947,
       "marketCap": 778515098200,
       "per": 51.46,
@@ -1092,28 +1092,28 @@
       "peg": null,
       "momentum": 93.5,
       "returns": {
-        "r1m": 15.89,
-        "r3m": 31.41,
-        "r6m": 13.35,
-        "r1y": -26.77
+        "r1m": 21.65,
+        "r3m": 29.49,
+        "r6m": 19.07,
+        "r1y": -27.3
       },
       "volScore": 23.2,
       "volStats": {
-        "annualReturn": -15.59,
-        "annualStd": 57.07,
-        "sharpe": -0.33,
+        "annualReturn": -16.31,
+        "annualStd": 57.08,
+        "sharpe": -0.35,
         "days": 253,
         "maxDrawdown": -60.6,
         "worstDay": -9.64
       },
-      "flow": 29.1,
+      "flow": 18.9,
       "flowStats": {
-        "recent5dAvg": 303565,
-        "recent20dAvg": 411180,
-        "ratio": 0.74
+        "recent5dAvg": 254816,
+        "recent20dAvg": 417227,
+        "ratio": 0.61
       },
       "value": 29.6,
-      "compositeScore": 43.8,
+      "compositeScore": 41.3,
       "valueNA": false
     },
     {
@@ -1124,8 +1124,8 @@
         "면역항암제"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 50200,
-      "changePct": 8.89,
+      "currentPrice": 47950,
+      "changePct": -4.48,
       "volume": 309162,
       "marketCap": 5906677346500,
       "per": 1547.0,
@@ -1136,30 +1136,30 @@
       "dividendYield": 0,
       "beta": 0.33,
       "peg": null,
-      "momentum": 33.3,
+      "momentum": 26.8,
       "returns": {
-        "r1m": 42.61,
-        "r3m": -29.69,
-        "r6m": -49.7,
-        "r1y": -71.05
+        "r1m": 29.25,
+        "r3m": -32.56,
+        "r6m": -45.88,
+        "r1y": -72.57
       },
-      "volScore": 5.1,
+      "volScore": 3.6,
       "volStats": {
-        "annualReturn": -83.05,
-        "annualStd": 90.77,
-        "sharpe": -0.95,
+        "annualReturn": -88.34,
+        "annualStd": 90.86,
+        "sharpe": -1.01,
         "days": 253,
         "maxDrawdown": -86.31,
         "worstDay": -19.47
       },
-      "flow": 59.9,
+      "flow": 62.1,
       "flowStats": {
-        "recent5dAvg": 759343,
-        "recent20dAvg": 544012,
-        "ratio": 1.4
+        "recent5dAvg": 814973,
+        "recent20dAvg": 549533,
+        "ratio": 1.48
       },
       "value": 3.3,
-      "compositeScore": 25.4,
+      "compositeScore": 24.0,
       "valueNA": false
     },
     {
@@ -1171,8 +1171,8 @@
         "전기차"
       ],
       "market": "KOSPI",
-      "currentPrice": 270000,
-      "changePct": 0.75,
+      "currentPrice": 273500,
+      "changePct": 1.3,
       "volume": 1061547,
       "marketCap": 143330436200000,
       "per": 4.67,
@@ -1183,30 +1183,30 @@
       "dividendYield": 1.37,
       "beta": 1.54,
       "peg": 4.13,
-      "momentum": 2.9,
+      "momentum": 5.1,
       "returns": {
-        "r1m": 0.75,
-        "r3m": -29.6,
-        "r6m": -61.43,
-        "r1y": 3.25
+        "r1m": -0.18,
+        "r3m": -30.41,
+        "r6m": -57.2,
+        "r1y": 4.59
       },
-      "volScore": 64.5,
+      "volScore": 65.2,
       "volStats": {
-        "annualReturn": 26.88,
-        "annualStd": 69.2,
-        "sharpe": 0.34,
+        "annualReturn": 28.18,
+        "annualStd": 69.21,
+        "sharpe": 0.36,
         "days": 253,
         "maxDrawdown": -66.87,
         "worstDay": -15.8
       },
-      "flow": 51.7,
+      "flow": 51.1,
       "flowStats": {
-        "recent5dAvg": 493752,
-        "recent20dAvg": 463081,
-        "ratio": 1.07
+        "recent5dAvg": 493311,
+        "recent20dAvg": 471883,
+        "ratio": 1.05
       },
       "value": 85.4,
-      "compositeScore": 51.1,
+      "compositeScore": 51.7,
       "valueNA": false
     },
     {
@@ -1218,8 +1218,8 @@
         "전기차"
       ],
       "market": "KOSPI",
-      "currentPrice": 100200,
-      "changePct": 0.0,
+      "currentPrice": 98200,
+      "changePct": -2.0,
       "volume": 1477504,
       "marketCap": 64105814271600,
       "per": 4.59,
@@ -1230,30 +1230,30 @@
       "dividendYield": 4.03,
       "beta": 0.99,
       "peg": 0.42,
-      "momentum": 23.2,
+      "momentum": 21.0,
       "returns": {
-        "r1m": 2.98,
-        "r3m": -20.79,
-        "r6m": -37.8,
-        "r1y": -11.48
+        "r1m": 2.29,
+        "r3m": -23.52,
+        "r6m": -35.14,
+        "r1y": -13.86
       },
-      "volScore": 39.9,
+      "volScore": 37.7,
       "volStats": {
-        "annualReturn": 4.26,
-        "annualStd": 57.21,
-        "sharpe": 0.01,
+        "annualReturn": 1.56,
+        "annualStd": 57.24,
+        "sharpe": -0.03,
         "days": 253,
         "maxDrawdown": -57.96,
         "worstDay": -14.04
       },
-      "flow": 48.1,
+      "flow": 47.6,
       "flowStats": {
-        "recent5dAvg": 974578,
-        "recent20dAvg": 998068,
-        "ratio": 0.98
+        "recent5dAvg": 983575,
+        "recent20dAvg": 1014101,
+        "ratio": 0.97
       },
       "value": 79.9,
-      "compositeScore": 47.8,
+      "compositeScore": 46.6,
       "valueNA": false
     },
     {
@@ -1265,8 +1265,8 @@
         "자율주행"
       ],
       "market": "KOSPI",
-      "currentPrice": 345000,
-      "changePct": 0.15,
+      "currentPrice": 378000,
+      "changePct": 9.57,
       "volume": 787100,
       "marketCap": 68140169833000,
       "per": 6.52,
@@ -1277,30 +1277,30 @@
       "dividendYield": 0.86,
       "beta": 0.95,
       "peg": 0.09,
-      "momentum": 15.2,
+      "momentum": 35.5,
       "returns": {
-        "r1m": 4.07,
-        "r3m": -18.25,
-        "r6m": -50.5,
-        "r1y": 15.77
+        "r1m": 8.62,
+        "r3m": -12.5,
+        "r6m": -38.24,
+        "r1y": 24.14
       },
-      "volScore": 68.8,
+      "volScore": 72.5,
       "volStats": {
-        "annualReturn": 40.39,
-        "annualStd": 72.67,
-        "sharpe": 0.51,
+        "annualReturn": 47.77,
+        "annualStd": 73.25,
+        "sharpe": 0.6,
         "days": 253,
         "maxDrawdown": -58.92,
         "worstDay": -14.83
       },
-      "flow": 50.0,
+      "flow": 56.7,
       "flowStats": {
-        "recent5dAvg": 243938,
-        "recent20dAvg": 243890,
-        "ratio": 1.0
+        "recent5dAvg": 345068,
+        "recent20dAvg": 271939,
+        "ratio": 1.27
       },
       "value": 83.6,
-      "compositeScore": 54.4,
+      "compositeScore": 62.1,
       "valueNA": false
     },
     {
@@ -1312,7 +1312,7 @@
       ],
       "market": "KOSPI",
       "currentPrice": 51800,
-      "changePct": 1.37,
+      "changePct": 0.0,
       "volume": 191239,
       "marketCap": 2205521231300,
       "per": 19.36,
@@ -1323,14 +1323,14 @@
       "dividendYield": 1.42,
       "beta": 1.03,
       "peg": null,
-      "momentum": 39.1,
+      "momentum": 42.0,
       "returns": {
-        "r1m": 8.37,
-        "r3m": -10.07,
-        "r6m": -35.25,
+        "r1m": 6.69,
+        "r3m": -11.45,
+        "r6m": -28.16,
         "r1y": -12.05
       },
-      "volScore": 43.5,
+      "volScore": 44.9,
       "volStats": {
         "annualReturn": 7.27,
         "annualStd": 63.43,
@@ -1339,14 +1339,14 @@
         "maxDrawdown": -53.75,
         "worstDay": -19.67
       },
-      "flow": 58.9,
+      "flow": 65.2,
       "flowStats": {
-        "recent5dAvg": 78003,
-        "recent20dAvg": 57441,
-        "ratio": 1.36
+        "recent5dAvg": 101768,
+        "recent20dAvg": 63237,
+        "ratio": 1.61
       },
       "value": 67.5,
-      "compositeScore": 52.2,
+      "compositeScore": 54.9,
       "valueNA": false
     },
     {
@@ -1357,8 +1357,8 @@
         "전기차"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 16640,
-      "changePct": 5.45,
+      "currentPrice": 16650,
+      "changePct": 0.06,
       "volume": 218938,
       "marketCap": 1114739939820,
       "per": 39.18,
@@ -1369,30 +1369,30 @@
       "dividendYield": 0,
       "beta": 1.71,
       "peg": null,
-      "momentum": 58.0,
+      "momentum": 51.4,
       "returns": {
-        "r1m": 2.78,
-        "r3m": -13.02,
-        "r6m": -5.08,
-        "r1y": -19.81
+        "r1m": -0.6,
+        "r3m": -19.37,
+        "r6m": 2.65,
+        "r1y": -20.71
       },
-      "volScore": 58.0,
+      "volScore": 55.8,
       "volStats": {
-        "annualReturn": 25.24,
+        "annualReturn": 24.1,
         "annualStd": 98.73,
-        "sharpe": 0.22,
+        "sharpe": 0.21,
         "days": 253,
         "maxDrawdown": -55.87,
         "worstDay": -16.88
       },
-      "flow": 10.5,
+      "flow": 10,
       "flowStats": {
-        "recent5dAvg": 300615,
-        "recent20dAvg": 593536,
-        "ratio": 0.51
+        "recent5dAvg": 265799,
+        "recent20dAvg": 581797,
+        "ratio": 0.46
       },
       "value": 33.6,
-      "compositeScore": 40.0,
+      "compositeScore": 37.7,
       "valueNA": false
     },
     {
@@ -1403,8 +1403,8 @@
         "HD현대그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 259500,
-      "changePct": 2.77,
+      "currentPrice": 256500,
+      "changePct": -1.16,
       "volume": 306729,
       "marketCap": 26752237848000,
       "per": 38.59,
@@ -1415,30 +1415,30 @@
       "dividendYield": 2.37,
       "beta": 1.3,
       "peg": 0.21,
-      "momentum": 26.8,
+      "momentum": 27.5,
       "returns": {
-        "r1m": 10.19,
-        "r3m": -25.54,
-        "r6m": -31.53,
-        "r1y": -39.37
+        "r1m": 5.34,
+        "r3m": -27.03,
+        "r6m": -28.45,
+        "r1y": -39.93
       },
-      "volScore": 13.0,
+      "volScore": 13.8,
       "volStats": {
-        "annualReturn": -34.53,
-        "annualStd": 55.5,
-        "sharpe": -0.69,
+        "annualReturn": -35.45,
+        "annualStd": 55.51,
+        "sharpe": -0.7,
         "days": 253,
         "maxDrawdown": -55.22,
         "worstDay": -14.16
       },
-      "flow": 51.2,
+      "flow": 50.9,
       "flowStats": {
-        "recent5dAvg": 168877,
-        "recent20dAvg": 160848,
-        "ratio": 1.05
+        "recent5dAvg": 159033,
+        "recent20dAvg": 153216,
+        "ratio": 1.04
       },
       "value": 48.9,
-      "compositeScore": 35.0,
+      "compositeScore": 35.3,
       "valueNA": false
     },
     {
@@ -1450,8 +1450,8 @@
         "방산주"
       ],
       "market": "KOSPI",
-      "currentPrice": 50700,
-      "changePct": 2.63,
+      "currentPrice": 51700,
+      "changePct": 1.97,
       "volume": 1284079,
       "marketCap": 35390747007000,
       "per": 33.15,
@@ -1462,30 +1462,30 @@
       "dividendYield": 0,
       "beta": 0.96,
       "peg": 0.44,
-      "momentum": 3.6,
+      "momentum": 5.8,
       "returns": {
-        "r1m": 12.42,
-        "r3m": -41.59,
-        "r6m": -54.81,
-        "r1y": -55.49
+        "r1m": 8.39,
+        "r3m": -40.78,
+        "r6m": -49.85,
+        "r1y": -53.21
       },
-      "volScore": 10.1,
+      "volScore": 12.3,
       "volStats": {
-        "annualReturn": -53.36,
-        "annualStd": 73.29,
-        "sharpe": -0.78,
+        "annualReturn": -48.4,
+        "annualStd": 73.27,
+        "sharpe": -0.71,
         "days": 253,
         "maxDrawdown": -73.05,
         "worstDay": -22.65
       },
-      "flow": 34.6,
+      "flow": 37.4,
       "flowStats": {
-        "recent5dAvg": 697920,
-        "recent20dAvg": 863811,
-        "ratio": 0.81
+        "recent5dAvg": 731781,
+        "recent20dAvg": 868745,
+        "ratio": 0.84
       },
       "value": 38.3,
-      "compositeScore": 21.6,
+      "compositeScore": 23.4,
       "valueNA": false
     },
     {
@@ -1496,8 +1496,8 @@
         "HD현대그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 260500,
-      "changePct": 2.96,
+      "currentPrice": 264000,
+      "changePct": 1.34,
       "volume": 354982,
       "marketCap": 68434718700000,
       "per": 463.89,
@@ -1510,28 +1510,28 @@
       "peg": null,
       "momentum": 2.2,
       "returns": {
-        "r1m": 2.96,
-        "r3m": -40.32,
-        "r6m": -60.77,
-        "r1y": -52.98
+        "r1m": -0.19,
+        "r3m": -41.2,
+        "r6m": -57.49,
+        "r1y": -52.35
       },
-      "volScore": 3.6,
+      "volScore": 5.1,
       "volStats": {
-        "annualReturn": -57.13,
-        "annualStd": 60.37,
-        "sharpe": -1.0,
+        "annualReturn": -55.78,
+        "annualStd": 60.39,
+        "sharpe": -0.98,
         "days": 253,
         "maxDrawdown": -68.12,
         "worstDay": -13.39
       },
-      "flow": 51.6,
+      "flow": 51.4,
       "flowStats": {
-        "recent5dAvg": 232953,
-        "recent20dAvg": 218975,
+        "recent5dAvg": 221880,
+        "recent20dAvg": 209987,
         "ratio": 1.06
       },
       "value": 17.9,
-      "compositeScore": 18.8,
+      "compositeScore": 19.2,
       "valueNA": false
     },
     {
@@ -1543,8 +1543,8 @@
         "현대자동차그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 69200,
-      "changePct": -1.56,
+      "currentPrice": 68700,
+      "changePct": -0.72,
       "volume": 664097,
       "marketCap": 21239090217800,
       "per": 18.03,
@@ -1555,30 +1555,30 @@
       "dividendYield": 0.3,
       "beta": 1.8,
       "peg": null,
-      "momentum": 0.7,
+      "momentum": 1.4,
       "returns": {
-        "r1m": -0.43,
-        "r3m": -45.43,
-        "r6m": -63.85,
-        "r1y": -61.43
+        "r1m": -4.98,
+        "r3m": -45.99,
+        "r6m": -60.74,
+        "r1y": -61.66
       },
       "volScore": 3.6,
       "volStats": {
-        "annualReturn": -68.67,
-        "annualStd": 72.25,
-        "sharpe": -1.0,
+        "annualReturn": -69.28,
+        "annualStd": 72.26,
+        "sharpe": -1.01,
         "days": 253,
         "maxDrawdown": -78.55,
         "worstDay": -18.88
       },
-      "flow": 42.3,
+      "flow": 42.1,
       "flowStats": {
-        "recent5dAvg": 386382,
-        "recent20dAvg": 427238,
+        "recent5dAvg": 387988,
+        "recent20dAvg": 430598,
         "ratio": 0.9
       },
       "value": 48.5,
-      "compositeScore": 23.8,
+      "compositeScore": 23.9,
       "valueNA": false
     },
     {
@@ -1592,7 +1592,7 @@
       ],
       "market": "KOSPI",
       "currentPrice": 715000,
-      "changePct": 0.14,
+      "changePct": 0.0,
       "volume": 315238,
       "marketCap": 55275965872000,
       "per": 7.98,
@@ -1603,30 +1603,30 @@
       "dividendYield": 0.65,
       "beta": 0.89,
       "peg": null,
-      "momentum": 21.7,
+      "momentum": 26.1,
       "returns": {
-        "r1m": 12.07,
-        "r3m": -32.23,
-        "r6m": -31.84,
-        "r1y": -17.91
+        "r1m": 8.99,
+        "r3m": -31.18,
+        "r6m": -28.93,
+        "r1y": -17.15
       },
-      "volScore": 37.7,
+      "volScore": 39.9,
       "volStats": {
-        "annualReturn": 1.98,
-        "annualStd": 66.31,
-        "sharpe": -0.02,
+        "annualReturn": 2.9,
+        "annualStd": 66.3,
+        "sharpe": -0.01,
         "days": 253,
         "maxDrawdown": -62.2,
         "worstDay": -11.21
       },
-      "flow": 45.0,
+      "flow": 48.9,
       "flowStats": {
-        "recent5dAvg": 140704,
-        "recent20dAvg": 150077,
-        "ratio": 0.94
+        "recent5dAvg": 137200,
+        "recent20dAvg": 139053,
+        "ratio": 0.99
       },
       "value": 58.8,
-      "compositeScore": 40.8,
+      "compositeScore": 43.4,
       "valueNA": false
     },
     {
@@ -1638,8 +1638,8 @@
         "한화그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 23150,
-      "changePct": 2.89,
+      "currentPrice": 22950,
+      "changePct": -0.86,
       "volume": 1342855,
       "marketCap": 6849917559600,
       "per": 17.38,
@@ -1650,30 +1650,30 @@
       "dividendYield": 1.13,
       "beta": 1.57,
       "peg": null,
-      "momentum": 15.9,
+      "momentum": 19.6,
       "returns": {
-        "r1m": -2.32,
-        "r3m": -22.96,
-        "r6m": -36.09,
-        "r1y": -13.12
+        "r1m": -5.36,
+        "r3m": -22.6,
+        "r6m": -29.98,
+        "r1y": -12.79
       },
-      "volScore": 60.1,
+      "volScore": 60.9,
       "volStats": {
-        "annualReturn": 30.9,
+        "annualReturn": 31.28,
         "annualStd": 96.17,
-        "sharpe": 0.28,
+        "sharpe": 0.29,
         "days": 253,
         "maxDrawdown": -65.57,
         "worstDay": -18.22
       },
-      "flow": 50.3,
+      "flow": 46.9,
       "flowStats": {
-        "recent5dAvg": 3044564,
-        "recent20dAvg": 3004738,
-        "ratio": 1.01
+        "recent5dAvg": 2655392,
+        "recent20dAvg": 2762561,
+        "ratio": 0.96
       },
       "value": 62.4,
-      "compositeScore": 47.2,
+      "compositeScore": 47.4,
       "valueNA": false
     },
     {
@@ -1684,8 +1684,8 @@
         "롯데그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 49700,
-      "changePct": 8.99,
+      "currentPrice": 49300,
+      "changePct": -0.8,
       "volume": 197498,
       "marketCap": 3451976313300,
       "per": 254.43,
@@ -1696,30 +1696,30 @@
       "dividendYield": 1.29,
       "beta": 1.36,
       "peg": null,
-      "momentum": 34.1,
+      "momentum": 31.9,
       "returns": {
-        "r1m": 13.21,
-        "r3m": -17.17,
-        "r6m": -35.87,
-        "r1y": -34.26
+        "r1m": 2.92,
+        "r3m": -16.16,
+        "r6m": -32.93,
+        "r1y": -34.87
       },
-      "volScore": 23.2,
+      "volScore": 24.6,
       "volStats": {
-        "annualReturn": -18.96,
+        "annualReturn": -19.9,
         "annualStd": 68.26,
-        "sharpe": -0.33,
+        "sharpe": -0.34,
         "days": 253,
         "maxDrawdown": -63.6,
         "worstDay": -16.34
       },
-      "flow": 58.3,
+      "flow": 58.0,
       "flowStats": {
-        "recent5dAvg": 112995,
-        "recent20dAvg": 84800,
-        "ratio": 1.33
+        "recent5dAvg": 109579,
+        "recent20dAvg": 82909,
+        "ratio": 1.32
       },
       "value": 48.9,
-      "compositeScore": 41.1,
+      "compositeScore": 40.8,
       "valueNA": false
     },
     {
@@ -1731,8 +1731,8 @@
         "포스코 그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 290500,
-      "changePct": 7.99,
+      "currentPrice": 285500,
+      "changePct": -1.72,
       "volume": 481985,
       "marketCap": 31795662708750,
       "per": 24.88,
@@ -1743,30 +1743,30 @@
       "dividendYield": 2.38,
       "beta": 1.67,
       "peg": 0.9,
-      "momentum": 46.4,
+      "momentum": 43.5,
       "returns": {
-        "r1m": 12.6,
-        "r3m": -13.8,
-        "r6m": -25.51,
-        "r1y": -8.5
+        "r1m": 5.94,
+        "r3m": -14.9,
+        "r6m": -20.47,
+        "r1y": -8.79
       },
       "volScore": 42.0,
       "volStats": {
-        "annualReturn": 5.3,
-        "annualStd": 53.36,
+        "annualReturn": 5.0,
+        "annualStd": 53.37,
         "sharpe": 0.03,
         "days": 253,
         "maxDrawdown": -54.3,
         "worstDay": -14.15
       },
-      "flow": 57.0,
+      "flow": 57.1,
       "flowStats": {
-        "recent5dAvg": 279181,
-        "recent20dAvg": 218167,
+        "recent5dAvg": 282937,
+        "recent20dAvg": 220564,
         "ratio": 1.28
       },
       "value": 59.1,
-      "compositeScore": 51.1,
+      "compositeScore": 50.4,
       "valueNA": false
     },
     {
@@ -1777,8 +1777,8 @@
         "방산주"
       ],
       "market": "KOSPI",
-      "currentPrice": 55200,
-      "changePct": 2.6,
+      "currentPrice": 54600,
+      "changePct": -1.09,
       "volume": 121009,
       "marketCap": 2076598999800,
       "per": 7.02,
@@ -1789,30 +1789,30 @@
       "dividendYield": 2.28,
       "beta": 1.33,
       "peg": null,
-      "momentum": 27.5,
+      "momentum": 31.2,
       "returns": {
-        "r1m": 8.24,
-        "r3m": -29.59,
-        "r6m": -23.65,
-        "r1y": -43.33
+        "r1m": 4.4,
+        "r3m": -28.63,
+        "r6m": -19.47,
+        "r1y": -45.24
       },
-      "volScore": 14.5,
+      "volScore": 10.9,
       "volStats": {
-        "annualReturn": -38.1,
-        "annualStd": 61.37,
-        "sharpe": -0.68,
+        "annualReturn": -41.55,
+        "annualStd": 61.32,
+        "sharpe": -0.73,
         "days": 253,
         "maxDrawdown": -66.12,
         "worstDay": -14.17
       },
-      "flow": 53.4,
+      "flow": 52.2,
       "flowStats": {
-        "recent5dAvg": 84737,
-        "recent20dAvg": 74691,
-        "ratio": 1.13
+        "recent5dAvg": 81401,
+        "recent20dAvg": 74950,
+        "ratio": 1.09
       },
       "value": 82.8,
-      "compositeScore": 44.6,
+      "compositeScore": 44.3,
       "valueNA": false
     },
     {
@@ -1824,8 +1824,8 @@
         "해상풍력"
       ],
       "market": "KOSPI",
-      "currentPrice": 544000,
-      "changePct": -3.55,
+      "currentPrice": 507000,
+      "changePct": -6.8,
       "volume": 294607,
       "marketCap": 35938993595000,
       "per": 11.43,
@@ -1836,30 +1836,30 @@
       "dividendYield": 0.84,
       "beta": 1.19,
       "peg": null,
-      "momentum": 54.3,
+      "momentum": 28.3,
       "returns": {
-        "r1m": 54.33,
-        "r3m": -23.81,
-        "r6m": -43.1,
-        "r1y": -31.74
+        "r1m": 29.5,
+        "r3m": -33.55,
+        "r6m": -42.97,
+        "r1y": -36.47
       },
-      "volScore": 32.6,
+      "volScore": 27.5,
       "volStats": {
-        "annualReturn": -7.06,
-        "annualStd": 79.37,
-        "sharpe": -0.13,
+        "annualReturn": -13.99,
+        "annualStd": 79.66,
+        "sharpe": -0.22,
         "days": 253,
         "maxDrawdown": -75.18,
         "worstDay": -16.88
       },
-      "flow": 67.1,
+      "flow": 64.6,
       "flowStats": {
-        "recent5dAvg": 338115,
-        "recent20dAvg": 200771,
-        "ratio": 1.68
+        "recent5dAvg": 321141,
+        "recent20dAvg": 202520,
+        "ratio": 1.59
       },
       "value": 47.1,
-      "compositeScore": 50.3,
+      "compositeScore": 41.9,
       "valueNA": false
     },
     {
@@ -1872,8 +1872,8 @@
         "K-콘텐츠"
       ],
       "market": "KOSPI",
-      "currentPrice": 162900,
-      "changePct": 0.68,
+      "currentPrice": 163500,
+      "changePct": 0.37,
       "volume": 3324031,
       "marketCap": 41885298192000,
       "per": 36.25,
@@ -1884,30 +1884,30 @@
       "dividendYield": 0.94,
       "beta": 1.13,
       "peg": 32.68,
-      "momentum": 11.6,
+      "momentum": 8.7,
       "returns": {
-        "r1m": -11.8,
-        "r3m": -23.7,
-        "r6m": -36.24,
-        "r1y": -38.18
+        "r1m": -14.98,
+        "r3m": -25.0,
+        "r6m": -41.4,
+        "r1y": -34.99
       },
-      "volScore": 15.9,
+      "volScore": 16.7,
       "volStats": {
-        "annualReturn": -32.64,
-        "annualStd": 55.83,
-        "sharpe": -0.65,
+        "annualReturn": -27.71,
+        "annualStd": 55.65,
+        "sharpe": -0.56,
         "days": 253,
         "maxDrawdown": -47.46,
         "worstDay": -11.86
       },
-      "flow": 24.5,
+      "flow": 24.7,
       "flowStats": {
-        "recent5dAvg": 544550,
-        "recent20dAvg": 799625,
+        "recent5dAvg": 519859,
+        "recent20dAvg": 760262,
         "ratio": 0.68
       },
       "value": 43.8,
-      "compositeScore": 24.0,
+      "compositeScore": 23.5,
       "valueNA": false
     },
     {
@@ -1921,7 +1921,7 @@
       ],
       "market": "KOSPI",
       "currentPrice": 31100,
-      "changePct": 0.16,
+      "changePct": 0.0,
       "volume": 2029140,
       "marketCap": 18506836726600,
       "per": 306.86,
@@ -1932,30 +1932,30 @@
       "dividendYield": 0.18,
       "beta": 1.27,
       "peg": 1.2,
-      "momentum": 37.7,
+      "momentum": 39.9,
       "returns": {
         "r1m": -2.2,
-        "r3m": -14.09,
-        "r6m": -22.73,
-        "r1y": -49.02
+        "r3m": -14.91,
+        "r6m": -19.43,
+        "r1y": -47.91
       },
-      "volScore": 0.7,
+      "volScore": 1.4,
       "volStats": {
-        "annualReturn": -56.78,
-        "annualStd": 45.52,
-        "sharpe": -1.32,
+        "annualReturn": -54.64,
+        "annualStd": 45.48,
+        "sharpe": -1.28,
         "days": 253,
         "maxDrawdown": -54.7,
         "worstDay": -16.28
       },
-      "flow": 37.2,
+      "flow": 33.7,
       "flowStats": {
-        "recent5dAvg": 1117274,
-        "recent20dAvg": 1329820,
-        "ratio": 0.84
+        "recent5dAvg": 1021062,
+        "recent20dAvg": 1283300,
+        "ratio": 0.8
       },
       "value": 17.9,
-      "compositeScore": 23.4,
+      "compositeScore": 23.2,
       "valueNA": false
     },
     {
@@ -1967,8 +1967,8 @@
         "카카오그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 34400,
-      "changePct": 0.0,
+      "currentPrice": 34350,
+      "changePct": -0.15,
       "volume": 191556,
       "marketCap": 6282653973750,
       "per": 2624.66,
@@ -1979,30 +1979,30 @@
       "dividendYield": 0,
       "beta": 2.13,
       "peg": null,
-      "momentum": 29.0,
+      "momentum": 34.1,
       "returns": {
-        "r1m": 8.52,
-        "r3m": -27.27,
-        "r6m": -23.98,
-        "r1y": -31.47
+        "r1m": 4.09,
+        "r3m": -26.52,
+        "r6m": -18.21,
+        "r1y": -30.68
       },
-      "volScore": 26.8,
+      "volScore": 27.5,
       "volStats": {
-        "annualReturn": -13.28,
-        "annualStd": 70.86,
-        "sharpe": -0.24,
+        "annualReturn": -12.13,
+        "annualStd": 70.85,
+        "sharpe": -0.22,
         "days": 253,
         "maxDrawdown": -55.29,
         "worstDay": -16.19
       },
-      "flow": 62.3,
+      "flow": 62.6,
       "flowStats": {
-        "recent5dAvg": 267706,
-        "recent20dAvg": 179458,
-        "ratio": 1.49
+        "recent5dAvg": 268502,
+        "recent20dAvg": 178622,
+        "ratio": 1.5
       },
       "value": 10.6,
-      "compositeScore": 32.2,
+      "compositeScore": 33.7,
       "valueNA": false
     },
     {
@@ -2013,8 +2013,8 @@
         "카카오그룹"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 12330,
-      "changePct": 1.07,
+      "currentPrice": 12740,
+      "changePct": 3.33,
       "volume": 257703,
       "marketCap": 872728774920,
       "per": 17124.0,
@@ -2025,30 +2025,30 @@
       "dividendYield": 0,
       "beta": 0.46,
       "peg": null,
-      "momentum": 94.2,
+      "momentum": 97.1,
       "returns": {
-        "r1m": 2.84,
-        "r3m": 36.54,
-        "r6m": 34.17,
-        "r1y": -21.31
+        "r1m": 8.43,
+        "r3m": 43.15,
+        "r6m": 44.12,
+        "r1y": -17.86
       },
-      "volScore": 29.7,
+      "volScore": 33.3,
       "volStats": {
-        "annualReturn": -7.92,
-        "annualStd": 56.67,
-        "sharpe": -0.2,
+        "annualReturn": -3.57,
+        "annualStd": 56.76,
+        "sharpe": -0.12,
         "days": 253,
         "maxDrawdown": -60.98,
         "worstDay": -13.05
       },
-      "flow": 53.0,
+      "flow": 21.5,
       "flowStats": {
-        "recent5dAvg": 593302,
-        "recent20dAvg": 528855,
-        "ratio": 1.12
+        "recent5dAvg": 337531,
+        "recent20dAvg": 523884,
+        "ratio": 0.64
       },
       "value": 24.5,
-      "compositeScore": 50.3,
+      "compositeScore": 44.1,
       "valueNA": false
     },
     {
@@ -2060,8 +2060,8 @@
         "K-콘텐츠"
       ],
       "market": "KOSPI",
-      "currentPrice": 170000,
-      "changePct": -1.96,
+      "currentPrice": 172800,
+      "changePct": 1.65,
       "volume": 218799,
       "marketCap": 9223881286000,
       "per": 51.84,
@@ -2074,28 +2074,28 @@
       "peg": null,
       "momentum": 64.5,
       "returns": {
-        "r1m": 19.05,
-        "r3m": -4.76,
-        "r6m": -18.85,
-        "r1y": -40.35
+        "r1m": 20.42,
+        "r3m": -4.42,
+        "r6m": -12.46,
+        "r1y": -41.92
       },
-      "volScore": 15.2,
+      "volScore": 12.3,
       "volStats": {
-        "annualReturn": -34.79,
-        "annualStd": 57.75,
-        "sharpe": -0.66,
+        "annualReturn": -37.53,
+        "annualStd": 57.6,
+        "sharpe": -0.71,
         "days": 253,
         "maxDrawdown": -65.61,
         "worstDay": -16.09
       },
-      "flow": 21.7,
+      "flow": 14.4,
       "flowStats": {
-        "recent5dAvg": 211216,
-        "recent20dAvg": 326640,
-        "ratio": 0.65
+        "recent5dAvg": 178857,
+        "recent20dAvg": 322308,
+        "ratio": 0.55
       },
       "value": 24.1,
-      "compositeScore": 31.4,
+      "compositeScore": 28.8,
       "valueNA": false
     },
     {
@@ -2106,8 +2106,8 @@
         "K-콘텐츠"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 88100,
-      "changePct": -2.22,
+      "currentPrice": 88000,
+      "changePct": -0.11,
       "volume": 99080,
       "marketCap": 1801812103000,
       "per": 25.14,
@@ -2118,30 +2118,30 @@
       "dividendYield": 2.07,
       "beta": 0.4,
       "peg": null,
-      "momentum": 87.7,
+      "momentum": 89.9,
       "returns": {
-        "r1m": 14.12,
-        "r3m": 11.52,
-        "r6m": 18.41,
-        "r1y": -11.1
+        "r1m": 19.24,
+        "r3m": 10.14,
+        "r6m": 23.77,
+        "r1y": -13.98
       },
-      "volScore": 46.4,
+      "volScore": 43.5,
       "volStats": {
-        "annualReturn": 10.23,
-        "annualStd": 67.95,
-        "sharpe": 0.1,
+        "annualReturn": 6.89,
+        "annualStd": 67.88,
+        "sharpe": 0.05,
         "days": 253,
         "maxDrawdown": -50.74,
         "worstDay": -10.12
       },
       "flow": 10,
       "flowStats": {
-        "recent5dAvg": 131399,
-        "recent20dAvg": 279474,
-        "ratio": 0.47
+        "recent5dAvg": 115069,
+        "recent20dAvg": 278437,
+        "ratio": 0.41
       },
       "value": 33.9,
-      "compositeScore": 44.5,
+      "compositeScore": 44.3,
       "valueNA": false
     },
     {
@@ -2152,8 +2152,8 @@
         "K-콘텐츠"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 46850,
-      "changePct": -2.29,
+      "currentPrice": 46900,
+      "changePct": 0.11,
       "volume": 112479,
       "marketCap": 805584211900,
       "per": 15.49,
@@ -2164,30 +2164,30 @@
       "dividendYield": 0.69,
       "beta": 0.57,
       "peg": null,
-      "momentum": 86.2,
+      "momentum": 85.5,
       "returns": {
-        "r1m": 15.25,
-        "r3m": 11.68,
-        "r6m": 12.76,
-        "r1y": -22.94
+        "r1m": 18.43,
+        "r3m": 7.57,
+        "r6m": 15.95,
+        "r1y": -24.6
       },
-      "volScore": 25.4,
+      "volScore": 23.2,
       "volStats": {
-        "annualReturn": -12.52,
-        "annualStd": 52.19,
-        "sharpe": -0.31,
+        "annualReturn": -14.72,
+        "annualStd": 52.13,
+        "sharpe": -0.35,
         "days": 253,
         "maxDrawdown": -51.57,
         "worstDay": -9.7
       },
       "flow": 10,
       "flowStats": {
-        "recent5dAvg": 84720,
-        "recent20dAvg": 182618,
-        "ratio": 0.46
+        "recent5dAvg": 71570,
+        "recent20dAvg": 180329,
+        "ratio": 0.4
       },
       "value": 47.8,
-      "compositeScore": 42.4,
+      "compositeScore": 41.6,
       "valueNA": false
     },
     {
@@ -2197,8 +2197,8 @@
         "게임"
       ],
       "market": "KOSPI",
-      "currentPrice": 31600,
-      "changePct": 0.8,
+      "currentPrice": 31800,
+      "changePct": 0.63,
       "volume": 196438,
       "marketCap": 3584637481250,
       "per": 173.31,
@@ -2209,30 +2209,30 @@
       "dividendYield": 1.95,
       "beta": 0.93,
       "peg": null,
-      "momentum": 32.6,
+      "momentum": 36.2,
       "returns": {
-        "r1m": -7.6,
-        "r3m": -12.95,
-        "r6m": -24.76,
-        "r1y": -41.26
+        "r1m": -8.49,
+        "r3m": -12.4,
+        "r6m": -20.6,
+        "r1y": -40.23
       },
       "volScore": 2.9,
       "volStats": {
-        "annualReturn": -44.3,
+        "annualReturn": -42.55,
         "annualStd": 42.11,
-        "sharpe": -1.13,
+        "sharpe": -1.09,
         "days": 253,
         "maxDrawdown": -47.93,
         "worstDay": -10.99
       },
-      "flow": 36.1,
+      "flow": 31.9,
       "flowStats": {
-        "recent5dAvg": 115629,
-        "recent20dAvg": 139929,
-        "ratio": 0.83
+        "recent5dAvg": 103642,
+        "recent20dAvg": 133922,
+        "ratio": 0.77
       },
       "value": 38.0,
-      "compositeScore": 27.4,
+      "compositeScore": 27.2,
       "valueNA": false
     },
     {
@@ -2243,8 +2243,8 @@
         "5G"
       ],
       "market": "KOSPI",
-      "currentPrice": 45550,
-      "changePct": 0.44,
+      "currentPrice": 46300,
+      "changePct": 1.65,
       "volume": 439567,
       "marketCap": 13810788338000,
       "per": 8.85,
@@ -2255,30 +2255,30 @@
       "dividendYield": 4.45,
       "beta": 0.16,
       "peg": 4.43,
-      "momentum": 29.7,
+      "momentum": 37.7,
       "returns": {
-        "r1m": -13.73,
-        "r3m": -16.11,
-        "r6m": -15.65,
-        "r1y": -9.26
+        "r1m": -9.04,
+        "r3m": -15.66,
+        "r6m": -14.1,
+        "r1y": -8.13
       },
-      "volScore": 29.0,
+      "volScore": 31.2,
       "volStats": {
-        "annualReturn": -3.81,
-        "annualStd": 34.1,
-        "sharpe": -0.21,
+        "annualReturn": -2.57,
+        "annualStd": 34.14,
+        "sharpe": -0.18,
         "days": 253,
         "maxDrawdown": -36.36,
         "worstDay": -12.86
       },
-      "flow": 56.3,
+      "flow": 56.2,
       "flowStats": {
-        "recent5dAvg": 665707,
-        "recent20dAvg": 531754,
+        "recent5dAvg": 677409,
+        "recent20dAvg": 543514,
         "ratio": 1.25
       },
       "value": 79.9,
-      "compositeScore": 48.7,
+      "compositeScore": 51.2,
       "valueNA": false
     },
     {
@@ -2290,8 +2290,8 @@
         "LG그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 7050,
-      "changePct": 3.83,
+      "currentPrice": 6970,
+      "changePct": -1.13,
       "volume": 12460579,
       "marketCap": 8080000000000,
       "per": 26.09,
@@ -2302,30 +2302,30 @@
       "dividendYield": 0,
       "beta": 1.12,
       "peg": null,
-      "momentum": 8.0,
+      "momentum": 10.9,
       "returns": {
-        "r1m": 0.0,
-        "r3m": -22.78,
-        "r6m": -53.65,
-        "r1y": -44.14
+        "r1m": -3.86,
+        "r3m": -24.32,
+        "r6m": -50.29,
+        "r1y": -45.12
       },
-      "volScore": 11.6,
+      "volScore": 10.1,
       "volStats": {
-        "annualReturn": -39.8,
-        "annualStd": 60.5,
-        "sharpe": -0.72,
+        "annualReturn": -41.57,
+        "annualStd": 60.51,
+        "sharpe": -0.74,
         "days": 253,
         "maxDrawdown": -61.23,
         "worstDay": -14.46
       },
-      "flow": 52.0,
+      "flow": 50.8,
       "flowStats": {
-        "recent5dAvg": 2427549,
-        "recent20dAvg": 2244300,
-        "ratio": 1.08
+        "recent5dAvg": 2234889,
+        "recent20dAvg": 2168641,
+        "ratio": 1.03
       },
       "value": 58.4,
-      "compositeScore": 32.5,
+      "compositeScore": 32.6,
       "valueNA": false
     },
     {
@@ -2337,7 +2337,7 @@
       ],
       "market": "KOSPI",
       "currentPrice": 186400,
-      "changePct": 0.11,
+      "changePct": 0.0,
       "volume": 298310,
       "marketCap": 6226222358000,
       "per": 24.89,
@@ -2348,14 +2348,14 @@
       "dividendYield": 0.34,
       "beta": 0.9,
       "peg": null,
-      "momentum": 19.6,
+      "momentum": 23.2,
       "returns": {
-        "r1m": -11.87,
-        "r3m": -16.04,
-        "r6m": -33.78,
+        "r1m": -11.66,
+        "r3m": -16.41,
+        "r6m": -30.19,
         "r1y": -12.69
       },
-      "volScore": 37.7,
+      "volScore": 39.1,
       "volStats": {
         "annualReturn": 2.65,
         "annualStd": 56.92,
@@ -2364,14 +2364,14 @@
         "maxDrawdown": -50.0,
         "worstDay": -14.35
       },
-      "flow": 25.0,
+      "flow": 24.3,
       "flowStats": {
-        "recent5dAvg": 69320,
-        "recent20dAvg": 100848,
-        "ratio": 0.69
+        "recent5dAvg": 65604,
+        "recent20dAvg": 96580,
+        "ratio": 0.68
       },
       "value": 48.5,
-      "compositeScore": 32.7,
+      "compositeScore": 33.8,
       "valueNA": false
     },
     {
@@ -2382,8 +2382,8 @@
         "음식료업종"
       ],
       "market": "KOSPI",
-      "currentPrice": 168400,
-      "changePct": -1.06,
+      "currentPrice": 168100,
+      "changePct": -0.18,
       "volume": 505523,
       "marketCap": 18239497119200,
       "per": 13.14,
@@ -2394,30 +2394,30 @@
       "dividendYield": 3.25,
       "beta": 0.21,
       "peg": 3.72,
-      "momentum": 58.7,
+      "momentum": 56.5,
       "returns": {
-        "r1m": -9.12,
-        "r3m": -2.38,
-        "r6m": -6.08,
-        "r1y": 18.09
+        "r1m": -4.87,
+        "r3m": -1.29,
+        "r6m": -5.14,
+        "r1y": 16.74
       },
-      "volScore": 73.9,
+      "volScore": 69.6,
       "volStats": {
-        "annualReturn": 21.14,
-        "annualStd": 30.02,
-        "sharpe": 0.59,
+        "annualReturn": 19.98,
+        "annualStd": 30.01,
+        "sharpe": 0.55,
         "days": 253,
         "maxDrawdown": -15.64,
         "worstDay": -6.59
       },
-      "flow": 45.6,
+      "flow": 36.1,
       "flowStats": {
-        "recent5dAvg": 337453,
-        "recent20dAvg": 356958,
-        "ratio": 0.95
+        "recent5dAvg": 293249,
+        "recent20dAvg": 355110,
+        "ratio": 0.83
       },
       "value": 62.4,
-      "compositeScore": 60.2,
+      "compositeScore": 56.2,
       "valueNA": false
     },
     {
@@ -2429,8 +2429,8 @@
         "고배당"
       ],
       "market": "KOSPI",
-      "currentPrice": 274500,
-      "changePct": 0.92,
+      "currentPrice": 278500,
+      "changePct": 1.46,
       "volume": 1011569,
       "marketCap": 87100000000000,
       "per": 7.29,
@@ -2443,28 +2443,28 @@
       "peg": 1.51,
       "momentum": 50.0,
       "returns": {
-        "r1m": 15.82,
-        "r3m": -7.73,
-        "r6m": -33.45,
-        "r1y": 81.07
+        "r1m": 14.85,
+        "r3m": -10.74,
+        "r6m": -25.83,
+        "r1y": 81.55
       },
       "volScore": 92.8,
       "volStats": {
-        "annualReturn": 85.49,
-        "annualStd": 72.56,
+        "annualReturn": 85.76,
+        "annualStd": 72.57,
         "sharpe": 1.13,
         "days": 253,
         "maxDrawdown": -56.44,
         "worstDay": -13.09
       },
-      "flow": 49.5,
+      "flow": 45.7,
       "flowStats": {
-        "recent5dAvg": 280275,
-        "recent20dAvg": 282172,
-        "ratio": 0.99
+        "recent5dAvg": 270856,
+        "recent20dAvg": 286234,
+        "ratio": 0.95
       },
       "value": 90.1,
-      "compositeScore": 70.6,
+      "compositeScore": 69.6,
       "valueNA": false
     },
     {
@@ -2476,8 +2476,8 @@
         "삼성그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 280500,
-      "changePct": 5.25,
+      "currentPrice": 276500,
+      "changePct": -1.43,
       "volume": 830264,
       "marketCap": 20892006000000,
       "per": 18.97,
@@ -2488,30 +2488,30 @@
       "dividendYield": 1.06,
       "beta": 0.82,
       "peg": null,
-      "momentum": 92.0,
+      "momentum": 88.4,
       "returns": {
-        "r1m": 28.67,
-        "r3m": 17.86,
-        "r6m": 11.09,
-        "r1y": 65.68
+        "r1m": 19.44,
+        "r3m": 14.02,
+        "r6m": 17.16,
+        "r1y": 63.32
       },
-      "volScore": 89.9,
+      "volScore": 89.1,
       "volStats": {
-        "annualReturn": 78.45,
-        "annualStd": 76.04,
-        "sharpe": 0.99,
+        "annualReturn": 77.03,
+        "annualStd": 76.06,
+        "sharpe": 0.97,
         "days": 253,
         "maxDrawdown": -50.61,
         "worstDay": -16.99
       },
-      "flow": 69.3,
+      "flow": 72.2,
       "flowStats": {
-        "recent5dAvg": 778172,
-        "recent20dAvg": 439055,
-        "ratio": 1.77
+        "recent5dAvg": 864472,
+        "recent20dAvg": 457951,
+        "ratio": 1.89
       },
       "value": 50.4,
-      "compositeScore": 75.4,
+      "compositeScore": 75.0,
       "valueNA": false
     },
     {
@@ -2523,8 +2523,8 @@
         "삼성그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 964000,
-      "changePct": 0.63,
+      "currentPrice": 945000,
+      "changePct": -1.97,
       "volume": 1434249,
       "marketCap": 128547850816000,
       "per": 28.11,
@@ -2535,30 +2535,30 @@
       "dividendYield": 0.13,
       "beta": 1.99,
       "peg": 4.23,
-      "momentum": 17.4,
+      "momentum": 13.0,
       "returns": {
-        "r1m": 18.28,
-        "r3m": -31.19,
-        "r6m": -45.13,
-        "r1y": 275.1
+        "r1m": 8.62,
+        "r3m": -35.01,
+        "r6m": -43.21,
+        "r1y": 270.59
       },
       "volScore": 99.3,
       "volStats": {
-        "annualReturn": 184.68,
-        "annualStd": 102.64,
-        "sharpe": 1.77,
+        "annualReturn": 183.49,
+        "annualStd": 102.66,
+        "sharpe": 1.75,
         "days": 253,
         "maxDrawdown": -67.05,
         "worstDay": -18.62
       },
-      "flow": 52.5,
+      "flow": 48.1,
       "flowStats": {
-        "recent5dAvg": 1049598,
-        "recent20dAvg": 954910,
-        "ratio": 1.1
+        "recent5dAvg": 919554,
+        "recent20dAvg": 941490,
+        "ratio": 0.98
       },
       "value": 46.7,
-      "compositeScore": 54.0,
+      "compositeScore": 51.8,
       "valueNA": false
     },
     {
@@ -2570,8 +2570,8 @@
         "고배당"
       ],
       "market": "KOSPI",
-      "currentPrice": 569000,
-      "changePct": 0.53,
+      "currentPrice": 571000,
+      "changePct": 0.35,
       "volume": 443781,
       "marketCap": 32414065398000,
       "per": 7.31,
@@ -2582,30 +2582,30 @@
       "dividendYield": 3.04,
       "beta": 0.34,
       "peg": null,
-      "momentum": 34.8,
+      "momentum": 41.3,
       "returns": {
-        "r1m": -7.63,
-        "r3m": -14.18,
-        "r6m": -18.13,
-        "r1y": 17.08
+        "r1m": -4.99,
+        "r3m": -12.96,
+        "r6m": -14.78,
+        "r1y": 17.25
       },
-      "volScore": 68.8,
+      "volScore": 68.1,
       "volStats": {
-        "annualReturn": 35.32,
+        "annualReturn": 35.46,
         "annualStd": 62.71,
         "sharpe": 0.51,
         "days": 253,
         "maxDrawdown": -33.77,
         "worstDay": -22.3
       },
-      "flow": 18.3,
+      "flow": 18.6,
       "flowStats": {
-        "recent5dAvg": 77158,
-        "recent20dAvg": 127720,
-        "ratio": 0.6
+        "recent5dAvg": 74337,
+        "recent20dAvg": 122364,
+        "ratio": 0.61
       },
       "value": 77.7,
-      "compositeScore": 49.9,
+      "compositeScore": 51.4,
       "valueNA": false
     },
     {
@@ -2617,8 +2617,8 @@
         "CJ그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 191800,
-      "changePct": -0.26,
+      "currentPrice": 190900,
+      "changePct": -0.47,
       "volume": 64723,
       "marketCap": 3018364293000,
       "per": 13.75,
@@ -2629,14 +2629,14 @@
       "dividendYield": 2.99,
       "beta": 0.25,
       "peg": null,
-      "momentum": 70.3,
+      "momentum": 71.0,
       "returns": {
-        "r1m": 6.85,
-        "r3m": 4.58,
-        "r6m": -4.1,
+        "r1m": 7.25,
+        "r3m": 4.43,
+        "r6m": -2.6,
         "r1y": -9.53
       },
-      "volScore": 26.8,
+      "volScore": 26.1,
       "volStats": {
         "annualReturn": -4.56,
         "annualStd": 33.08,
@@ -2645,14 +2645,14 @@
         "maxDrawdown": -31.24,
         "worstDay": -8.52
       },
-      "flow": 50.5,
+      "flow": 40.3,
       "flowStats": {
-        "recent5dAvg": 51834,
-        "recent20dAvg": 50725,
-        "ratio": 1.02
+        "recent5dAvg": 44786,
+        "recent20dAvg": 50960,
+        "ratio": 0.88
       },
       "value": 67.2,
-      "compositeScore": 53.7,
+      "compositeScore": 51.2,
       "valueNA": false
     },
     {
@@ -2664,8 +2664,8 @@
         "해외 인프라"
       ],
       "market": "KOSPI",
-      "currentPrice": 82200,
-      "changePct": 0.74,
+      "currentPrice": 79100,
+      "changePct": -3.77,
       "volume": 721992,
       "marketCap": 15322553264000,
       "per": 7.32,
@@ -2676,30 +2676,30 @@
       "dividendYield": 0.6,
       "beta": 1.49,
       "peg": null,
-      "momentum": 18.8,
+      "momentum": 10.1,
       "returns": {
-        "r1m": 11.68,
-        "r3m": -31.33,
-        "r6m": -37.68,
-        "r1y": 25.5
+        "r1m": -5.27,
+        "r3m": -37.67,
+        "r6m": -32.1,
+        "r1y": 21.32
       },
-      "volScore": 76.1,
+      "volScore": 73.9,
       "volStats": {
-        "annualReturn": 61.23,
-        "annualStd": 89.18,
-        "sharpe": 0.65,
+        "annualReturn": 57.91,
+        "annualStd": 89.27,
+        "sharpe": 0.61,
         "days": 253,
         "maxDrawdown": -65.55,
         "worstDay": -15.68
       },
-      "flow": 47.4,
+      "flow": 47.8,
       "flowStats": {
-        "recent5dAvg": 381088,
-        "recent20dAvg": 393805,
+        "recent5dAvg": 384371,
+        "recent20dAvg": 395040,
         "ratio": 0.97
       },
       "value": 83.9,
-      "compositeScore": 56.6,
+      "compositeScore": 53.9,
       "valueNA": false
     },
     {
@@ -2710,8 +2710,8 @@
         "고배당"
       ],
       "market": "KOSPI",
-      "currentPrice": 91400,
-      "changePct": 2.7,
+      "currentPrice": 92900,
+      "changePct": 1.64,
       "volume": 2050213,
       "marketCap": 47607832408300,
       "per": 4.78,
@@ -2722,30 +2722,30 @@
       "dividendYield": 2.86,
       "beta": 0.74,
       "peg": 5.14,
-      "momentum": 44.9,
+      "momentum": 52.2,
       "returns": {
-        "r1m": 4.94,
-        "r3m": -17.14,
-        "r6m": -14.98,
-        "r1y": 15.7
+        "r1m": 8.28,
+        "r3m": -18.44,
+        "r6m": -4.33,
+        "r1y": 18.65
       },
-      "volScore": 68.1,
+      "volScore": 69.6,
       "volStats": {
-        "annualReturn": 22.04,
-        "annualStd": 38.6,
-        "sharpe": 0.48,
+        "annualReturn": 24.57,
+        "annualStd": 38.62,
+        "sharpe": 0.55,
         "days": 253,
         "maxDrawdown": -28.17,
         "worstDay": -9.67
       },
-      "flow": 43.0,
+      "flow": 50.6,
       "flowStats": {
-        "recent5dAvg": 811473,
-        "recent20dAvg": 889141,
-        "ratio": 0.91
+        "recent5dAvg": 915921,
+        "recent20dAvg": 893220,
+        "ratio": 1.03
       },
       "value": 90.9,
-      "compositeScore": 61.7,
+      "compositeScore": 65.8,
       "valueNA": false
     },
     {
@@ -2757,8 +2757,8 @@
         "고배당"
       ],
       "market": "KOSPI",
-      "currentPrice": 154400,
-      "changePct": 3.14,
+      "currentPrice": 154800,
+      "changePct": 0.26,
       "volume": 2139478,
       "marketCap": 60998334438000,
       "per": 4.77,
@@ -2769,30 +2769,30 @@
       "dividendYield": 2.94,
       "beta": 0.77,
       "peg": 0.74,
-      "momentum": 52.9,
+      "momentum": 55.1,
       "returns": {
-        "r1m": 1.25,
-        "r3m": -10.23,
-        "r6m": -10.02,
-        "r1y": 23.82
+        "r1m": 1.31,
+        "r3m": -12.0,
+        "r6m": 2.18,
+        "r1y": 25.14
       },
-      "volScore": 76.1,
+      "volScore": 77.5,
       "volStats": {
-        "annualReturn": 29.41,
-        "annualStd": 39.98,
-        "sharpe": 0.65,
+        "annualReturn": 30.47,
+        "annualStd": 39.97,
+        "sharpe": 0.67,
         "days": 253,
         "maxDrawdown": -22.13,
         "worstDay": -11.71
       },
-      "flow": 34.6,
+      "flow": 35.1,
       "flowStats": {
-        "recent5dAvg": 718365,
-        "recent20dAvg": 890177,
+        "recent5dAvg": 713722,
+        "recent20dAvg": 877108,
         "ratio": 0.81
       },
       "value": 91.6,
-      "compositeScore": 63.8,
+      "compositeScore": 64.8,
       "valueNA": false
     },
     {
@@ -2803,8 +2803,8 @@
         "고배당"
       ],
       "market": "KOSPI",
-      "currentPrice": 126400,
-      "changePct": 2.27,
+      "currentPrice": 127100,
+      "changePct": 0.55,
       "volume": 974777,
       "marketCap": 33006440084400,
       "per": 3.74,
@@ -2815,30 +2815,30 @@
       "dividendYield": 3.91,
       "beta": 0.83,
       "peg": 4.79,
-      "momentum": 67.4,
+      "momentum": 68.1,
       "returns": {
-        "r1m": 7.12,
-        "r3m": -5.88,
-        "r6m": 2.27,
-        "r1y": 36.06
+        "r1m": 7.35,
+        "r3m": -8.5,
+        "r6m": 13.08,
+        "r1y": 36.23
       },
-      "volScore": 86.2,
+      "volScore": 87.7,
       "volStats": {
-        "annualReturn": 38.47,
+        "annualReturn": 38.6,
         "annualStd": 38.99,
         "sharpe": 0.9,
         "days": 253,
         "maxDrawdown": -19.65,
         "worstDay": -12.16
       },
-      "flow": 37.9,
+      "flow": 42.1,
       "flowStats": {
-        "recent5dAvg": 627731,
-        "recent20dAvg": 739097,
-        "ratio": 0.85
+        "recent5dAvg": 672109,
+        "recent20dAvg": 746136,
+        "ratio": 0.9
       },
       "value": 93.4,
-      "compositeScore": 71.2,
+      "compositeScore": 72.8,
       "valueNA": false
     },
     {
@@ -2849,8 +2849,8 @@
         "고배당"
       ],
       "market": "KOSPI",
-      "currentPrice": 33150,
-      "changePct": 3.92,
+      "currentPrice": 33600,
+      "changePct": 1.36,
       "volume": 2111958,
       "marketCap": 22315920128000,
       "per": 3.84,
@@ -2861,30 +2861,30 @@
       "dividendYield": 4.62,
       "beta": 0.67,
       "peg": 2.56,
-      "momentum": 71.7,
+      "momentum": 76.8,
       "returns": {
-        "r1m": 5.41,
-        "r3m": -0.15,
-        "r6m": 6.25,
-        "r1y": 26.77
+        "r1m": 7.87,
+        "r3m": -1.75,
+        "r6m": 16.46,
+        "r1y": 28.74
       },
-      "volScore": 81.2,
+      "volScore": 81.9,
       "volStats": {
-        "annualReturn": 30.69,
-        "annualStd": 37.25,
-        "sharpe": 0.73,
+        "annualReturn": 32.24,
+        "annualStd": 37.27,
+        "sharpe": 0.77,
         "days": 253,
         "maxDrawdown": -30.51,
         "worstDay": -9.92
       },
-      "flow": 49.4,
+      "flow": 51.8,
       "flowStats": {
-        "recent5dAvg": 1662047,
-        "recent20dAvg": 1674340,
-        "ratio": 0.99
+        "recent5dAvg": 1836049,
+        "recent20dAvg": 1713003,
+        "ratio": 1.07
       },
       "value": 93.4,
-      "compositeScore": 73.9,
+      "compositeScore": 76.0,
       "valueNA": false
     },
     {
@@ -2895,8 +2895,8 @@
         "한진그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 31350,
-      "changePct": -2.64,
+      "currentPrice": 30900,
+      "changePct": -1.44,
       "volume": 1231782,
       "marketCap": 9260749624150,
       "per": 8.32,
@@ -2907,30 +2907,30 @@
       "dividendYield": 2.96,
       "beta": 0.83,
       "peg": null,
-      "momentum": 82.6,
+      "momentum": 79.0,
       "returns": {
-        "r1m": 7.55,
-        "r3m": 3.81,
-        "r6m": 25.9,
-        "r1y": 44.47
+        "r1m": -5.21,
+        "r3m": 1.81,
+        "r6m": 29.83,
+        "r1y": 41.74
       },
-      "volScore": 87.7,
+      "volScore": 86.2,
       "volStats": {
-        "annualReturn": 49.6,
-        "annualStd": 50.84,
-        "sharpe": 0.91,
+        "annualReturn": 47.71,
+        "annualStd": 50.87,
+        "sharpe": 0.87,
         "days": 253,
         "maxDrawdown": -22.63,
         "worstDay": -10.32
       },
-      "flow": 34.3,
+      "flow": 35.4,
       "flowStats": {
-        "recent5dAvg": 1734108,
-        "recent20dAvg": 2157121,
-        "ratio": 0.8
+        "recent5dAvg": 1645825,
+        "recent20dAvg": 2013278,
+        "ratio": 0.82
       },
       "value": 71.2,
-      "compositeScore": 69.0,
+      "compositeScore": 68.0,
       "valueNA": false
     },
     {
@@ -2941,8 +2941,8 @@
         "SK그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 598000,
-      "changePct": 0.84,
+      "currentPrice": 588000,
+      "changePct": -1.67,
       "volume": 216151,
       "marketCap": 48359302901000,
       "per": 11.73,
@@ -2953,30 +2953,30 @@
       "dividendYield": 1.2,
       "beta": 1.3,
       "peg": null,
-      "momentum": 80.4,
+      "momentum": 76.1,
       "returns": {
-        "r1m": 34.08,
-        "r3m": 4.36,
-        "r6m": -4.32,
-        "r1y": 138.25
+        "r1m": 23.66,
+        "r3m": -3.76,
+        "r6m": 2.8,
+        "r1y": 131.5
       },
       "volScore": 97.1,
       "volStats": {
-        "annualReturn": 118.25,
-        "annualStd": 79.38,
-        "sharpe": 1.45,
+        "annualReturn": 115.38,
+        "annualStd": 79.4,
+        "sharpe": 1.41,
         "days": 253,
         "maxDrawdown": -50.82,
         "worstDay": -13.16
       },
-      "flow": 57.4,
+      "flow": 56.0,
       "flowStats": {
-        "recent5dAvg": 222952,
-        "recent20dAvg": 172281,
-        "ratio": 1.29
+        "recent5dAvg": 214390,
+        "recent20dAvg": 172869,
+        "ratio": 1.24
       },
       "value": 77.4,
-      "compositeScore": 78.1,
+      "compositeScore": 76.6,
       "valueNA": false
     },
     {
@@ -2987,8 +2987,8 @@
         "LG그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 108700,
-      "changePct": 3.92,
+      "currentPrice": 109300,
+      "changePct": 0.55,
       "volume": 1000912,
       "marketCap": 20233871952000,
       "per": 10.92,
@@ -2999,30 +2999,30 @@
       "dividendYield": 2.21,
       "beta": 0.91,
       "peg": null,
-      "momentum": 65.2,
+      "momentum": 63.0,
       "returns": {
-        "r1m": 19.85,
-        "r3m": -10.24,
-        "r6m": -11.55,
-        "r1y": 36.05
+        "r1m": 20.91,
+        "r3m": -12.21,
+        "r6m": -4.04,
+        "r1y": 38.53
       },
       "volScore": 81.9,
       "volStats": {
-        "annualReturn": 49.78,
-        "annualStd": 62.53,
-        "sharpe": 0.74,
+        "annualReturn": 51.58,
+        "annualStd": 62.51,
+        "sharpe": 0.77,
         "days": 253,
         "maxDrawdown": -49.28,
         "worstDay": -15.56
       },
-      "flow": 58.6,
+      "flow": 59.7,
       "flowStats": {
-        "recent5dAvg": 373104,
-        "recent20dAvg": 277488,
-        "ratio": 1.34
+        "recent5dAvg": 398699,
+        "recent20dAvg": 287291,
+        "ratio": 1.39
       },
       "value": 77.4,
-      "compositeScore": 70.8,
+      "compositeScore": 70.5,
       "valueNA": false
     },
     {
@@ -3033,8 +3033,8 @@
         "현대자동차그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 32200,
-      "changePct": 13.78,
+      "currentPrice": 31600,
+      "changePct": -1.86,
       "volume": 714177,
       "marketCap": 5057595251500,
       "per": 10.56,
@@ -3045,30 +3045,30 @@
       "dividendYield": 1.32,
       "beta": 1.44,
       "peg": null,
-      "momentum": 68.8,
+      "momentum": 63.8,
       "returns": {
-        "r1m": 15.83,
-        "r3m": 2.22,
-        "r6m": -10.31,
-        "r1y": 6.45
+        "r1m": 10.3,
+        "r3m": -2.47,
+        "r6m": -5.11,
+        "r1y": 4.46
       },
-      "volScore": 65.2,
+      "volScore": 63.8,
       "volStats": {
-        "annualReturn": 28.69,
-        "annualStd": 67.24,
-        "sharpe": 0.37,
+        "annualReturn": 26.83,
+        "annualStd": 67.27,
+        "sharpe": 0.35,
         "days": 253,
         "maxDrawdown": -47.31,
         "worstDay": -18.48
       },
-      "flow": 67.6,
+      "flow": 67.7,
       "flowStats": {
-        "recent5dAvg": 661320,
-        "recent20dAvg": 387650,
+        "recent5dAvg": 700672,
+        "recent20dAvg": 409849,
         "ratio": 1.71
       },
       "value": 85.4,
-      "compositeScore": 71.8,
+      "compositeScore": 70.2,
       "valueNA": false
     },
     {
@@ -3080,8 +3080,8 @@
         "삼성그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 15930,
-      "changePct": 3.31,
+      "currentPrice": 15770,
+      "changePct": -1.0,
       "volume": 9540243,
       "marketCap": 25080000000000,
       "per": 155.7,
@@ -3092,30 +3092,30 @@
       "dividendYield": 0,
       "beta": 1.12,
       "peg": 0.11,
-      "momentum": 14.5,
+      "momentum": 13.8,
       "returns": {
-        "r1m": 5.01,
-        "r3m": -25.56,
-        "r6m": -42.59,
-        "r1y": -37.16
+        "r1m": -3.07,
+        "r3m": -26.31,
+        "r6m": -39.58,
+        "r1y": -37.67
       },
-      "volScore": 18.8,
+      "volScore": 18.1,
       "volStats": {
-        "annualReturn": -28.22,
-        "annualStd": 60.36,
-        "sharpe": -0.53,
+        "annualReturn": -29.03,
+        "annualStd": 60.37,
+        "sharpe": -0.54,
         "days": 253,
         "maxDrawdown": -59.74,
         "worstDay": -16.07
       },
-      "flow": 50.7,
+      "flow": 43.2,
       "flowStats": {
-        "recent5dAvg": 3906206,
-        "recent20dAvg": 3793104,
-        "ratio": 1.03
+        "recent5dAvg": 3422070,
+        "recent20dAvg": 3739339,
+        "ratio": 0.92
       },
       "value": 24.8,
-      "compositeScore": 27.2,
+      "compositeScore": 25.0,
       "valueNA": false
     },
     {
@@ -3125,8 +3125,8 @@
         "게임"
       ],
       "market": "KOSPI",
-      "currentPrice": 197800,
-      "changePct": 0.82,
+      "currentPrice": 198300,
+      "changePct": 0.25,
       "volume": 222114,
       "marketCap": 11788001711500,
       "per": 15.84,
@@ -3137,30 +3137,30 @@
       "dividendYield": 0.89,
       "beta": 0.73,
       "peg": null,
-      "momentum": 36.2,
+      "momentum": 42.8,
       "returns": {
-        "r1m": -9.47,
-        "r3m": -8.64,
-        "r6m": -23.18,
-        "r1y": -23.92
+        "r1m": -3.5,
+        "r3m": -9.04,
+        "r6m": -18.9,
+        "r1y": -22.54
       },
       "volScore": 22.5,
       "volStats": {
-        "annualReturn": -15.83,
-        "annualStd": 47.99,
-        "sharpe": -0.4,
+        "annualReturn": -14.04,
+        "annualStd": 47.97,
+        "sharpe": -0.37,
         "days": 253,
         "maxDrawdown": -38.23,
         "worstDay": -10.59
       },
-      "flow": 45.1,
+      "flow": 51.2,
       "flowStats": {
-        "recent5dAvg": 107203,
-        "recent20dAvg": 114215,
-        "ratio": 0.94
+        "recent5dAvg": 114372,
+        "recent20dAvg": 109170,
+        "ratio": 1.05
       },
       "value": 52.9,
-      "compositeScore": 39.2,
+      "compositeScore": 42.4,
       "valueNA": false
     },
     {
@@ -3170,8 +3170,8 @@
         "게임"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 28700,
-      "changePct": 1.59,
+      "currentPrice": 29800,
+      "changePct": 3.83,
       "volume": 78610,
       "marketCap": 324047188400,
       "per": 15.92,
@@ -3182,30 +3182,30 @@
       "dividendYield": 4.88,
       "beta": 0.5,
       "peg": null,
-      "momentum": 53.6,
+      "momentum": 58.0,
       "returns": {
-        "r1m": -17.29,
-        "r3m": -11.42,
-        "r6m": 10.17,
-        "r1y": -6.21
+        "r1m": -14.24,
+        "r3m": -5.99,
+        "r6m": 16.86,
+        "r1y": -3.09
       },
-      "volScore": 43.5,
+      "volScore": 48.6,
       "volStats": {
-        "annualReturn": 6.63,
-        "annualStd": 51.11,
-        "sharpe": 0.06,
+        "annualReturn": 9.97,
+        "annualStd": 51.25,
+        "sharpe": 0.13,
         "days": 253,
         "maxDrawdown": -40.89,
         "worstDay": -15.94
       },
-      "flow": 10,
+      "flow": 10.2,
       "flowStats": {
-        "recent5dAvg": 39488,
-        "recent20dAvg": 81271,
-        "ratio": 0.49
+        "recent5dAvg": 41076,
+        "recent20dAvg": 81730,
+        "ratio": 0.5
       },
       "value": 71.9,
-      "compositeScore": 44.8,
+      "compositeScore": 47.2,
       "valueNA": false
     },
     {
@@ -3215,8 +3215,8 @@
         "게임"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 15830,
-      "changePct": 1.67,
+      "currentPrice": 16240,
+      "changePct": 2.59,
       "volume": 64442,
       "marketCap": 424940054760,
       "per": 12.06,
@@ -3227,30 +3227,30 @@
       "dividendYield": 0,
       "beta": null,
       "peg": null,
-      "momentum": 38.4,
+      "momentum": 44.9,
       "returns": {
-        "r1m": -10.51,
-        "r3m": -11.61,
-        "r6m": -16.99,
-        "r1y": -35.78
+        "r1m": -7.36,
+        "r3m": -8.2,
+        "r6m": -13.39,
+        "r1y": -33.85
       },
-      "volScore": 9.4,
+      "volScore": 8.7,
       "volStats": {
-        "annualReturn": -34.04,
-        "annualStd": 45.31,
-        "sharpe": -0.83,
+        "annualReturn": -31.04,
+        "annualStd": 45.39,
+        "sharpe": -0.76,
         "days": 253,
         "maxDrawdown": -50.37,
         "worstDay": -13.7
       },
-      "flow": 40.1,
+      "flow": 39.1,
       "flowStats": {
-        "recent5dAvg": 51991,
-        "recent20dAvg": 59334,
-        "ratio": 0.88
+        "recent5dAvg": 50384,
+        "recent20dAvg": 58321,
+        "ratio": 0.86
       },
       "value": 63.1,
-      "compositeScore": 37.8,
+      "compositeScore": 38.9,
       "valueNA": false
     },
     {
@@ -3260,8 +3260,8 @@
         "게임"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 11810,
-      "changePct": 2.61,
+      "currentPrice": 11800,
+      "changePct": -0.08,
       "volume": 56191,
       "marketCap": 187031493000,
       "per": 11.9,
@@ -3272,30 +3272,30 @@
       "dividendYield": 0,
       "beta": 0.07,
       "peg": null,
-      "momentum": 31.9,
+      "momentum": 33.3,
       "returns": {
-        "r1m": 4.79,
-        "r3m": -25.54,
-        "r6m": -20.47,
-        "r1y": -61.02
+        "r1m": 1.2,
+        "r3m": -27.3,
+        "r6m": -15.59,
+        "r1y": -62.95
       },
-      "volScore": 8.7,
+      "volScore": 5.8,
       "volStats": {
-        "annualReturn": -63.8,
-        "annualStd": 79.7,
-        "sharpe": -0.84,
+        "annualReturn": -69.0,
+        "annualStd": 79.52,
+        "sharpe": -0.91,
         "days": 253,
         "maxDrawdown": -77.21,
         "worstDay": -13.65
       },
-      "flow": 35.2,
+      "flow": 36.3,
       "flowStats": {
-        "recent5dAvg": 55283,
-        "recent20dAvg": 67870,
-        "ratio": 0.81
+        "recent5dAvg": 53775,
+        "recent20dAvg": 64929,
+        "ratio": 0.83
       },
       "value": 42.3,
-      "compositeScore": 29.5,
+      "compositeScore": 29.4,
       "valueNA": false
     },
     {
@@ -3306,8 +3306,8 @@
         "의료기기"
       ],
       "market": "KOSPI",
-      "currentPrice": 44500,
-      "changePct": 7.88,
+      "currentPrice": 43700,
+      "changePct": -1.8,
       "volume": 27871,
       "marketCap": 395405402350,
       "per": 15.02,
@@ -3318,30 +3318,30 @@
       "dividendYield": 1.31,
       "beta": 0.63,
       "peg": null,
-      "momentum": 81.9,
+      "momentum": 83.3,
       "returns": {
-        "r1m": 14.84,
-        "r3m": 18.51,
-        "r6m": -1.33,
-        "r1y": -12.4
+        "r1m": 13.07,
+        "r3m": 14.85,
+        "r6m": 1.86,
+        "r1y": -13.64
       },
-      "volScore": 31.9,
+      "volScore": 29.7,
       "volStats": {
-        "annualReturn": -3.38,
-        "annualStd": 44.64,
-        "sharpe": -0.15,
+        "annualReturn": -4.78,
+        "annualStd": 44.67,
+        "sharpe": -0.19,
         "days": 253,
         "maxDrawdown": -35.78,
         "worstDay": -9.45
       },
-      "flow": 50.9,
+      "flow": 49.6,
       "flowStats": {
-        "recent5dAvg": 29920,
-        "recent20dAvg": 28851,
-        "ratio": 1.04
+        "recent5dAvg": 28257,
+        "recent20dAvg": 28396,
+        "ratio": 1.0
       },
       "value": 45.6,
-      "compositeScore": 52.6,
+      "compositeScore": 52.0,
       "valueNA": false
     },
     {
@@ -3353,7 +3353,7 @@
       ],
       "market": "KOSPI",
       "currentPrice": 60100,
-      "changePct": 7.51,
+      "changePct": 0.0,
       "volume": 12474,
       "marketCap": 442501887000,
       "per": 2.37,
@@ -3365,30 +3365,30 @@
       "beta": null,
       "peg": null,
       "returns": {
-        "r1m": 16.02,
-        "r3m": -0.66,
-        "r6m": 10.68,
-        "r1y": -1.31
+        "r1m": 15.58,
+        "r3m": -1.15,
+        "r6m": 15.36,
+        "r1y": -1.48
       },
-      "volScore": 39.1,
+      "volScore": 41.3,
       "volStats": {
-        "annualReturn": 3.57,
+        "annualReturn": 3.41,
         "annualStd": 31.3,
-        "sharpe": 0.0,
+        "sharpe": -0.0,
         "days": 253,
         "maxDrawdown": -35.17,
         "worstDay": -8.1
       },
-      "flow": 53.2,
+      "flow": 58.8,
       "flowStats": {
-        "recent5dAvg": 12974,
-        "recent20dAvg": 11488,
-        "ratio": 1.13
+        "recent5dAvg": 16417,
+        "recent20dAvg": 12147,
+        "ratio": 1.35
       },
       "value": 99.6,
-      "momentum": 78.3,
+      "momentum": 80.4,
       "valueNA": false,
-      "compositeScore": 67.6
+      "compositeScore": 70.0
     },
     {
       "ticker": "139130",
@@ -3398,8 +3398,8 @@
         "고배당"
       ],
       "market": "KOSPI",
-      "currentPrice": 16500,
-      "changePct": 1.48,
+      "currentPrice": 16730,
+      "changePct": 1.39,
       "volume": 522260,
       "marketCap": 2809323956670,
       "per": 3.7,
@@ -3410,30 +3410,30 @@
       "dividendYield": 4.01,
       "beta": 0.63,
       "peg": null,
-      "momentum": 61.6,
+      "momentum": 59.4,
       "returns": {
-        "r1m": 6.8,
-        "r3m": -8.94,
-        "r6m": -6.78,
-        "r1y": 14.19
+        "r1m": 8.35,
+        "r3m": -10.29,
+        "r6m": 0.78,
+        "r1y": 16.83
       },
-      "volScore": 67.4,
+      "volScore": 68.1,
       "volStats": {
-        "annualReturn": 20.83,
-        "annualStd": 38.77,
-        "sharpe": 0.45,
+        "annualReturn": 23.12,
+        "annualStd": 38.78,
+        "sharpe": 0.51,
         "days": 253,
         "maxDrawdown": -30.85,
         "worstDay": -10.06
       },
-      "flow": 35.0,
+      "flow": 24.2,
       "flowStats": {
-        "recent5dAvg": 355080,
-        "recent20dAvg": 437214,
-        "ratio": 0.81
+        "recent5dAvg": 283510,
+        "recent20dAvg": 418782,
+        "ratio": 0.68
       },
       "value": 97.1,
-      "compositeScore": 65.3,
+      "compositeScore": 62.2,
       "valueNA": false
     },
     {
@@ -3443,8 +3443,8 @@
         "증권"
       ],
       "market": "KOSPI",
-      "currentPrice": 153100,
-      "changePct": -1.1,
+      "currentPrice": 151000,
+      "changePct": -1.37,
       "volume": 281396,
       "marketCap": 14070812980000,
       "per": 5.34,
@@ -3457,28 +3457,28 @@
       "peg": null,
       "momentum": 44.2,
       "returns": {
-        "r1m": 29.75,
-        "r3m": -18.91,
-        "r6m": -37.89,
-        "r1y": -5.9
+        "r1m": 25.83,
+        "r3m": -20.9,
+        "r6m": -30.09,
+        "r1y": -7.31
       },
-      "volScore": 52.9,
+      "volScore": 53.6,
       "volStats": {
-        "annualReturn": 17.12,
-        "annualStd": 68.32,
-        "sharpe": 0.2,
+        "annualReturn": 15.63,
+        "annualStd": 68.34,
+        "sharpe": 0.18,
         "days": 253,
         "maxDrawdown": -59.66,
         "worstDay": -14.14
       },
-      "flow": 54.7,
+      "flow": 52.9,
       "flowStats": {
-        "recent5dAvg": 297236,
-        "recent20dAvg": 249932,
-        "ratio": 1.19
+        "recent5dAvg": 280571,
+        "recent20dAvg": 251316,
+        "ratio": 1.12
       },
       "value": 89.1,
-      "compositeScore": 60.2,
+      "compositeScore": 60.0,
       "valueNA": false
     },
     {
@@ -3489,8 +3489,8 @@
         "미래에셋 그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 25950,
-      "changePct": 2.57,
+      "currentPrice": 25700,
+      "changePct": -0.96,
       "volume": 2297192,
       "marketCap": 32622749104000,
       "per": 18.04,
@@ -3501,30 +3501,30 @@
       "dividendYield": 0.52,
       "beta": 1.46,
       "peg": null,
-      "momentum": 22.5,
+      "momentum": 20.3,
       "returns": {
-        "r1m": 24.16,
-        "r3m": -24.67,
-        "r6m": -53.99,
-        "r1y": 15.84
+        "r1m": 18.71,
+        "r3m": -25.94,
+        "r6m": -48.34,
+        "r1y": 16.27
       },
-      "volScore": 71.7,
+      "volScore": 69.6,
       "volStats": {
-        "annualReturn": 50.29,
+        "annualReturn": 50.66,
         "annualStd": 85.9,
-        "sharpe": 0.54,
+        "sharpe": 0.55,
         "days": 253,
         "maxDrawdown": -78.15,
         "worstDay": -15.16
       },
-      "flow": 54.9,
+      "flow": 52.1,
       "flowStats": {
-        "recent5dAvg": 2065911,
-        "recent20dAvg": 1726784,
-        "ratio": 1.2
+        "recent5dAvg": 1866414,
+        "recent20dAvg": 1723848,
+        "ratio": 1.08
       },
       "value": 71.9,
-      "compositeScore": 55.2,
+      "compositeScore": 53.5,
       "valueNA": false
     },
     {
@@ -3536,8 +3536,8 @@
         "해상풍력"
       ],
       "market": "KOSPI",
-      "currentPrice": 2189000,
-      "changePct": -1.84,
+      "currentPrice": 2123000,
+      "changePct": -3.02,
       "volume": 42528,
       "marketCap": 32617268904000,
       "per": 13.02,
@@ -3548,30 +3548,30 @@
       "dividendYield": 0.21,
       "beta": 2.17,
       "peg": null,
-      "momentum": 60.1,
+      "momentum": 34.8,
       "returns": {
-        "r1m": 44.78,
-        "r3m": -19.88,
-        "r6m": -35.24,
-        "r1y": 11.68
+        "r1m": 23.57,
+        "r3m": -28.4,
+        "r6m": -33.57,
+        "r1y": 6.15
       },
-      "volScore": 70.3,
+      "volScore": 66.7,
       "volStats": {
-        "annualReturn": 48.87,
-        "annualStd": 87.55,
-        "sharpe": 0.52,
+        "annualReturn": 43.81,
+        "annualStd": 87.59,
+        "sharpe": 0.46,
         "days": 253,
         "maxDrawdown": -67.14,
         "worstDay": -16.48
       },
-      "flow": 64.4,
+      "flow": 60.3,
       "flowStats": {
-        "recent5dAvg": 85412,
-        "recent20dAvg": 54138,
-        "ratio": 1.58
+        "recent5dAvg": 76304,
+        "recent20dAvg": 54018,
+        "ratio": 1.41
       },
       "value": 60.2,
-      "compositeScore": 63.8,
+      "compositeScore": 55.5,
       "valueNA": false
     },
     {
@@ -3582,8 +3582,8 @@
         "불화수소"
       ],
       "market": "KOSPI",
-      "currentPrice": 9500,
-      "changePct": 4.17,
+      "currentPrice": 9410,
+      "changePct": -0.95,
       "volume": 1820362,
       "marketCap": 1222710762000,
       "per": 152.05,
@@ -3594,30 +3594,30 @@
       "dividendYield": 0,
       "beta": 1.62,
       "peg": null,
-      "momentum": 47.8,
+      "momentum": 37.0,
       "returns": {
-        "r1m": 19.35,
-        "r3m": -24.0,
-        "r6m": -18.31,
-        "r1y": 22.27
+        "r1m": 7.42,
+        "r3m": -27.05,
+        "r6m": -16.36,
+        "r1y": 14.2
       },
-      "volScore": 78.3,
+      "volScore": 75.4,
       "volStats": {
-        "annualReturn": 78.27,
-        "annualStd": 109.65,
-        "sharpe": 0.68,
+        "annualReturn": 71.28,
+        "annualStd": 109.51,
+        "sharpe": 0.62,
         "days": 253,
         "maxDrawdown": -69.06,
         "worstDay": -18.76
       },
-      "flow": 28.0,
+      "flow": 23.4,
       "flowStats": {
-        "recent5dAvg": 1398290,
-        "recent20dAvg": 1927474,
-        "ratio": 0.73
+        "recent5dAvg": 1213028,
+        "recent20dAvg": 1818041,
+        "ratio": 0.67
       },
       "value": 16.1,
-      "compositeScore": 42.6,
+      "compositeScore": 38.0,
       "valueNA": false
     },
     {
@@ -3628,8 +3628,8 @@
         "GS그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 92500,
-      "changePct": 0.76,
+      "currentPrice": 91200,
+      "changePct": -1.41,
       "volume": 377612,
       "marketCap": 7060057620000,
       "per": 2.98,
@@ -3640,30 +3640,30 @@
       "dividendYield": 4.13,
       "beta": 0.66,
       "peg": null,
-      "momentum": 69.6,
+      "momentum": 65.2,
       "returns": {
-        "r1m": 17.53,
-        "r3m": -25.34,
-        "r6m": 24.83,
-        "r1y": 59.48
+        "r1m": 9.88,
+        "r3m": -27.39,
+        "r6m": 30.47,
+        "r1y": 61.13
       },
       "volScore": 90.6,
       "volStats": {
-        "annualReturn": 63.77,
-        "annualStd": 58.81,
-        "sharpe": 1.02,
+        "annualReturn": 64.78,
+        "annualStd": 58.77,
+        "sharpe": 1.04,
         "days": 253,
         "maxDrawdown": -47.52,
         "worstDay": -12.91
       },
-      "flow": 61.3,
+      "flow": 61.0,
       "flowStats": {
-        "recent5dAvg": 603516,
-        "recent20dAvg": 415701,
-        "ratio": 1.45
+        "recent5dAvg": 592583,
+        "recent20dAvg": 411084,
+        "ratio": 1.44
       },
       "value": 96.0,
-      "compositeScore": 79.4,
+      "compositeScore": 78.2,
       "valueNA": false
     },
     {
@@ -3674,8 +3674,8 @@
         "삼성그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 19580,
-      "changePct": 0.2,
+      "currentPrice": 19720,
+      "changePct": 0.72,
       "volume": 778520,
       "marketCap": 2108705654250,
       "per": 11.69,
@@ -3686,30 +3686,30 @@
       "dividendYield": 6.68,
       "beta": 0.22,
       "peg": null,
-      "momentum": 72.5,
+      "momentum": 73.2,
       "returns": {
-        "r1m": -0.15,
-        "r3m": 3.43,
-        "r6m": 7.05,
-        "r1y": -14.31
+        "r1m": 1.44,
+        "r3m": 3.79,
+        "r6m": 7.88,
+        "r1y": -13.51
       },
-      "volScore": 18.1,
+      "volScore": 20.3,
       "volStats": {
-        "annualReturn": -11.61,
-        "annualStd": 27.57,
-        "sharpe": -0.55,
+        "annualReturn": -10.68,
+        "annualStd": 27.58,
+        "sharpe": -0.51,
         "days": 253,
         "maxDrawdown": -24.71,
         "worstDay": -7.31
       },
-      "flow": 60.0,
+      "flow": 56.9,
       "flowStats": {
-        "recent5dAvg": 555085,
-        "recent20dAvg": 396399,
-        "ratio": 1.4
+        "recent5dAvg": 515741,
+        "recent20dAvg": 404088,
+        "ratio": 1.28
       },
       "value": 60.2,
-      "compositeScore": 52.7,
+      "compositeScore": 52.6,
       "valueNA": false
     },
     {
@@ -3720,8 +3720,8 @@
         "포스코 그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 187500,
-      "changePct": 7.45,
+      "currentPrice": 184400,
+      "changePct": -1.65,
       "volume": 230006,
       "marketCap": 19746060840000,
       "per": 968.71,
@@ -3732,30 +3732,30 @@
       "dividendYield": 0.11,
       "beta": 1.66,
       "peg": 4.51,
-      "momentum": 74.6,
+      "momentum": 70.3,
       "returns": {
-        "r1m": 23.19,
-        "r3m": 2.12,
-        "r6m": -10.29,
-        "r1y": -8.54
+        "r1m": 10.75,
+        "r3m": 0.99,
+        "r6m": -1.76,
+        "r1y": -10.92
       },
-      "volScore": 55.8,
+      "volScore": 52.2,
       "volStats": {
-        "annualReturn": 18.89,
-        "annualStd": 74.54,
-        "sharpe": 0.21,
+        "annualReturn": 16.26,
+        "annualStd": 74.55,
+        "sharpe": 0.17,
         "days": 253,
         "maxDrawdown": -58.75,
         "worstDay": -18.23
       },
-      "flow": 53.4,
+      "flow": 53.6,
       "flowStats": {
-        "recent5dAvg": 301356,
-        "recent20dAvg": 265129,
+        "recent5dAvg": 299977,
+        "recent20dAvg": 262584,
         "ratio": 1.14
       },
       "value": 4.7,
-      "compositeScore": 47.1,
+      "compositeScore": 45.2,
       "valueNA": false
     },
     {
@@ -3765,8 +3765,8 @@
         "음식료업종"
       ],
       "market": "KOSPI",
-      "currentPrice": 116700,
-      "changePct": 0.0,
+      "currentPrice": 120900,
+      "changePct": 3.6,
       "volume": 143685,
       "marketCap": 5175279678800,
       "per": 12.19,
@@ -3777,30 +3777,30 @@
       "dividendYield": 2.73,
       "beta": 0.36,
       "peg": null,
-      "momentum": 52.2,
+      "momentum": 61.6,
       "returns": {
-        "r1m": -0.34,
-        "r3m": -7.6,
-        "r6m": -11.99,
-        "r1y": 9.37
+        "r1m": 6.33,
+        "r3m": -1.71,
+        "r6m": -5.55,
+        "r1y": 15.25
       },
-      "volScore": 63.8,
+      "volScore": 67.4,
       "volStats": {
-        "annualReturn": 14.64,
-        "annualStd": 33.72,
-        "sharpe": 0.33,
+        "annualReturn": 19.92,
+        "annualStd": 33.86,
+        "sharpe": 0.48,
         "days": 253,
         "maxDrawdown": -28.7,
         "worstDay": -6.64
       },
-      "flow": 48.4,
+      "flow": 49.4,
       "flowStats": {
-        "recent5dAvg": 84405,
-        "recent20dAvg": 86146,
-        "ratio": 0.98
+        "recent5dAvg": 86827,
+        "recent20dAvg": 87454,
+        "ratio": 0.99
       },
       "value": 56.2,
-      "compositeScore": 55.2,
+      "compositeScore": 58.6,
       "valueNA": false
     },
     {
@@ -3812,8 +3812,8 @@
         "한진그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 11500,
-      "changePct": 2.22,
+      "currentPrice": 11490,
+      "changePct": -0.09,
       "volume": 621409,
       "marketCap": 1995527102400,
       "per": 92.42,
@@ -3824,30 +3824,30 @@
       "dividendYield": 0,
       "beta": 1.46,
       "peg": null,
-      "momentum": 13.0,
+      "momentum": 15.2,
       "returns": {
-        "r1m": 8.29,
-        "r3m": -28.62,
-        "r6m": -47.13,
-        "r1y": -44.84
+        "r1m": 2.77,
+        "r3m": -27.51,
+        "r6m": -42.26,
+        "r1y": -44.49
       },
-      "volScore": 18.8,
+      "volScore": 19.6,
       "volStats": {
-        "annualReturn": -34.22,
-        "annualStd": 71.12,
-        "sharpe": -0.53,
+        "annualReturn": -33.59,
+        "annualStd": 71.11,
+        "sharpe": -0.52,
         "days": 253,
         "maxDrawdown": -69.07,
         "worstDay": -17.17
       },
-      "flow": 44.9,
+      "flow": 40.7,
       "flowStats": {
-        "recent5dAvg": 214247,
-        "recent20dAvg": 228956,
-        "ratio": 0.94
+        "recent5dAvg": 198393,
+        "recent20dAvg": 224444,
+        "ratio": 0.88
       },
       "value": 39.1,
-      "compositeScore": 29.0,
+      "compositeScore": 28.6,
       "valueNA": false
     },
     {
@@ -3859,8 +3859,8 @@
         "한화그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 65000,
-      "changePct": 1.56,
+      "currentPrice": 67000,
+      "changePct": 3.08,
       "volume": 768044,
       "marketCap": 18268504916300,
       "per": 9.39,
@@ -3871,30 +3871,30 @@
       "dividendYield": 0.51,
       "beta": 1.51,
       "peg": null,
-      "momentum": 63.8,
+      "momentum": 60.9,
       "returns": {
-        "r1m": 31.31,
-        "r3m": -5.52,
-        "r6m": -31.29,
-        "r1y": 39.34
+        "r1m": 25.23,
+        "r3m": -5.1,
+        "r6m": -22.54,
+        "r1y": 44.55
       },
       "volScore": 84.8,
       "volStats": {
-        "annualReturn": 81.35,
-        "annualStd": 100.44,
-        "sharpe": 0.78,
+        "annualReturn": 85.07,
+        "annualStd": 100.47,
+        "sharpe": 0.81,
         "days": 253,
         "maxDrawdown": -72.43,
         "worstDay": -20.93
       },
-      "flow": 40.8,
+      "flow": 41.9,
       "flowStats": {
-        "recent5dAvg": 520514,
-        "recent20dAvg": 587775,
-        "ratio": 0.89
+        "recent5dAvg": 533222,
+        "recent20dAvg": 593305,
+        "ratio": 0.9
       },
       "value": 61.7,
-      "compositeScore": 62.8,
+      "compositeScore": 62.3,
       "valueNA": false
     },
     {
@@ -3906,8 +3906,8 @@
         "지주사"
       ],
       "market": "KOSPI",
-      "currentPrice": 195900,
-      "changePct": -8.67,
+      "currentPrice": 198700,
+      "changePct": 1.43,
       "volume": 213595,
       "marketCap": 8044854619500,
       "per": 12.72,
@@ -3918,30 +3918,30 @@
       "dividendYield": 0.31,
       "beta": 0.93,
       "peg": null,
-      "momentum": 97.1,
+      "momentum": 97.8,
       "returns": {
-        "r1m": -9.31,
-        "r3m": 34.18,
-        "r6m": 70.35,
-        "r1y": 95.31
+        "r1m": -15.98,
+        "r3m": 33.45,
+        "r6m": 89.78,
+        "r1y": 94.23
       },
       "volScore": 93.5,
       "volStats": {
-        "annualReturn": 99.76,
-        "annualStd": 80.91,
-        "sharpe": 1.19,
+        "annualReturn": 99.2,
+        "annualStd": 80.9,
+        "sharpe": 1.18,
         "days": 253,
         "maxDrawdown": -41.33,
         "worstDay": -17.22
       },
-      "flow": 42.5,
+      "flow": 50.5,
       "flowStats": {
-        "recent5dAvg": 419881,
-        "recent20dAvg": 463368,
-        "ratio": 0.91
+        "recent5dAvg": 428243,
+        "recent20dAvg": 419605,
+        "ratio": 1.02
       },
       "value": 52.9,
-      "compositeScore": 71.5,
+      "compositeScore": 73.7,
       "valueNA": false
     },
     {
@@ -3952,8 +3952,8 @@
         "비만치료제(위고비)"
       ],
       "market": "KOSPI",
-      "currentPrice": 447500,
-      "changePct": -6.67,
+      "currentPrice": 457000,
+      "changePct": 2.12,
       "volume": 211485,
       "marketCap": 6322224058500,
       "per": 30.88,
@@ -3964,30 +3964,30 @@
       "dividendYield": 0.39,
       "beta": 0.43,
       "peg": null,
-      "momentum": 51.4,
+      "momentum": 62.3,
       "returns": {
-        "r1m": -6.48,
-        "r3m": -5.49,
-        "r6m": -9.41,
-        "r1y": -1.76
+        "r1m": -6.54,
+        "r3m": -3.89,
+        "r6m": 10.65,
+        "r1y": 1.67
       },
-      "volScore": 61.6,
+      "volScore": 63.8,
       "volStats": {
-        "annualReturn": 26.28,
-        "annualStd": 75.43,
-        "sharpe": 0.3,
+        "annualReturn": 29.72,
+        "annualStd": 75.44,
+        "sharpe": 0.35,
         "days": 253,
         "maxDrawdown": -50.24,
         "worstDay": -16.4
       },
-      "flow": 33.7,
+      "flow": 39.4,
       "flowStats": {
-        "recent5dAvg": 87530,
-        "recent20dAvg": 109864,
-        "ratio": 0.8
+        "recent5dAvg": 93186,
+        "recent20dAvg": 107344,
+        "ratio": 0.87
       },
       "value": 27.7,
-      "compositeScore": 43.6,
+      "compositeScore": 48.3,
       "valueNA": false
     },
     {
@@ -3999,8 +3999,8 @@
         "면역항암제"
       ],
       "market": "KOSPI",
-      "currentPrice": 78400,
-      "changePct": 0.9,
+      "currentPrice": 78900,
+      "changePct": 0.64,
       "volume": 366578,
       "marketCap": 6387737600200,
       "per": 41.11,
@@ -4011,30 +4011,30 @@
       "dividendYield": 0.74,
       "beta": 0.46,
       "peg": null,
-      "momentum": 65.9,
+      "momentum": 66.7,
       "returns": {
-        "r1m": 0.51,
-        "r3m": -3.69,
-        "r6m": 1.16,
-        "r1y": -34.34
+        "r1m": 0.9,
+        "r3m": -2.23,
+        "r6m": 8.98,
+        "r1y": -34.36
       },
-      "volScore": 6.5,
+      "volScore": 7.2,
       "volStats": {
-        "annualReturn": -33.11,
+        "annualReturn": -33.14,
         "annualStd": 42.2,
         "sharpe": -0.87,
         "days": 253,
         "maxDrawdown": -45.57,
         "worstDay": -13.24
       },
-      "flow": 47.6,
+      "flow": 46.4,
       "flowStats": {
-        "recent5dAvg": 223516,
-        "recent20dAvg": 230412,
-        "ratio": 0.97
+        "recent5dAvg": 222737,
+        "recent20dAvg": 233108,
+        "ratio": 0.96
       },
       "value": 28.5,
-      "compositeScore": 37.1,
+      "compositeScore": 37.2,
       "valueNA": false
     },
     {
@@ -4045,8 +4045,8 @@
         "전기차"
       ],
       "market": "KOSPI",
-      "currentPrice": 3565,
-      "changePct": 0.42,
+      "currentPrice": 3675,
+      "changePct": 3.09,
       "volume": 9624123,
       "marketCap": 4941454187880,
       "per": 80.7,
@@ -4057,30 +4057,30 @@
       "dividendYield": 0,
       "beta": 1.06,
       "peg": null,
-      "momentum": 66.7,
+      "momentum": 69.6,
       "returns": {
-        "r1m": 21.26,
-        "r3m": 1.13,
-        "r6m": -24.07,
-        "r1y": -4.17
+        "r1m": 19.51,
+        "r3m": 3.38,
+        "r6m": -14.34,
+        "r1y": -0.68
       },
-      "volScore": 58.7,
+      "volScore": 61.6,
       "volStats": {
-        "annualReturn": 23.27,
-        "annualStd": 75.35,
-        "sharpe": 0.26,
+        "annualReturn": 26.9,
+        "annualStd": 75.41,
+        "sharpe": 0.31,
         "days": 253,
         "maxDrawdown": -49.21,
         "worstDay": -11.86
       },
-      "flow": 59.2,
+      "flow": 50.2,
       "flowStats": {
-        "recent5dAvg": 6034330,
-        "recent20dAvg": 4408534,
-        "ratio": 1.37
+        "recent5dAvg": 4574168,
+        "recent20dAvg": 4545782,
+        "ratio": 1.01
       },
       "value": 31.4,
-      "compositeScore": 54.0,
+      "compositeScore": 53.2,
       "valueNA": false
     },
     {
@@ -4091,8 +4091,8 @@
         "코로나 바이러스"
       ],
       "market": "KOSPI",
-      "currentPrice": 8490,
-      "changePct": 0.0,
+      "currentPrice": 8500,
+      "changePct": 0.12,
       "volume": 83213,
       "marketCap": 490113180700,
       "per": 87.79,
@@ -4103,30 +4103,30 @@
       "dividendYield": 0,
       "beta": 1.26,
       "peg": null,
-      "momentum": 55.1,
+      "momentum": 54.3,
       "returns": {
-        "r1m": 6.79,
-        "r3m": -15.18,
-        "r6m": -7.01,
-        "r1y": -42.48
+        "r1m": 4.17,
+        "r3m": -13.44,
+        "r6m": 0.59,
+        "r1y": -40.81
       },
-      "volScore": 17.4,
+      "volScore": 16.7,
       "volStats": {
-        "annualReturn": -35.36,
-        "annualStd": 64.93,
-        "sharpe": -0.6,
+        "annualReturn": -32.53,
+        "annualStd": 64.87,
+        "sharpe": -0.56,
         "days": 253,
         "maxDrawdown": -53.0,
         "worstDay": -12.51
       },
-      "flow": 68.4,
+      "flow": 70.4,
       "flowStats": {
-        "recent5dAvg": 238286,
-        "recent20dAvg": 137141,
-        "ratio": 1.74
+        "recent5dAvg": 254992,
+        "recent20dAvg": 140327,
+        "ratio": 1.82
       },
       "value": 22.6,
-      "compositeScore": 40.9,
+      "compositeScore": 41.0,
       "valueNA": false
     },
     {
@@ -4137,8 +4137,8 @@
         "면역항암제"
       ],
       "market": "KOSPI",
-      "currentPrice": 64300,
-      "changePct": -0.46,
+      "currentPrice": 67300,
+      "changePct": 4.67,
       "volume": 370508,
       "marketCap": 2899355409000,
       "per": 659.6,
@@ -4151,28 +4151,28 @@
       "peg": null,
       "momentum": 95.7,
       "returns": {
-        "r1m": 69.88,
-        "r3m": 17.55,
-        "r6m": 11.05,
-        "r1y": 38.73
+        "r1m": 44.58,
+        "r3m": 21.26,
+        "r6m": 33.53,
+        "r1y": 49.56
       },
-      "volScore": 84.1,
+      "volScore": 85.5,
       "volStats": {
-        "annualReturn": 75.67,
-        "annualStd": 94.13,
-        "sharpe": 0.77,
+        "annualReturn": 83.25,
+        "annualStd": 94.18,
+        "sharpe": 0.85,
         "days": 253,
         "maxDrawdown": -48.73,
         "worstDay": -17.73
       },
-      "flow": 41.4,
+      "flow": 51.6,
       "flowStats": {
-        "recent5dAvg": 261698,
-        "recent20dAvg": 293176,
-        "ratio": 0.89
+        "recent5dAvg": 295845,
+        "recent20dAvg": 278462,
+        "ratio": 1.06
       },
       "value": 4.7,
-      "compositeScore": 56.5,
+      "compositeScore": 59.4,
       "valueNA": false
     },
     {
@@ -4182,8 +4182,8 @@
         "물류"
       ],
       "market": "KOSPI",
-      "currentPrice": 2535,
-      "changePct": 5.41,
+      "currentPrice": 2600,
+      "changePct": 2.56,
       "volume": 61521,
       "marketCap": 27900000000,
       "per": 2.38,
@@ -4194,30 +4194,30 @@
       "dividendYield": 3.22,
       "beta": 0.78,
       "peg": null,
-      "momentum": 76.8,
+      "momentum": 79.7,
       "returns": {
-        "r1m": 6.96,
-        "r3m": 3.47,
-        "r6m": 7.19,
-        "r1y": -23.18
+        "r1m": 7.66,
+        "r3m": 7.0,
+        "r6m": 12.07,
+        "r1y": -21.69
       },
-      "volScore": 21.0,
+      "volScore": 21.7,
       "volStats": {
-        "annualReturn": -17.56,
-        "annualStd": 42.1,
-        "sharpe": -0.5,
+        "annualReturn": -15.6,
+        "annualStd": 42.18,
+        "sharpe": -0.45,
         "days": 253,
         "maxDrawdown": -39.61,
         "worstDay": -9.71
       },
-      "flow": 55.4,
+      "flow": 57.6,
       "flowStats": {
-        "recent5dAvg": 34373,
-        "recent20dAvg": 28277,
-        "ratio": 1.22
+        "recent5dAvg": 33947,
+        "recent20dAvg": 26040,
+        "ratio": 1.3
       },
       "value": 80.3,
-      "compositeScore": 58.4,
+      "compositeScore": 59.8,
       "valueNA": false
     },
     {
@@ -4227,8 +4227,8 @@
         "증권"
       ],
       "market": "KOSPI",
-      "currentPrice": 7940,
-      "changePct": 3.39,
+      "currentPrice": 7890,
+      "changePct": -0.63,
       "volume": 97942,
       "marketCap": 1329947754870,
       "per": 5.96,
@@ -4239,30 +4239,30 @@
       "dividendYield": 4.94,
       "beta": 1.07,
       "peg": null,
-      "momentum": 28.3,
+      "momentum": 30.4,
       "returns": {
-        "r1m": 4.47,
-        "r3m": -21.39,
-        "r6m": -30.41,
-        "r1y": -13.03
+        "r1m": 1.68,
+        "r3m": -23.47,
+        "r6m": -24.21,
+        "r1y": -13.39
       },
-      "volScore": 36.2,
+      "volScore": 37.0,
       "volStats": {
-        "annualReturn": 1.23,
-        "annualStd": 55.19,
-        "sharpe": -0.04,
+        "annualReturn": 0.82,
+        "annualStd": 55.2,
+        "sharpe": -0.05,
         "days": 253,
         "maxDrawdown": -57.06,
         "worstDay": -12.85
       },
-      "flow": 41.3,
+      "flow": 35.8,
       "flowStats": {
-        "recent5dAvg": 53792,
-        "recent20dAvg": 60369,
-        "ratio": 0.89
+        "recent5dAvg": 50637,
+        "recent20dAvg": 61562,
+        "ratio": 0.82
       },
       "value": 91.6,
-      "compositeScore": 49.3,
+      "compositeScore": 48.7,
       "valueNA": false
     },
     {
@@ -4273,8 +4273,8 @@
         "LG그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 1343,
-      "changePct": -1.4,
+      "currentPrice": 1349,
+      "changePct": 0.45,
       "volume": 6037859,
       "marketCap": 211042707125,
       "per": 102.0,
@@ -4285,30 +4285,30 @@
       "dividendYield": 0,
       "beta": 0.54,
       "peg": null,
-      "momentum": 16.7,
+      "momentum": 21.7,
       "returns": {
-        "r1m": 2.05,
-        "r3m": -18.11,
-        "r6m": -46.81,
-        "r1y": -42.61
+        "r1m": 1.73,
+        "r3m": -18.44,
+        "r6m": -40.96,
+        "r1y": -41.73
       },
-      "volScore": 5.8,
+      "volScore": 6.5,
       "volStats": {
-        "annualReturn": -43.39,
-        "annualStd": 50.37,
-        "sharpe": -0.93,
+        "annualReturn": -41.87,
+        "annualStd": 50.36,
+        "sharpe": -0.9,
         "days": 253,
         "maxDrawdown": -59.56,
         "worstDay": -13.56
       },
-      "flow": 35.8,
+      "flow": 41.1,
       "flowStats": {
-        "recent5dAvg": 51992,
-        "recent20dAvg": 63228,
-        "ratio": 0.82
+        "recent5dAvg": 57180,
+        "recent20dAvg": 64315,
+        "ratio": 0.89
       },
       "value": 51.5,
-      "compositeScore": 27.4,
+      "compositeScore": 30.2,
       "valueNA": false
     },
     {
@@ -4320,8 +4320,8 @@
         "면세점"
       ],
       "market": "KOSPI",
-      "currentPrice": 274500,
-      "changePct": 5.58,
+      "currentPrice": 269000,
+      "changePct": -2.0,
       "volume": 163538,
       "marketCap": 6186593555000,
       "per": 7.66,
@@ -4332,30 +4332,30 @@
       "dividendYield": 0.23,
       "beta": 1.04,
       "peg": null,
-      "momentum": 8.7,
+      "momentum": 11.6,
       "returns": {
-        "r1m": 11.81,
-        "r3m": -28.24,
-        "r6m": -57.77,
-        "r1y": 27.38
+        "r1m": 9.35,
+        "r3m": -32.16,
+        "r6m": -52.97,
+        "r1y": 23.96
       },
-      "volScore": 75.4,
+      "volScore": 72.5,
       "volStats": {
-        "annualReturn": 48.57,
-        "annualStd": 70.05,
-        "sharpe": 0.64,
+        "annualReturn": 45.87,
+        "annualStd": 70.08,
+        "sharpe": 0.6,
         "days": 253,
         "maxDrawdown": -69.01,
         "worstDay": -12.0
       },
-      "flow": 45.9,
+      "flow": 41.2,
       "flowStats": {
-        "recent5dAvg": 69961,
-        "recent20dAvg": 73703,
-        "ratio": 0.95
+        "recent5dAvg": 64827,
+        "recent20dAvg": 72875,
+        "ratio": 0.89
       },
       "value": 85.0,
-      "compositeScore": 53.8,
+      "compositeScore": 52.6,
       "valueNA": false
     },
     {
@@ -4366,8 +4366,8 @@
         "신세계그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 74700,
-      "changePct": 8.89,
+      "currentPrice": 74800,
+      "changePct": 0.13,
       "volume": 364035,
       "marketCap": 2605045313600,
       "per": 16.52,
@@ -4378,30 +4378,30 @@
       "dividendYield": 2.83,
       "beta": 0.49,
       "peg": null,
-      "momentum": 62.3,
+      "momentum": 58.7,
       "returns": {
-        "r1m": 4.62,
-        "r3m": 1.63,
-        "r6m": -16.26,
-        "r1y": -5.44
+        "r1m": 5.06,
+        "r3m": 0.81,
+        "r6m": -10.95,
+        "r1y": -4.35
       },
-      "volScore": 44.9,
+      "volScore": 46.4,
       "volStats": {
-        "annualReturn": 7.05,
-        "annualStd": 50.26,
-        "sharpe": 0.07,
+        "annualReturn": 8.19,
+        "annualStd": 50.25,
+        "sharpe": 0.09,
         "days": 253,
         "maxDrawdown": -51.25,
         "worstDay": -13.65
       },
-      "flow": 46.4,
+      "flow": 54.3,
       "flowStats": {
-        "recent5dAvg": 164288,
-        "recent20dAvg": 172081,
-        "ratio": 0.95
+        "recent5dAvg": 180353,
+        "recent20dAvg": 154011,
+        "ratio": 1.17
       },
       "value": 80.3,
-      "compositeScore": 58.5,
+      "compositeScore": 59.9,
       "valueNA": false
     },
     {
@@ -4412,8 +4412,8 @@
         "이미지센서"
       ],
       "market": "KOSPI",
-      "currentPrice": 16280,
-      "changePct": 1.75,
+      "currentPrice": 16430,
+      "changePct": 0.92,
       "volume": 46407,
       "marketCap": 368041725000,
       "per": 19.48,
@@ -4424,30 +4424,30 @@
       "dividendYield": 4.65,
       "beta": 0.9,
       "peg": null,
-      "momentum": 41.3,
+      "momentum": 47.1,
       "returns": {
-        "r1m": 4.56,
-        "r3m": -14.5,
-        "r6m": -20.97,
-        "r1y": -37.62
+        "r1m": 2.75,
+        "r3m": -13.75,
+        "r6m": -14.78,
+        "r1y": -36.56
       },
-      "volScore": 12.3,
+      "volScore": 14.5,
       "volStats": {
-        "annualReturn": -33.4,
+        "annualReturn": -31.71,
         "annualStd": 52.46,
-        "sharpe": -0.7,
+        "sharpe": -0.67,
         "days": 253,
         "maxDrawdown": -55.78,
         "worstDay": -12.26
       },
-      "flow": 18.4,
+      "flow": 17.0,
       "flowStats": {
-        "recent5dAvg": 34941,
-        "recent20dAvg": 57700,
-        "ratio": 0.61
+        "recent5dAvg": 34155,
+        "recent20dAvg": 58106,
+        "ratio": 0.59
       },
       "value": 47.4,
-      "compositeScore": 29.8,
+      "compositeScore": 31.5,
       "valueNA": false
     },
     {
@@ -4458,8 +4458,8 @@
         "SK그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 6090,
-      "changePct": 4.28,
+      "currentPrice": 5900,
+      "changePct": -3.12,
       "volume": 27260131,
       "marketCap": 2657869029250,
       "per": 19.43,
@@ -4470,30 +4470,30 @@
       "dividendYield": 1.95,
       "beta": 0.69,
       "peg": null,
-      "momentum": 43.5,
+      "momentum": 22.5,
       "returns": {
-        "r1m": 15.56,
-        "r3m": -4.84,
-        "r6m": -44.13,
-        "r1y": 35.33
+        "r1m": 6.88,
+        "r3m": -9.23,
+        "r6m": -58.36,
+        "r1y": 30.68
       },
-      "volScore": 80.4,
+      "volScore": 77.5,
       "volStats": {
-        "annualReturn": 63.72,
-        "annualStd": 84.41,
-        "sharpe": 0.71,
+        "annualReturn": 60.27,
+        "annualStd": 84.48,
+        "sharpe": 0.67,
         "days": 253,
         "maxDrawdown": -66.1,
         "worstDay": -16.22
       },
-      "flow": 49.4,
+      "flow": 51.3,
       "flowStats": {
-        "recent5dAvg": 780800,
-        "recent20dAvg": 787060,
-        "ratio": 0.99
+        "recent5dAvg": 840909,
+        "recent20dAvg": 800407,
+        "ratio": 1.05
       },
       "value": 65.3,
-      "compositeScore": 59.6,
+      "compositeScore": 54.2,
       "valueNA": false
     },
     {
@@ -4504,8 +4504,8 @@
         "SK그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 9960,
-      "changePct": 4.08,
+      "currentPrice": 10310,
+      "changePct": 3.51,
       "volume": 273827,
       "marketCap": 514018335300,
       "per": 35.72,
@@ -4516,30 +4516,30 @@
       "dividendYield": 2.65,
       "beta": 0.59,
       "peg": null,
-      "momentum": 68.1,
+      "momentum": 75.4,
       "returns": {
-        "r1m": 5.51,
-        "r3m": 0.61,
-        "r6m": -4.6,
-        "r1y": -37.79
+        "r1m": 5.96,
+        "r3m": 4.99,
+        "r6m": 6.51,
+        "r1y": -35.12
       },
-      "volScore": 8.0,
+      "volScore": 9.4,
       "volStats": {
-        "annualReturn": -36.34,
-        "annualStd": 47.11,
-        "sharpe": -0.85,
+        "annualReturn": -32.08,
+        "annualStd": 47.25,
+        "sharpe": -0.75,
         "days": 253,
         "maxDrawdown": -49.91,
         "worstDay": -10.96
       },
-      "flow": 41.2,
+      "flow": 54.6,
       "flowStats": {
-        "recent5dAvg": 64707,
-        "recent20dAvg": 72746,
-        "ratio": 0.89
+        "recent5dAvg": 92018,
+        "recent20dAvg": 77761,
+        "ratio": 1.18
       },
       "value": 52.6,
-      "compositeScore": 42.5,
+      "compositeScore": 48.0,
       "valueNA": false
     },
     {
@@ -4550,8 +4550,8 @@
         "해저케이블"
       ],
       "market": "KOSPI",
-      "currentPrice": 21450,
-      "changePct": -0.46,
+      "currentPrice": 20950,
+      "changePct": -2.33,
       "volume": 2807748,
       "marketCap": 8339484959800,
       "per": 17.94,
@@ -4562,30 +4562,30 @@
       "dividendYield": 0,
       "beta": 2.37,
       "peg": null,
-      "momentum": 35.5,
+      "momentum": 25.4,
       "returns": {
-        "r1m": 30.95,
-        "r3m": -21.72,
-        "r6m": -46.31,
-        "r1y": -3.38
+        "r1m": 17.04,
+        "r3m": -26.88,
+        "r6m": -43.76,
+        "r1y": -6.05
       },
-      "volScore": 65.2,
+      "volScore": 63.0,
       "volStats": {
-        "annualReturn": 37.96,
-        "annualStd": 91.96,
-        "sharpe": 0.37,
+        "annualReturn": 35.18,
+        "annualStd": 91.99,
+        "sharpe": 0.34,
         "days": 253,
         "maxDrawdown": -77.59,
         "worstDay": -18.72
       },
-      "flow": 87.1,
+      "flow": 78.2,
       "flowStats": {
-        "recent5dAvg": 6598124,
-        "recent20dAvg": 2656176,
-        "ratio": 2.48
+        "recent5dAvg": 5607402,
+        "recent20dAvg": 2635272,
+        "ratio": 2.13
       },
       "value": 56.6,
-      "compositeScore": 61.1,
+      "compositeScore": 55.8,
       "valueNA": false
     },
     {
@@ -4596,8 +4596,8 @@
         "PCB"
       ],
       "market": "KOSPI",
-      "currentPrice": 79900,
-      "changePct": 3.77,
+      "currentPrice": 77200,
+      "changePct": -3.38,
       "volume": 1144082,
       "marketCap": 9829494424100,
       "per": 39.81,
@@ -4608,30 +4608,30 @@
       "dividendYield": 0.17,
       "beta": 2.1,
       "peg": null,
-      "momentum": 37.0,
+      "momentum": 29.0,
       "returns": {
-        "r1m": 27.64,
-        "r3m": -28.08,
-        "r6m": -33.91,
-        "r1y": -43.57
+        "r1m": 12.87,
+        "r3m": -31.01,
+        "r6m": -26.96,
+        "r1y": -47.23
       },
-      "volScore": 35.5,
+      "volScore": 31.9,
       "volStats": {
-        "annualReturn": -6.91,
+        "annualReturn": -13.61,
         "annualStd": 100.76,
-        "sharpe": -0.1,
+        "sharpe": -0.17,
         "days": 253,
         "maxDrawdown": -63.32,
         "worstDay": -18.45
       },
-      "flow": 27.5,
+      "flow": 21.8,
       "flowStats": {
-        "recent5dAvg": 880000,
-        "recent20dAvg": 1224404,
-        "ratio": 0.72
+        "recent5dAvg": 759057,
+        "recent20dAvg": 1171652,
+        "ratio": 0.65
       },
       "value": 21.2,
-      "compositeScore": 30.3,
+      "compositeScore": 26.0,
       "valueNA": false
     },
     {
@@ -4642,8 +4642,8 @@
         "반도체 장비"
       ],
       "market": "KOSPI",
-      "currentPrice": 11540,
-      "changePct": 3.96,
+      "currentPrice": 11820,
+      "changePct": 2.43,
       "volume": 529524,
       "marketCap": 465216819000,
       "per": 25.88,
@@ -4654,30 +4654,30 @@
       "dividendYield": 0,
       "beta": 1.49,
       "peg": null,
-      "momentum": 13.8,
+      "momentum": 15.9,
       "returns": {
-        "r1m": 6.65,
-        "r3m": -28.37,
-        "r6m": -45.82,
-        "r1y": -25.88
+        "r1m": 0.17,
+        "r3m": -27.22,
+        "r6m": -38.63,
+        "r1y": -26.31
       },
       "volScore": 47.1,
       "volStats": {
-        "annualReturn": 13.89,
-        "annualStd": 94.81,
-        "sharpe": 0.11,
+        "annualReturn": 13.29,
+        "annualStd": 94.8,
+        "sharpe": 0.1,
         "days": 253,
         "maxDrawdown": -77.65,
         "worstDay": -17.9
       },
-      "flow": 37.4,
+      "flow": 40.4,
       "flowStats": {
-        "recent5dAvg": 148873,
-        "recent20dAvg": 176831,
-        "ratio": 0.84
+        "recent5dAvg": 157137,
+        "recent20dAvg": 178599,
+        "ratio": 0.88
       },
       "value": 43.8,
-      "compositeScore": 35.5,
+      "compositeScore": 36.8,
       "valueNA": false
     },
     {
@@ -4688,8 +4688,8 @@
         "효성그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 180800,
-      "changePct": 0.11,
+      "currentPrice": 177400,
+      "changePct": -1.88,
       "volume": 18531,
       "marketCap": 934069158000,
       "per": 39.83,
@@ -4700,30 +4700,30 @@
       "dividendYield": 0,
       "beta": null,
       "peg": null,
-      "momentum": 77.5,
+      "momentum": 73.9,
       "returns": {
-        "r1m": 24.01,
-        "r3m": 4.63,
-        "r6m": -8.92,
-        "r1y": -9.83
+        "r1m": 15.87,
+        "r3m": 3.14,
+        "r6m": -5.08,
+        "r1y": -10.76
       },
       "volScore": 39.9,
       "volStats": {
-        "annualReturn": 4.08,
-        "annualStd": 53.71,
-        "sharpe": 0.01,
+        "annualReturn": 3.05,
+        "annualStd": 53.73,
+        "sharpe": -0.01,
         "days": 253,
         "maxDrawdown": -50.2,
         "worstDay": -15.09
       },
-      "flow": 57.6,
+      "flow": 57.8,
       "flowStats": {
-        "recent5dAvg": 15529,
-        "recent20dAvg": 11916,
-        "ratio": 1.3
+        "recent5dAvg": 15251,
+        "recent20dAvg": 11613,
+        "ratio": 1.31
       },
       "value": 30.3,
-      "compositeScore": 51.3,
+      "compositeScore": 50.5,
       "valueNA": false
     },
     {
@@ -4735,8 +4735,8 @@
         "LG그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 15910,
-      "changePct": 0.95,
+      "currentPrice": 16050,
+      "changePct": 0.88,
       "volume": 1480549,
       "marketCap": 6655026837760,
       "per": 7.17,
@@ -4747,30 +4747,30 @@
       "dividendYield": 4.09,
       "beta": 0.28,
       "peg": 0.78,
-      "momentum": 71.0,
+      "momentum": 72.5,
       "returns": {
-        "r1m": -2.87,
-        "r3m": 7.79,
-        "r6m": 3.85,
-        "r1y": 4.05
+        "r1m": 1.2,
+        "r3m": 6.36,
+        "r6m": 2.1,
+        "r1y": 5.38
       },
-      "volScore": 52.9,
+      "volScore": 56.5,
       "volStats": {
-        "annualReturn": 10.67,
-        "annualStd": 36.67,
-        "sharpe": 0.2,
+        "annualReturn": 11.95,
+        "annualStd": 36.68,
+        "sharpe": 0.23,
         "days": 253,
         "maxDrawdown": -22.85,
         "worstDay": -9.5
       },
-      "flow": 54.6,
+      "flow": 51.4,
       "flowStats": {
-        "recent5dAvg": 1277726,
-        "recent20dAvg": 1080764,
-        "ratio": 1.18
+        "recent5dAvg": 1130208,
+        "recent20dAvg": 1069828,
+        "ratio": 1.06
       },
       "value": 83.2,
-      "compositeScore": 65.4,
+      "compositeScore": 65.9,
       "valueNA": false
     },
     {
@@ -4782,8 +4782,8 @@
         "바이오"
       ],
       "market": "KOSPI",
-      "currentPrice": 42650,
-      "changePct": -0.35,
+      "currentPrice": 47600,
+      "changePct": 11.61,
       "volume": 59937,
       "marketCap": 723953357100,
       "per": 32.7,
@@ -4794,30 +4794,30 @@
       "dividendYield": 1.79,
       "beta": 0.84,
       "peg": null,
-      "momentum": 47.1,
+      "momentum": 74.6,
       "returns": {
-        "r1m": -3.62,
-        "r3m": -22.74,
-        "r6m": 2.9,
-        "r1y": -39.5
+        "r1m": 10.44,
+        "r3m": -13.14,
+        "r6m": 22.84,
+        "r1y": -32.29
       },
-      "volScore": 10.9,
+      "volScore": 18.8,
       "volStats": {
-        "annualReturn": -36.61,
-        "annualStd": 52.2,
-        "sharpe": -0.77,
+        "annualReturn": -24.72,
+        "annualStd": 53.5,
+        "sharpe": -0.53,
         "days": 253,
         "maxDrawdown": -51.07,
         "worstDay": -14.91
       },
-      "flow": 41.7,
+      "flow": 46.3,
       "flowStats": {
-        "recent5dAvg": 51911,
-        "recent20dAvg": 57960,
-        "ratio": 0.9
+        "recent5dAvg": 53789,
+        "recent20dAvg": 56373,
+        "ratio": 0.95
       },
       "value": 57.3,
-      "compositeScore": 39.3,
+      "compositeScore": 49.2,
       "valueNA": false
     },
     {
@@ -4828,8 +4828,8 @@
         "클라우드"
       ],
       "market": "KOSPI",
-      "currentPrice": 62800,
-      "changePct": 0.64,
+      "currentPrice": 63300,
+      "changePct": 0.8,
       "volume": 360555,
       "marketCap": 1536122219100,
       "per": 30.44,
@@ -4840,30 +4840,30 @@
       "dividendYield": 0.94,
       "beta": 0.65,
       "peg": null,
-      "momentum": 73.9,
+      "momentum": 67.4,
       "returns": {
-        "r1m": 3.29,
-        "r3m": -12.17,
-        "r6m": 28.03,
-        "r1y": 86.9
+        "r1m": -18.22,
+        "r3m": -10.59,
+        "r6m": 40.67,
+        "r1y": 91.24
       },
-      "volScore": 91.3,
+      "volScore": 92.0,
       "volStats": {
-        "annualReturn": 104.53,
-        "annualStd": 93.33,
-        "sharpe": 1.08,
+        "annualReturn": 106.82,
+        "annualStd": 93.31,
+        "sharpe": 1.11,
         "days": 253,
         "maxDrawdown": -45.81,
         "worstDay": -18.3
       },
-      "flow": 11.7,
+      "flow": 18.3,
       "flowStats": {
-        "recent5dAvg": 195246,
-        "recent20dAvg": 374839,
-        "ratio": 0.52
+        "recent5dAvg": 195210,
+        "recent20dAvg": 323627,
+        "ratio": 0.6
       },
       "value": 63.1,
-      "compositeScore": 60.0,
+      "compositeScore": 60.2,
       "valueNA": false
     },
     {
@@ -4873,8 +4873,8 @@
         "반도체 후공정"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 34550,
-      "changePct": 1.77,
+      "currentPrice": 33800,
+      "changePct": -2.17,
       "volume": 1382491,
       "marketCap": 1982370007500,
       "per": 181.67,
@@ -4885,30 +4885,30 @@
       "dividendYield": 0.27,
       "beta": 1.43,
       "peg": null,
-      "momentum": 23.9,
+      "momentum": 18.8,
       "returns": {
-        "r1m": 13.84,
-        "r3m": -26.65,
-        "r6m": -36.84,
-        "r1y": -22.88
+        "r1m": 5.62,
+        "r3m": -29.73,
+        "r6m": -31.51,
+        "r1y": -27.78
       },
-      "volScore": 55.8,
+      "volScore": 50.0,
       "volStats": {
-        "annualReturn": 24.73,
-        "annualStd": 101.82,
-        "sharpe": 0.21,
+        "annualReturn": 18.1,
+        "annualStd": 101.75,
+        "sharpe": 0.14,
         "days": 253,
         "maxDrawdown": -58.93,
         "worstDay": -19.49
       },
-      "flow": 42.4,
+      "flow": 45.8,
       "flowStats": {
-        "recent5dAvg": 400112,
-        "recent20dAvg": 442298,
-        "ratio": 0.9
+        "recent5dAvg": 372566,
+        "recent20dAvg": 393224,
+        "ratio": 0.95
       },
       "value": 24.1,
-      "compositeScore": 36.6,
+      "compositeScore": 34.7,
       "valueNA": false
     },
     {
@@ -4918,8 +4918,8 @@
         "신용평가사"
       ],
       "market": "KOSPI",
-      "currentPrice": 17520,
-      "changePct": 1.74,
+      "currentPrice": 17850,
+      "changePct": 1.88,
       "volume": 254465,
       "marketCap": 833598107050,
       "per": 10.25,
@@ -4930,30 +4930,30 @@
       "dividendYield": 3.6,
       "beta": 0.22,
       "peg": null,
-      "momentum": 79.7,
+      "momentum": 84.8,
       "returns": {
-        "r1m": -1.74,
-        "r3m": 7.82,
-        "r6m": 24.26,
-        "r1y": 1.27
+        "r1m": -0.78,
+        "r3m": 9.38,
+        "r6m": 32.22,
+        "r1y": 3.06
       },
-      "volScore": 47.1,
+      "volScore": 51.4,
       "volStats": {
-        "annualReturn": 7.27,
-        "annualStd": 34.69,
-        "sharpe": 0.11,
+        "annualReturn": 9.04,
+        "annualStd": 34.74,
+        "sharpe": 0.16,
         "days": 253,
         "maxDrawdown": -28.02,
         "worstDay": -6.52
       },
-      "flow": 38.4,
+      "flow": 52.2,
       "flowStats": {
-        "recent5dAvg": 69821,
-        "recent20dAvg": 81704,
-        "ratio": 0.85
+        "recent5dAvg": 98794,
+        "recent20dAvg": 90806,
+        "ratio": 1.09
       },
       "value": 60.9,
-      "compositeScore": 56.5,
+      "compositeScore": 62.3,
       "valueNA": false
     },
     {
@@ -4964,8 +4964,8 @@
         "줄기세포"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 10580,
-      "changePct": 0.19,
+      "currentPrice": 10220,
+      "changePct": -3.4,
       "volume": 222856,
       "marketCap": 449676796410,
       "per": 37.98,
@@ -4976,30 +4976,30 @@
       "dividendYield": 0,
       "beta": null,
       "peg": null,
-      "momentum": 88.4,
+      "momentum": 84.1,
       "returns": {
-        "r1m": 26.1,
-        "r3m": 18.61,
-        "r6m": -0.75,
-        "r1y": -37.36
+        "r1m": 21.67,
+        "r3m": 12.93,
+        "r6m": 3.76,
+        "r1y": -43.03
       },
-      "volScore": 32.6,
+      "volScore": 26.1,
       "volStats": {
-        "annualReturn": -8.31,
-        "annualStd": 88.22,
-        "sharpe": -0.13,
+        "annualReturn": -17.93,
+        "annualStd": 88.06,
+        "sharpe": -0.24,
         "days": 253,
         "maxDrawdown": -73.29,
         "worstDay": -20.5
       },
-      "flow": 60.1,
+      "flow": 60.5,
       "flowStats": {
-        "recent5dAvg": 90074,
-        "recent20dAvg": 64126,
-        "ratio": 1.4
+        "recent5dAvg": 89936,
+        "recent20dAvg": 63271,
+        "ratio": 1.42
       },
       "value": 47.8,
-      "compositeScore": 57.2,
+      "compositeScore": 54.6,
       "valueNA": false
     },
     {
@@ -5010,8 +5010,8 @@
         "음식료업종"
       ],
       "market": "KOSPI",
-      "currentPrice": 16710,
-      "changePct": -1.12,
+      "currentPrice": 16920,
+      "changePct": 1.26,
       "volume": 192010,
       "marketCap": 1153697900950,
       "per": 44.98,
@@ -5022,30 +5022,30 @@
       "dividendYield": 3.7,
       "beta": 0.33,
       "peg": null,
-      "momentum": 75.4,
+      "momentum": 78.3,
       "returns": {
-        "r1m": 2.26,
-        "r3m": 7.53,
-        "r6m": 3.72,
-        "r1y": -10.74
+        "r1m": 5.22,
+        "r3m": 9.16,
+        "r6m": 7.77,
+        "r1y": -9.86
       },
       "volScore": 21.0,
       "volStats": {
-        "annualReturn": -8.52,
-        "annualStd": 23.85,
-        "sharpe": -0.5,
+        "annualReturn": -7.53,
+        "annualStd": 23.89,
+        "sharpe": -0.46,
         "days": 253,
         "maxDrawdown": -25.03,
         "worstDay": -6.17
       },
-      "flow": 59.3,
+      "flow": 57.1,
       "flowStats": {
-        "recent5dAvg": 142067,
-        "recent20dAvg": 103487,
-        "ratio": 1.37
+        "recent5dAvg": 132405,
+        "recent20dAvg": 102968,
+        "ratio": 1.29
       },
       "value": 41.2,
-      "compositeScore": 49.2,
+      "compositeScore": 49.4,
       "valueNA": false
     },
     {
@@ -5056,8 +5056,8 @@
         "롯데그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 27350,
-      "changePct": 5.6,
+      "currentPrice": 27850,
+      "changePct": 1.83,
       "volume": 325765,
       "marketCap": 2601224553600,
       "per": 26.43,
@@ -5068,30 +5068,30 @@
       "dividendYield": 4.96,
       "beta": 0.66,
       "peg": null,
-      "momentum": 87.0,
+      "momentum": 89.1,
       "returns": {
-        "r1m": 22.37,
-        "r3m": 10.51,
-        "r6m": 8.1,
-        "r1y": -1.44
+        "r1m": 24.89,
+        "r3m": 12.07,
+        "r6m": 15.32,
+        "r1y": 2.39
       },
-      "volScore": 49.3,
+      "volScore": 55.1,
       "volStats": {
-        "annualReturn": 8.79,
-        "annualStd": 45.44,
-        "sharpe": 0.12,
+        "annualReturn": 12.6,
+        "annualStd": 45.43,
+        "sharpe": 0.2,
         "days": 253,
         "maxDrawdown": -45.08,
         "worstDay": -12.17
       },
-      "flow": 56.5,
+      "flow": 61.1,
       "flowStats": {
-        "recent5dAvg": 501538,
-        "recent20dAvg": 398252,
-        "ratio": 1.26
+        "recent5dAvg": 624217,
+        "recent20dAvg": 432139,
+        "ratio": 1.44
       },
       "value": 69.7,
-      "compositeScore": 65.6,
+      "compositeScore": 68.8,
       "valueNA": false
     },
     {
@@ -5101,8 +5101,8 @@
         "반도체 장비"
       ],
       "market": "KOSPI",
-      "currentPrice": 99000,
-      "changePct": 0.71,
+      "currentPrice": 93800,
+      "changePct": -5.25,
       "volume": 320655,
       "marketCap": 1332449885300,
       "per": 17.64,
@@ -5115,28 +5115,28 @@
       "peg": null,
       "momentum": 99.3,
       "returns": {
-        "r1m": 80.66,
-        "r3m": 45.37,
-        "r6m": 51.61,
-        "r1y": 159.5
+        "r1m": 48.18,
+        "r3m": 34.38,
+        "r6m": 59.25,
+        "r1y": 140.82
       },
       "volScore": 96.4,
       "volStats": {
-        "annualReturn": 153.91,
-        "annualStd": 108.77,
-        "sharpe": 1.38,
+        "annualReturn": 146.56,
+        "annualStd": 108.92,
+        "sharpe": 1.31,
         "days": 253,
         "maxDrawdown": -55.52,
         "worstDay": -20.87
       },
-      "flow": 51.1,
+      "flow": 46.6,
       "flowStats": {
-        "recent5dAvg": 321677,
-        "recent20dAvg": 308316,
-        "ratio": 1.04
+        "recent5dAvg": 286030,
+        "recent20dAvg": 298827,
+        "ratio": 0.96
       },
       "value": 57.7,
-      "compositeScore": 76.1,
+      "compositeScore": 75.0,
       "valueNA": false
     },
     {
@@ -5147,8 +5147,8 @@
         "바이오"
       ],
       "market": "KOSDAQ GLOBAL",
-      "currentPrice": 83300,
-      "changePct": 3.35,
+      "currentPrice": 82900,
+      "changePct": -0.48,
       "volume": 104801,
       "marketCap": 2574301449200,
       "per": 65.13,
@@ -5159,30 +5159,30 @@
       "dividendYield": 0,
       "beta": null,
       "peg": null,
-      "momentum": 39.9,
+      "momentum": 48.6,
       "returns": {
-        "r1m": 16.18,
-        "r3m": -17.69,
-        "r6m": -30.29,
-        "r1y": -19.59
+        "r1m": 10.24,
+        "r3m": -9.6,
+        "r6m": -24.29,
+        "r1y": -23.38
       },
-      "volScore": 37.0,
+      "volScore": 35.5,
       "volStats": {
-        "annualReturn": 1.55,
-        "annualStd": 68.65,
-        "sharpe": -0.03,
+        "annualReturn": -3.37,
+        "annualStd": 68.51,
+        "sharpe": -0.1,
         "days": 253,
         "maxDrawdown": -58.15,
         "worstDay": -15.49
       },
-      "flow": 41.5,
+      "flow": 42.4,
       "flowStats": {
-        "recent5dAvg": 86055,
-        "recent20dAvg": 96299,
-        "ratio": 0.89
+        "recent5dAvg": 86071,
+        "recent20dAvg": 95087,
+        "ratio": 0.91
       },
       "value": 22.6,
-      "compositeScore": 35.2,
+      "compositeScore": 37.3,
       "valueNA": false
     },
     {
@@ -5193,8 +5193,8 @@
         "PCB"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 38000,
-      "changePct": 0.4,
+      "currentPrice": 37500,
+      "changePct": -1.32,
       "volume": 307208,
       "marketCap": 2166106250000,
       "per": 30.38,
@@ -5205,30 +5205,30 @@
       "dividendYield": 0,
       "beta": null,
       "peg": null,
-      "momentum": 10.1,
+      "momentum": 7.2,
       "returns": {
-        "r1m": 11.76,
-        "r3m": -36.67,
-        "r6m": -43.54,
-        "r1y": -14.22
+        "r1m": 2.74,
+        "r3m": -44.61,
+        "r6m": -37.29,
+        "r1y": -17.31
       },
-      "volScore": 59.4,
+      "volScore": 56.5,
       "volStats": {
-        "annualReturn": 28.73,
-        "annualStd": 95.16,
-        "sharpe": 0.27,
+        "annualReturn": 25.04,
+        "annualStd": 95.15,
+        "sharpe": 0.23,
         "days": 253,
         "maxDrawdown": -71.19,
         "worstDay": -18.22
       },
-      "flow": 52.1,
+      "flow": 52.2,
       "flowStats": {
-        "recent5dAvg": 215706,
-        "recent20dAvg": 198658,
+        "recent5dAvg": 207607,
+        "recent20dAvg": 190771,
         "ratio": 1.09
       },
       "value": 30.7,
-      "compositeScore": 38.1,
+      "compositeScore": 36.7,
       "valueNA": false
     },
     {
@@ -5240,8 +5240,8 @@
         "현대자동차그룹"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 19080,
-      "changePct": 2.03,
+      "currentPrice": 19370,
+      "changePct": 1.52,
       "volume": 792691,
       "marketCap": 3898161365000,
       "per": 94.17,
@@ -5252,30 +5252,30 @@
       "dividendYield": 0.13,
       "beta": 2.41,
       "peg": null,
-      "momentum": 48.6,
+      "momentum": 47.8,
       "returns": {
-        "r1m": 30.6,
-        "r3m": -13.47,
-        "r6m": -42.36,
-        "r1y": 126.6
+        "r1m": 29.83,
+        "r3m": -12.35,
+        "r6m": -41.39,
+        "r1y": 124.19
       },
       "volScore": 94.2,
       "volStats": {
-        "annualReturn": 138.79,
-        "annualStd": 107.55,
-        "sharpe": 1.26,
+        "annualReturn": 137.69,
+        "annualStd": 107.53,
+        "sharpe": 1.25,
         "days": 253,
         "maxDrawdown": -68.82,
         "worstDay": -27.62
       },
-      "flow": 20.3,
+      "flow": 31.4,
       "flowStats": {
-        "recent5dAvg": 963265,
-        "recent20dAvg": 1530740,
-        "ratio": 0.63
+        "recent5dAvg": 1245540,
+        "recent20dAvg": 1622879,
+        "ratio": 0.77
       },
       "value": 22.3,
-      "compositeScore": 46.4,
+      "compositeScore": 48.9,
       "valueNA": false
     },
     {
@@ -5286,8 +5286,8 @@
         "고배당"
       ],
       "market": "KOSPI",
-      "currentPrice": 9590,
-      "changePct": 0.0,
+      "currentPrice": 9660,
+      "changePct": 0.73,
       "volume": 1932686,
       "marketCap": 5272931142930,
       "per": null,
@@ -5298,30 +5298,30 @@
       "dividendYield": 0,
       "beta": null,
       "peg": null,
-      "momentum": 59.4,
+      "momentum": 53.6,
       "returns": {
-        "r1m": -1.13,
-        "r3m": -3.33,
-        "r6m": -12.66,
-        "r1y": -16.97
+        "r1m": -1.73,
+        "r3m": -2.52,
+        "r6m": -10.31,
+        "r1y": -16.36
       },
       "volScore": 0.0,
       "volStats": {
-        "annualReturn": -17.78,
-        "annualStd": 12.72,
-        "sharpe": -1.67,
+        "annualReturn": -17.05,
+        "annualStd": 12.75,
+        "sharpe": -1.61,
         "days": 253,
         "maxDrawdown": -20.29,
         "worstDay": -2.83
       },
-      "flow": 43.8,
+      "flow": 50.1,
       "flowStats": {
-        "recent5dAvg": 674633,
-        "recent20dAvg": 731182,
-        "ratio": 0.92
+        "recent5dAvg": 730615,
+        "recent20dAvg": 729042,
+        "ratio": 1.0
       },
-      "value": 34.4,
-      "compositeScore": 34.4,
+      "value": 34.6,
+      "compositeScore": 34.6,
       "valueNA": true
     },
     {
@@ -5333,7 +5333,7 @@
       ],
       "market": "KOSPI",
       "currentPrice": 21050,
-      "changePct": -3.0,
+      "changePct": 0.0,
       "volume": 14196,
       "marketCap": 256367536320,
       "per": 14.22,
@@ -5344,30 +5344,30 @@
       "dividendYield": 3.67,
       "beta": 0.66,
       "peg": null,
-      "momentum": 96.4,
+      "momentum": 94.2,
       "returns": {
-        "r1m": 21.96,
-        "r3m": 41.56,
-        "r6m": 28.67,
-        "r1y": 6.15
+        "r1m": -5.61,
+        "r3m": 41.18,
+        "r6m": 34.94,
+        "r1y": 5.89
       },
-      "volScore": 60.9,
+      "volScore": 60.1,
       "volStats": {
-        "annualReturn": 18.0,
+        "annualReturn": 17.75,
         "annualStd": 50.69,
-        "sharpe": 0.29,
+        "sharpe": 0.28,
         "days": 253,
         "maxDrawdown": -37.77,
         "worstDay": -13.05
       },
       "flow": 10,
       "flowStats": {
-        "recent5dAvg": 115035,
-        "recent20dAvg": 350719,
-        "ratio": 0.33
+        "recent5dAvg": 90105,
+        "recent20dAvg": 288460,
+        "ratio": 0.31
       },
       "value": 80.3,
-      "compositeScore": 61.9,
+      "compositeScore": 61.1,
       "valueNA": false
     },
     {
@@ -5378,8 +5378,8 @@
         "K-콘텐츠"
       ],
       "market": "KOSPI",
-      "currentPrice": 65800,
-      "changePct": 1.08,
+      "currentPrice": 64500,
+      "changePct": -1.98,
       "volume": 90874,
       "marketCap": 2738955862500,
       "per": 8.04,
@@ -5390,30 +5390,30 @@
       "dividendYield": 3.8,
       "beta": 0.53,
       "peg": null,
-      "momentum": 63.0,
+      "momentum": 60.1,
       "returns": {
-        "r1m": 4.11,
-        "r3m": -1.64,
-        "r6m": -10.72,
-        "r1y": -8.36
+        "r1m": 6.61,
+        "r3m": -1.68,
+        "r6m": -8.64,
+        "r1y": -9.79
       },
-      "volScore": 39.9,
+      "volScore": 37.7,
       "volStats": {
-        "annualReturn": 3.81,
-        "annualStd": 49.19,
-        "sharpe": 0.01,
+        "annualReturn": 2.26,
+        "annualStd": 49.22,
+        "sharpe": -0.03,
         "days": 253,
         "maxDrawdown": -33.1,
         "worstDay": -23.23
       },
-      "flow": 57.5,
+      "flow": 61.1,
       "flowStats": {
-        "recent5dAvg": 82919,
-        "recent20dAvg": 63687,
-        "ratio": 1.3
+        "recent5dAvg": 88507,
+        "recent20dAvg": 61263,
+        "ratio": 1.44
       },
       "value": 51.5,
-      "compositeScore": 53.0,
+      "compositeScore": 52.6,
       "valueNA": false
     },
     {
@@ -5424,8 +5424,8 @@
         "BGF그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 131500,
-      "changePct": -2.81,
+      "currentPrice": 133800,
+      "changePct": 1.75,
       "volume": 89880,
       "marketCap": 2226167092800,
       "per": 11.59,
@@ -5436,30 +5436,30 @@
       "dividendYield": 3.09,
       "beta": -0.06,
       "peg": 2.18,
-      "momentum": 56.5,
+      "momentum": 57.2,
       "returns": {
-        "r1m": -7.07,
-        "r3m": -10.91,
-        "r6m": 1.62,
-        "r1y": 20.31
+        "r1m": -2.19,
+        "r3m": -10.92,
+        "r6m": 5.27,
+        "r1y": 24.12
       },
-      "volScore": 72.5,
+      "volScore": 75.4,
       "volStats": {
-        "annualReturn": 29.45,
+        "annualReturn": 32.57,
         "annualStd": 47.14,
-        "sharpe": 0.55,
+        "sharpe": 0.62,
         "days": 253,
         "maxDrawdown": -26.93,
         "worstDay": -11.3
       },
-      "flow": 39.7,
+      "flow": 42.3,
       "flowStats": {
-        "recent5dAvg": 41913,
-        "recent20dAvg": 48117,
-        "ratio": 0.87
+        "recent5dAvg": 42223,
+        "recent20dAvg": 46717,
+        "ratio": 0.9
       },
       "value": 51.5,
-      "compositeScore": 55.0,
+      "compositeScore": 56.6,
       "valueNA": false
     },
     {
@@ -5470,8 +5470,8 @@
         "미래에셋 그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 21700,
-      "changePct": -0.46,
+      "currentPrice": 21900,
+      "changePct": 0.92,
       "volume": 1591374,
       "marketCap": 2626547400000,
       "per": 9.31,
@@ -5482,30 +5482,30 @@
       "dividendYield": 0,
       "beta": 0.12,
       "peg": null,
-      "momentum": 89.1,
+      "momentum": 81.9,
       "returns": {
-        "r1m": 22.95,
-        "r3m": 8.94,
-        "r6m": 16.73,
-        "r1y": 139.25
+        "r1m": 15.63,
+        "r3m": 10.27,
+        "r6m": 4.29,
+        "r1y": 136.25
       },
       "volScore": 94.9,
       "volStats": {
-        "annualReturn": 148.31,
-        "annualStd": 113.14,
-        "sharpe": 1.28,
+        "annualReturn": 147.03,
+        "annualStd": 113.13,
+        "sharpe": 1.27,
         "days": 253,
         "maxDrawdown": -59.1,
         "worstDay": -29.96
       },
-      "flow": 85.9,
+      "flow": 41.3,
       "flowStats": {
-        "recent5dAvg": 1084570,
-        "recent20dAvg": 445051,
-        "ratio": 2.44
+        "recent5dAvg": 398989,
+        "recent20dAvg": 447368,
+        "ratio": 0.89
       },
       "value": 88.0,
-      "compositeScore": 89.5,
+      "compositeScore": 76.5,
       "valueNA": false
     },
     {
@@ -5516,8 +5516,8 @@
         "에코프로그룹"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 21500,
-      "changePct": 5.13,
+      "currentPrice": 21100,
+      "changePct": -1.86,
       "volume": 277960,
       "marketCap": 643930412400,
       "per": 33.34,
@@ -5528,30 +5528,30 @@
       "dividendYield": 0.65,
       "beta": 0.9,
       "peg": null,
-      "momentum": 40.6,
+      "momentum": 38.4,
       "returns": {
-        "r1m": -4.23,
-        "r3m": -6.32,
-        "r6m": -24.83,
-        "r1y": -12.42
+        "r1m": -11.72,
+        "r3m": -7.25,
+        "r6m": -21.12,
+        "r1y": -13.88
       },
-      "volScore": 52.9,
+      "volScore": 53.6,
       "volStats": {
-        "annualReturn": 20.52,
-        "annualStd": 83.68,
-        "sharpe": 0.2,
+        "annualReturn": 18.86,
+        "annualStd": 83.7,
+        "sharpe": 0.18,
         "days": 253,
         "maxDrawdown": -56.1,
         "worstDay": -17.0
       },
-      "flow": 31.6,
+      "flow": 32.3,
       "flowStats": {
-        "recent5dAvg": 107036,
-        "recent20dAvg": 138983,
-        "ratio": 0.77
+        "recent5dAvg": 102886,
+        "recent20dAvg": 132042,
+        "ratio": 0.78
       },
       "value": 22.3,
-      "compositeScore": 36.8,
+      "compositeScore": 36.6,
       "valueNA": false
     },
     {
@@ -5562,8 +5562,8 @@
         "K-뷰티"
       ],
       "market": "KOSPI",
-      "currentPrice": 11460,
-      "changePct": 7.81,
+      "currentPrice": 11660,
+      "changePct": 1.75,
       "volume": 51069,
       "marketCap": 214249407550,
       "per": 79.09,
@@ -5574,30 +5574,30 @@
       "dividendYield": 2.85,
       "beta": 0.51,
       "peg": null,
-      "momentum": 83.3,
+      "momentum": 87.0,
       "returns": {
-        "r1m": 12.02,
-        "r3m": 8.01,
-        "r6m": 17.3,
-        "r1y": 2.23
+        "r1m": 12.12,
+        "r3m": 12.12,
+        "r6m": 26.46,
+        "r1y": 3.74
       },
-      "volScore": 55.8,
+      "volScore": 58.7,
       "volStats": {
-        "annualReturn": 13.38,
-        "annualStd": 47.79,
-        "sharpe": 0.21,
+        "annualReturn": 14.86,
+        "annualStd": 47.82,
+        "sharpe": 0.24,
         "days": 253,
         "maxDrawdown": -33.36,
         "worstDay": -10.08
       },
-      "flow": 51.8,
+      "flow": 52.7,
       "flowStats": {
-        "recent5dAvg": 29715,
-        "recent20dAvg": 27742,
-        "ratio": 1.07
+        "recent5dAvg": 32053,
+        "recent20dAvg": 28956,
+        "ratio": 1.11
       },
       "value": 50.0,
-      "compositeScore": 60.2,
+      "compositeScore": 62.1,
       "valueNA": false
     },
     {
@@ -5608,8 +5608,8 @@
         "K-뷰티"
       ],
       "market": "KOSPI",
-      "currentPrice": 28900,
-      "changePct": -2.86,
+      "currentPrice": 29400,
+      "changePct": 1.73,
       "volume": 157175,
       "marketCap": 1693548687000,
       "per": 23.54,
@@ -5620,30 +5620,30 @@
       "dividendYield": 1.82,
       "beta": 1.03,
       "peg": null,
-      "momentum": 89.9,
+      "momentum": 91.3,
       "returns": {
-        "r1m": 8.44,
-        "r3m": 9.47,
-        "r6m": 31.36,
-        "r1y": 0.35
+        "r1m": 10.94,
+        "r3m": 11.15,
+        "r6m": 37.7,
+        "r1y": 3.34
       },
-      "volScore": 51.4,
+      "volScore": 56.5,
       "volStats": {
-        "annualReturn": 11.07,
-        "annualStd": 46.67,
-        "sharpe": 0.16,
+        "annualReturn": 14.02,
+        "annualStd": 46.68,
+        "sharpe": 0.23,
         "days": 253,
         "maxDrawdown": -41.65,
         "worstDay": -10.53
       },
-      "flow": 52.0,
+      "flow": 52.5,
       "flowStats": {
-        "recent5dAvg": 108004,
-        "recent20dAvg": 100122,
-        "ratio": 1.08
+        "recent5dAvg": 111609,
+        "recent20dAvg": 101597,
+        "ratio": 1.1
       },
       "value": 58.0,
-      "compositeScore": 62.8,
+      "compositeScore": 64.6,
       "valueNA": false
     },
     {
@@ -5654,8 +5654,8 @@
         "K-뷰티"
       ],
       "market": "KOSPI",
-      "currentPrice": 141200,
-      "changePct": -0.84,
+      "currentPrice": 144000,
+      "changePct": 1.98,
       "volume": 313061,
       "marketCap": 6498545524900,
       "per": 55.59,
@@ -5666,30 +5666,30 @@
       "dividendYield": 1.13,
       "beta": 1.18,
       "peg": null,
-      "momentum": 84.8,
+      "momentum": 86.2,
       "returns": {
-        "r1m": 11.18,
-        "r3m": -1.47,
-        "r6m": 31.35,
-        "r1y": 10.75
+        "r1m": 11.8,
+        "r3m": 2.27,
+        "r6m": 37.14,
+        "r1y": 15.11
       },
-      "volScore": 66.7,
+      "volScore": 65.9,
       "volStats": {
-        "annualReturn": 22.45,
-        "annualStd": 50.27,
-        "sharpe": 0.38,
+        "annualReturn": 26.32,
+        "annualStd": 50.26,
+        "sharpe": 0.45,
         "days": 253,
         "maxDrawdown": -41.73,
         "worstDay": -9.52
       },
-      "flow": 38.4,
+      "flow": 34.2,
       "flowStats": {
-        "recent5dAvg": 181761,
-        "recent20dAvg": 212645,
-        "ratio": 0.85
+        "recent5dAvg": 172783,
+        "recent20dAvg": 215191,
+        "ratio": 0.8
       },
       "value": 28.8,
-      "compositeScore": 54.7,
+      "compositeScore": 53.8,
       "valueNA": false
     },
     {
@@ -5700,8 +5700,8 @@
         "롯데그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 46250,
-      "changePct": 5.59,
+      "currentPrice": 45850,
+      "changePct": -0.86,
       "volume": 510698,
       "marketCap": 3178583604100,
       "per": 172.76,
@@ -5712,30 +5712,30 @@
       "dividendYield": 0,
       "beta": 1.41,
       "peg": null,
-      "momentum": 92.8,
+      "momentum": 87.7,
       "returns": {
-        "r1m": 47.06,
-        "r3m": 25.51,
-        "r6m": -16.37,
-        "r1y": 8.06
+        "r1m": 29.15,
+        "r3m": 21.14,
+        "r6m": -2.55,
+        "r1y": 17.11
       },
-      "volScore": 71.0,
+      "volScore": 73.9,
       "volStats": {
-        "annualReturn": 56.67,
-        "annualStd": 100.01,
-        "sharpe": 0.53,
+        "annualReturn": 64.33,
+        "annualStd": 99.63,
+        "sharpe": 0.61,
         "days": 253,
         "maxDrawdown": -69.17,
         "worstDay": -17.65
       },
-      "flow": 52.5,
+      "flow": 50.8,
       "flowStats": {
-        "recent5dAvg": 308938,
-        "recent20dAvg": 280726,
-        "ratio": 1.1
+        "recent5dAvg": 283021,
+        "recent20dAvg": 273967,
+        "ratio": 1.03
       },
       "value": 35.0,
-      "compositeScore": 62.8,
+      "compositeScore": 61.8,
       "valueNA": false
     },
     {
@@ -5746,8 +5746,8 @@
         "가전"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 2695,
-      "changePct": 3.45,
+      "currentPrice": 2845,
+      "changePct": 5.57,
       "volume": 65663,
       "marketCap": 74174713750,
       "per": 18.91,
@@ -5758,30 +5758,30 @@
       "dividendYield": 2.28,
       "beta": 0.85,
       "peg": null,
-      "momentum": 42.0,
+      "momentum": 55.8,
       "returns": {
-        "r1m": 19.51,
-        "r3m": -19.19,
-        "r6m": -29.36,
-        "r1y": -51.35
+        "r1m": 23.7,
+        "r3m": -13.0,
+        "r6m": -18.71,
+        "r1y": -49.38
       },
-      "volScore": 16.7,
+      "volScore": 15.9,
       "volStats": {
-        "annualReturn": -44.38,
-        "annualStd": 76.45,
-        "sharpe": -0.63,
+        "annualReturn": -40.26,
+        "annualStd": 76.65,
+        "sharpe": -0.57,
         "days": 253,
         "maxDrawdown": -62.33,
         "worstDay": -15.12
       },
-      "flow": 56.6,
+      "flow": 61.4,
       "flowStats": {
-        "recent5dAvg": 27459,
-        "recent20dAvg": 21725,
-        "ratio": 1.26
+        "recent5dAvg": 35761,
+        "recent20dAvg": 24562,
+        "ratio": 1.46
       },
       "value": 60.9,
-      "compositeScore": 44.0,
+      "compositeScore": 48.5,
       "valueNA": false
     },
     {
@@ -5791,8 +5791,8 @@
         "항공"
       ],
       "market": "KOSPI",
-      "currentPrice": 8510,
-      "changePct": -2.07,
+      "currentPrice": 8350,
+      "changePct": -1.88,
       "volume": 74062,
       "marketCap": 1421335905900,
       "per": 7.29,
@@ -5803,30 +5803,30 @@
       "dividendYield": 0,
       "beta": 0.51,
       "peg": null,
-      "momentum": 84.1,
+      "momentum": 77.5,
       "returns": {
-        "r1m": 8.96,
-        "r3m": 5.32,
-        "r6m": 24.42,
-        "r1y": 3.28
+        "r1m": -4.79,
+        "r3m": 2.96,
+        "r6m": 24.07,
+        "r1y": 1.83
       },
-      "volScore": 52.9,
+      "volScore": 52.2,
       "volStats": {
-        "annualReturn": 12.34,
-        "annualStd": 43.33,
-        "sharpe": 0.2,
+        "annualReturn": 10.95,
+        "annualStd": 43.37,
+        "sharpe": 0.17,
         "days": 253,
         "maxDrawdown": -20.02,
         "worstDay": -7.95
       },
-      "flow": 48.5,
+      "flow": 50.8,
       "flowStats": {
-        "recent5dAvg": 124704,
-        "recent20dAvg": 127066,
-        "ratio": 0.98
+        "recent5dAvg": 112662,
+        "recent20dAvg": 109027,
+        "ratio": 1.03
       },
       "value": 71.2,
-      "compositeScore": 64.2,
+      "compositeScore": 62.9,
       "valueNA": false
     },
     {
@@ -5837,8 +5837,8 @@
         "현대백화점그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 12700,
-      "changePct": 11.21,
+      "currentPrice": 12650,
+      "changePct": -0.39,
       "volume": 310039,
       "marketCap": 2043905386110,
       "per": 0.33,
@@ -5849,30 +5849,30 @@
       "dividendYield": 1.86,
       "beta": 0.93,
       "peg": null,
-      "momentum": 79.0,
+      "momentum": 81.2,
       "returns": {
-        "r1m": 22.94,
-        "r3m": 6.63,
-        "r6m": 0.47,
-        "r1y": 56.4
+        "r1m": 18.89,
+        "r3m": 5.68,
+        "r6m": 5.15,
+        "r1y": 58.13
       },
-      "volScore": 88.4,
+      "volScore": 89.9,
       "volStats": {
-        "annualReturn": 63.22,
-        "annualStd": 61.37,
-        "sharpe": 0.97,
+        "annualReturn": 64.3,
+        "annualStd": 61.35,
+        "sharpe": 0.99,
         "days": 253,
         "maxDrawdown": -44.91,
         "worstDay": -13.41
       },
-      "flow": 68.5,
+      "flow": 72.0,
       "flowStats": {
-        "recent5dAvg": 301675,
-        "recent20dAvg": 173192,
-        "ratio": 1.74
+        "recent5dAvg": 353915,
+        "recent20dAvg": 188102,
+        "ratio": 1.88
       },
       "value": 99.3,
-      "compositeScore": 83.8,
+      "compositeScore": 85.6,
       "valueNA": false
     },
     {
@@ -5883,8 +5883,8 @@
         "두산그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 643000,
-      "changePct": 0.0,
+      "currentPrice": 624000,
+      "changePct": -2.95,
       "volume": 118100,
       "marketCap": 29067933825000,
       "per": 220.26,
@@ -5895,30 +5895,30 @@
       "dividendYield": 0.26,
       "beta": 1.94,
       "peg": null,
-      "momentum": 1.4,
+      "momentum": 0.7,
       "returns": {
-        "r1m": 8.07,
-        "r3m": -43.7,
-        "r6m": -63.05,
-        "r1y": -24.71
+        "r1m": -0.32,
+        "r3m": -50.9,
+        "r6m": -60.46,
+        "r1y": -29.89
       },
-      "volScore": 52.2,
+      "volScore": 47.1,
       "volStats": {
-        "annualReturn": 21.15,
-        "annualStd": 100.04,
-        "sharpe": 0.18,
+        "annualReturn": 13.98,
+        "annualStd": 100.0,
+        "sharpe": 0.1,
         "days": 253,
         "maxDrawdown": -76.53,
         "worstDay": -17.48
       },
-      "flow": 53.4,
+      "flow": 49.7,
       "flowStats": {
-        "recent5dAvg": 172800,
-        "recent20dAvg": 152364,
-        "ratio": 1.13
+        "recent5dAvg": 148130,
+        "recent20dAvg": 148644,
+        "ratio": 1.0
       },
       "value": 35.4,
-      "compositeScore": 35.6,
+      "compositeScore": 33.2,
       "valueNA": false
     },
     {
@@ -5931,7 +5931,7 @@
       ],
       "market": "KOSPI",
       "currentPrice": 49650,
-      "changePct": -0.6,
+      "changePct": 0.0,
       "volume": 2776295,
       "marketCap": 63607721797800,
       "per": 183.04,
@@ -5942,30 +5942,30 @@
       "dividendYield": 0,
       "beta": 1.9,
       "peg": null,
-      "momentum": 9.4,
+      "momentum": 8.0,
       "returns": {
-        "r1m": 16.69,
-        "r3m": -37.31,
-        "r6m": -48.06,
-        "r1y": -36.1
+        "r1m": 6.43,
+        "r3m": -43.52,
+        "r6m": -42.13,
+        "r1y": -36.02
       },
       "volScore": 25.4,
       "volStats": {
-        "annualReturn": -18.95,
+        "annualReturn": -18.82,
         "annualStd": 71.81,
         "sharpe": -0.31,
         "days": 253,
         "maxDrawdown": -71.41,
         "worstDay": -16.82
       },
-      "flow": 56.8,
+      "flow": 56.0,
       "flowStats": {
-        "recent5dAvg": 3270185,
-        "recent20dAvg": 2571090,
-        "ratio": 1.27
+        "recent5dAvg": 3089617,
+        "recent20dAvg": 2489329,
+        "ratio": 1.24
       },
       "value": 32.1,
-      "compositeScore": 30.9,
+      "compositeScore": 30.4,
       "valueNA": false
     },
     {
@@ -5976,8 +5976,8 @@
         "두산그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 48500,
-      "changePct": -0.1,
+      "currentPrice": 48300,
+      "changePct": -0.41,
       "volume": 376536,
       "marketCap": 6527798026500,
       "per": 5.48,
@@ -5988,30 +5988,30 @@
       "dividendYield": 2.61,
       "beta": 0.87,
       "peg": null,
-      "momentum": 21.0,
+      "momentum": 24.6,
       "returns": {
-        "r1m": -7.09,
-        "r3m": -22.77,
-        "r6m": -26.29,
-        "r1y": -15.51
+        "r1m": -9.89,
+        "r3m": -24.18,
+        "r6m": -20.95,
+        "r1y": -13.6
       },
-      "volScore": 31.2,
+      "volScore": 34.1,
       "volStats": {
-        "annualReturn": -4.37,
-        "annualStd": 49.71,
-        "sharpe": -0.16,
+        "annualReturn": -2.17,
+        "annualStd": 49.64,
+        "sharpe": -0.11,
         "days": 253,
         "maxDrawdown": -37.74,
         "worstDay": -18.18
       },
-      "flow": 33.8,
+      "flow": 28.7,
       "flowStats": {
-        "recent5dAvg": 166838,
-        "recent20dAvg": 209335,
-        "ratio": 0.8
+        "recent5dAvg": 149748,
+        "recent20dAvg": 203952,
+        "ratio": 0.73
       },
       "value": 78.1,
-      "compositeScore": 41.0,
+      "compositeScore": 41.4,
       "valueNA": false
     },
     {
@@ -6022,8 +6022,8 @@
         "GS그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 32500,
-      "changePct": -0.46,
+      "currentPrice": 31800,
+      "changePct": -2.15,
       "volume": 689588,
       "marketCap": 2426235241500,
       "per": 6.05,
@@ -6034,30 +6034,30 @@
       "dividendYield": 1.77,
       "beta": 0.85,
       "peg": null,
-      "momentum": 76.1,
+      "momentum": 71.7,
       "returns": {
-        "r1m": 8.15,
-        "r3m": -5.11,
-        "r6m": 17.33,
-        "r1y": 68.48
+        "r1m": 0.32,
+        "r3m": -9.66,
+        "r6m": 24.22,
+        "r1y": 65.97
       },
       "volScore": 88.4,
       "volStats": {
-        "annualReturn": 91.64,
-        "annualStd": 90.57,
-        "sharpe": 0.97,
+        "annualReturn": 90.16,
+        "annualStd": 90.6,
+        "sharpe": 0.96,
         "days": 253,
         "maxDrawdown": -48.49,
         "worstDay": -12.94
       },
-      "flow": 55.2,
+      "flow": 54.8,
       "flowStats": {
-        "recent5dAvg": 1499057,
-        "recent20dAvg": 1239030,
-        "ratio": 1.21
+        "recent5dAvg": 1384497,
+        "recent20dAvg": 1163437,
+        "ratio": 1.19
       },
       "value": 91.2,
-      "compositeScore": 77.7,
+      "compositeScore": 76.5,
       "valueNA": false
     },
     {
@@ -6068,8 +6068,8 @@
         "롯데그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 58400,
-      "changePct": 0.34,
+      "currentPrice": 58300,
+      "changePct": -0.17,
       "volume": 49232,
       "marketCap": 1111067272800,
       "per": 8.47,
@@ -6080,30 +6080,30 @@
       "dividendYield": 3.88,
       "beta": 0.37,
       "peg": null,
-      "momentum": 97.8,
+      "momentum": 98.6,
       "returns": {
-        "r1m": 0.0,
-        "r3m": 14.73,
-        "r6m": 94.34,
-        "r1y": 81.09
+        "r1m": -0.34,
+        "r3m": 15.9,
+        "r6m": 98.64,
+        "r1y": 77.74
       },
       "volScore": 97.8,
       "volStats": {
-        "annualReturn": 65.91,
-        "annualStd": 36.39,
-        "sharpe": 1.71,
+        "annualReturn": 64.03,
+        "annualStd": 36.36,
+        "sharpe": 1.66,
         "days": 253,
         "maxDrawdown": -20.52,
         "worstDay": -5.01
       },
-      "flow": 10,
+      "flow": 31.3,
       "flowStats": {
-        "recent5dAvg": 36949,
-        "recent20dAvg": 106710,
-        "ratio": 0.35
+        "recent5dAvg": 93399,
+        "recent20dAvg": 121857,
+        "ratio": 0.77
       },
       "value": 73.7,
-      "compositeScore": 69.8,
+      "compositeScore": 75.4,
       "valueNA": false
     },
     {
@@ -6114,8 +6114,8 @@
         "HD현대그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 83900,
-      "changePct": 1.21,
+      "currentPrice": 82200,
+      "changePct": -2.03,
       "volume": 241810,
       "marketCap": 7135570463300,
       "per": 7.31,
@@ -6126,30 +6126,30 @@
       "dividendYield": 0.37,
       "beta": 1.44,
       "peg": null,
-      "momentum": 5.1,
+      "momentum": 2.9,
       "returns": {
-        "r1m": 2.07,
-        "r3m": -40.07,
-        "r6m": -43.2,
-        "r1y": -13.42
+        "r1m": -10.07,
+        "r3m": -41.29,
+        "r6m": -38.1,
+        "r1y": -13.11
       },
-      "volScore": 49.3,
+      "volScore": 48.6,
       "volStats": {
-        "annualReturn": 12.61,
-        "annualStd": 74.36,
-        "sharpe": 0.12,
+        "annualReturn": 12.96,
+        "annualStd": 74.35,
+        "sharpe": 0.13,
         "days": 253,
         "maxDrawdown": -63.3,
         "worstDay": -15.98
       },
-      "flow": 34.4,
+      "flow": 30.7,
       "flowStats": {
-        "recent5dAvg": 204189,
-        "recent20dAvg": 253500,
-        "ratio": 0.81
+        "recent5dAvg": 184123,
+        "recent20dAvg": 242744,
+        "ratio": 0.76
       },
       "value": 79.9,
-      "compositeScore": 42.2,
+      "compositeScore": 40.5,
       "valueNA": false
     },
     {
@@ -6160,8 +6160,8 @@
         "HD현대그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 158400,
-      "changePct": 7.68,
+      "currentPrice": 160000,
+      "changePct": 1.01,
       "volume": 218001,
       "marketCap": 22236553427500,
       "per": 18.91,
@@ -6172,30 +6172,30 @@
       "dividendYield": 1.88,
       "beta": 1.15,
       "peg": null,
-      "momentum": 26.1,
+      "momentum": 29.7,
       "returns": {
-        "r1m": 30.05,
-        "r3m": -34.14,
-        "r6m": -41.66,
-        "r1y": -22.35
+        "r1m": 25.98,
+        "r3m": -34.29,
+        "r6m": -35.48,
+        "r1y": -20.6
       },
-      "volScore": 30.4,
+      "volScore": 32.6,
       "volStats": {
-        "annualReturn": -7.33,
+        "annualReturn": -5.09,
         "annualStd": 60.1,
-        "sharpe": -0.18,
+        "sharpe": -0.14,
         "days": 253,
         "maxDrawdown": -65.38,
         "worstDay": -10.14
       },
-      "flow": 64.5,
+      "flow": 65.6,
       "flowStats": {
-        "recent5dAvg": 353612,
-        "recent20dAvg": 223980,
-        "ratio": 1.58
+        "recent5dAvg": 387343,
+        "recent20dAvg": 238643,
+        "ratio": 1.62
       },
       "value": 65.0,
-      "compositeScore": 46.5,
+      "compositeScore": 48.2,
       "valueNA": false
     },
     {
@@ -6206,8 +6206,8 @@
         "CJ그룹"
       ],
       "market": "KOSPI",
-      "currentPrice": 5590,
-      "changePct": -1.24,
+      "currentPrice": 5450,
+      "changePct": -2.5,
       "volume": 307884,
       "marketCap": 726906670150,
       "per": 3441.0,
@@ -6218,30 +6218,30 @@
       "dividendYield": 0,
       "beta": 1.03,
       "peg": null,
-      "momentum": 81.2,
+      "momentum": 82.6,
       "returns": {
-        "r1m": 6.68,
-        "r3m": 3.52,
-        "r6m": 24.5,
-        "r1y": -0.36
+        "r1m": 5.83,
+        "r3m": 0.93,
+        "r6m": 26.6,
+        "r1y": -3.88
       },
-      "volScore": 47.1,
+      "volScore": 42.0,
       "volStats": {
-        "annualReturn": 8.15,
-        "annualStd": 41.32,
-        "sharpe": 0.11,
+        "annualReturn": 4.57,
+        "annualStd": 41.38,
+        "sharpe": 0.03,
         "days": 253,
         "maxDrawdown": -35.77,
         "worstDay": -13.09
       },
-      "flow": 56.2,
+      "flow": 54.9,
       "flowStats": {
-        "recent5dAvg": 429822,
-        "recent20dAvg": 344110,
-        "ratio": 1.25
+        "recent5dAvg": 414603,
+        "recent20dAvg": 346828,
+        "ratio": 1.2
       },
       "value": 22.6,
-      "compositeScore": 51.8,
+      "compositeScore": 50.5,
       "valueNA": false
     },
     {
@@ -6252,8 +6252,8 @@
         "리모델링"
       ],
       "market": "KOSPI",
-      "currentPrice": 30400,
-      "changePct": 1.0,
+      "currentPrice": 30650,
+      "changePct": 0.82,
       "volume": 50360,
       "marketCap": 722491589600,
       "per": 7.4,
@@ -6264,30 +6264,30 @@
       "dividendYield": 0,
       "beta": 0.97,
       "peg": null,
-      "momentum": 31.2,
+      "momentum": 39.1,
       "returns": {
-        "r1m": -23.81,
-        "r3m": -18.72,
-        "r6m": -1.14,
-        "r1y": -33.77
+        "r1m": -22.6,
+        "r3m": -19.76,
+        "r6m": 7.36,
+        "r1y": -31.51
       },
-      "volScore": 7.2,
+      "volScore": 8.0,
       "volStats": {
-        "annualReturn": -32.35,
-        "annualStd": 41.85,
-        "sharpe": -0.86,
+        "annualReturn": -29.03,
+        "annualStd": 41.79,
+        "sharpe": -0.78,
         "days": 253,
         "maxDrawdown": -44.46,
         "worstDay": -11.16
       },
-      "flow": 35.6,
+      "flow": 23.2,
       "flowStats": {
-        "recent5dAvg": 22755,
-        "recent20dAvg": 27744,
-        "ratio": 0.82
+        "recent5dAvg": 17641,
+        "recent20dAvg": 26543,
+        "ratio": 0.66
       },
       "value": 52.9,
-      "compositeScore": 31.7,
+      "compositeScore": 30.8,
       "valueNA": false
     },
     {
@@ -6297,8 +6297,8 @@
         "2차전지 장비"
       ],
       "market": "KOSDAQ",
-      "currentPrice": 21400,
-      "changePct": 0.94,
+      "currentPrice": 20650,
+      "changePct": -3.5,
       "volume": 43829,
       "marketCap": 274642505150,
       "per": 19.89,
@@ -6309,30 +6309,30 @@
       "dividendYield": 3.19,
       "beta": 0.22,
       "peg": 0.18,
-      "momentum": 73.2,
+      "momentum": 65.9,
       "returns": {
-        "r1m": 7.05,
-        "r3m": -1.83,
-        "r6m": 8.63,
-        "r1y": -33.02
+        "r1m": 1.72,
+        "r3m": -5.28,
+        "r6m": 9.96,
+        "r1y": -35.47
       },
-      "volScore": 20.3,
+      "volScore": 15.2,
       "volStats": {
-        "annualReturn": -24.94,
-        "annualStd": 55.0,
-        "sharpe": -0.52,
+        "annualReturn": -28.6,
+        "annualStd": 55.1,
+        "sharpe": -0.58,
         "days": 253,
         "maxDrawdown": -56.4,
         "worstDay": -14.09
       },
-      "flow": 41.8,
+      "flow": 46.8,
       "flowStats": {
-        "recent5dAvg": 12863,
-        "recent20dAvg": 14338,
-        "ratio": 0.9
+        "recent5dAvg": 13033,
+        "recent20dAvg": 13579,
+        "ratio": 0.96
       },
       "value": 33.6,
-      "compositeScore": 42.2,
+      "compositeScore": 40.4,
       "valueNA": false
     },
     {
@@ -6342,8 +6342,8 @@
         "해운"
       ],
       "market": "KOSPI",
-      "currentPrice": 23950,
-      "changePct": -2.84,
+      "currentPrice": 24750,
+      "changePct": 3.34,
       "volume": 1695609,
       "marketCap": 18525193730800,
       "per": 10.71,
@@ -6354,34 +6354,34 @@
       "dividendYield": 3.59,
       "beta": 0.89,
       "peg": null,
-      "momentum": 91.3,
+      "momentum": 92.8,
       "returns": {
-        "r1m": 15.42,
-        "r3m": 13.78,
-        "r6m": 23.14,
-        "r1y": 25.99
+        "r1m": 21.62,
+        "r3m": 15.38,
+        "r6m": 32.71,
+        "r1y": 30.26
       },
-      "volScore": 77.5,
+      "volScore": 81.2,
       "volStats": {
-        "annualReturn": 32.25,
-        "annualStd": 42.63,
-        "sharpe": 0.67,
+        "annualReturn": 35.65,
+        "annualStd": 42.75,
+        "sharpe": 0.75,
         "days": 253,
         "maxDrawdown": -25.27,
         "worstDay": -16.33
       },
-      "flow": 50.8,
+      "flow": 55.2,
       "flowStats": {
-        "recent5dAvg": 1215832,
-        "recent20dAvg": 1177230,
-        "ratio": 1.03
+        "recent5dAvg": 1435693,
+        "recent20dAvg": 1188943,
+        "ratio": 1.21
       },
       "value": 73.0,
-      "compositeScore": 73.2,
+      "compositeScore": 75.6,
       "valueNA": false
     }
   ],
   "metricsVersion": "2.4",
-  "asOfBusinessDate": "20261208",
-  "pricesSyncedAt": "2026-12-08T20:25:45.326777"
+  "asOfBusinessDate": "20261209",
+  "pricesSyncedAt": "2026-12-09T23:29:00.100095"
 }
