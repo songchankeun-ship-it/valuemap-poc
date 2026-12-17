@@ -1,107 +1,70 @@
-# -*- coding: utf-8 -*-
-"""
-sync_prices_to_stocks.py
-- public/data/prices/{ticker}.json의 마지막 종가 + 어제 종가로
-  public/data/stocks.json의 currentPrice / changePct / asOfBusinessDate를 업데이트한다.
-- 이걸 돌리면 사이트의 모든 종목 가격이 가격 차트와 일치한다.
-
-순서:
-    1. python scripts/fetch_prices.py  (가격 데이터 받기)
-    2. python scripts/sync_prices_to_stocks.py  (stocks.json 동기화)
-    3. git add -A && git commit -m "..." && git push
-"""
-
-import os
+"""Synchronize the validated daily price cohort, or audit without writing (--check)."""
+import argparse
 import json
-from datetime import datetime
+import os
+import shutil
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STOCKS_PATH = os.path.join(ROOT, "public", "data", "stocks.json")
-PRICES_DIR = os.path.join(ROOT, "public", "data", "prices")
+from price_snapshot import common_dates, tickers_of
+
+ROOT = Path(__file__).resolve().parents[1]
+STOCKS_PATH = ROOT / "public/data/stocks.json"
+PRICES_DIR = ROOT / "public/data/prices"
+
+
+def sync(stocks_path, prices_dir, *, check=False):
+    data = json.loads(stocks_path.read_text(encoding="utf-8-sig"))
+    tickers = tickers_of(data)
+    dates = None
+    changed = []
+    for ticker, stock in zip(tickers, data["stocks"]):
+        path = prices_dir / f"{ticker}.json"
+        try:
+            history = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"{ticker}: cannot read {path.name}: {exc}") from exc
+        dates = common_dates(ticker, history, dates)
+        prev, current = (p["c"] for p in history["points"][-2:])
+        price = int(round(current))
+        change = round((current - prev) / prev * 100, 2)
+        if stock.get("currentPrice") != price or stock.get("changePct") != change:
+            changed.append(ticker)
+        stock.update(currentPrice=price, changePct=change)
+
+    day = dates[1].replace("-", "")
+    old_day = data["asOfBusinessDate"]
+    if datetime.strptime(old_day, "%Y%m%d").strftime("%Y%m%d") != old_day or old_day > day:
+        raise ValueError(f"Invalid or regressing business date: {old_day} -> {day}")
+    if check and (old_day != day or changed):
+        raise ValueError(f"Snapshot/chart mismatch: expected {day}, stored {old_day}; "
+                         f"{len(changed)} price/change mismatches: {', '.join(changed[:8])}")
+    if not check and (old_day != day or changed):
+        data.update(asOfBusinessDate=day, pricesSyncedAt=datetime.now(timezone.utc).isoformat())
+        tmp = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=stocks_path.parent,
+                                             delete=False) as f:
+                tmp = Path(f.name)
+                json.dump(data, f, ensure_ascii=False, indent=2, allow_nan=False)
+            shutil.copymode(stocks_path, tmp)
+            os.replace(tmp, stocks_path)
+        finally:
+            if tmp is not None:
+                tmp.unlink(missing_ok=True)
+    return len(tickers), dates
 
 
 def main():
-    print("=" * 60)
-    print("  Ornscore - Sync prices to stocks.json")
-    print("=" * 60)
-
-    if not os.path.exists(STOCKS_PATH):
-        print(f"[X] stocks.json not found: {STOCKS_PATH}")
-        return
-    if not os.path.exists(PRICES_DIR):
-        print(f"[X] prices dir not found: {PRICES_DIR}")
-        return
-
-    with open(STOCKS_PATH, encoding="utf-8-sig") as f:
-        data = json.load(f)
-
-    stocks = data.get("stocks", [])
-    print(f"\n[1/3] Loaded {len(stocks)} stocks")
-
-    updated = 0
-    missing = 0
-    latest_date = None  # 모든 종목 중 가장 최근 영업일 (대표 기준일)
-
-    for s in stocks:
-        ticker = s.get("ticker")
-        price_file = os.path.join(PRICES_DIR, f"{ticker}.json")
-        if not os.path.exists(price_file):
-            missing += 1
-            continue
-
-        try:
-            with open(price_file, encoding="utf-8-sig") as pf:
-                pdata = json.load(pf)
-            points = pdata.get("points", [])
-            if len(points) < 2:
-                missing += 1
-                continue
-
-            last = points[-1]
-            prev = points[-2]
-            last_c = float(last.get("c", 0))
-            prev_c = float(prev.get("c", 0))
-            last_d = last.get("d")
-
-            if last_c <= 0 or prev_c <= 0:
-                missing += 1
-                continue
-
-            change_pct = (last_c - prev_c) / prev_c * 100
-
-            s["currentPrice"] = int(round(last_c))
-            s["changePct"] = round(change_pct, 2)
-            updated += 1
-
-            # 가장 최근 날짜 추적 (대부분 모든 종목이 같은 영업일)
-            if last_d:
-                if latest_date is None or last_d > latest_date:
-                    latest_date = last_d
-
-        except Exception as e:
-            print(f"    [!] {ticker}: {e}")
-            missing += 1
-
-    print(f"\n[2/3] Sync: updated={updated} missing={missing}")
-
-    # asOfBusinessDate를 YYYYMMDD 형태로 저장
-    if latest_date:
-        # latest_date: "2026-06-11" → "20260611"
-        as_of = latest_date.replace("-", "")
-        data["asOfBusinessDate"] = as_of
-        data["pricesSyncedAt"] = datetime.now().isoformat()
-        print(f"      asOfBusinessDate = {as_of}  (from latest chart point)")
-    else:
-        print("      [!] No latest_date found — asOfBusinessDate not set")
-
-    with open(STOCKS_PATH, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-
-    print(f"\n[3/3] Saved: {STOCKS_PATH}")
-    print(f"      Size: {os.path.getsize(STOCKS_PATH)/1024:.1f} KB")
-    print("=" * 60)
-    print("  Done. Now: git commit && git push")
-    print("=" * 60)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="compare snapshot and charts without writing")
+    args = parser.parse_args()
+    try:
+        count, (prev, day) = sync(STOCKS_PATH, PRICES_DIR, check=args.check)
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        parser.exit(1, f"PRICE_SNAPSHOT_INVALID: {exc}\n")
+    print(f"OK: {count} price histories agree on {prev} -> {day}; snapshot matches charts")
 
 
 if __name__ == "__main__":

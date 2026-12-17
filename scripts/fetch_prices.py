@@ -14,16 +14,26 @@ import os
 import sys
 import json
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from tempfile import TemporaryDirectory
 
-try:
-    import FinanceDataReader as fdr
-    import pandas as pd
-except ImportError:
-    print("Run: python -m pip install finance-datareader pandas")
-    sys.exit(1)
+from price_snapshot import common_dates, tickers_of
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KST = timezone(timedelta(hours=9))
+# Same lower bound as daily-data.yml. Passing this clock check is not a final-price receipt.
+EARLIEST_COLLECTION_KST = (17, 17)
+
+
+def collection_end(now):
+    if now.utcoffset() is None:
+        raise ValueError("Collection clock must have an explicit timezone")
+    local = now.astimezone(KST)
+    if local.weekday() >= 5:
+        return local.date() - timedelta(days=local.weekday() - 4)
+    if (local.hour, local.minute) < EARLIEST_COLLECTION_KST:
+        raise ValueError(f"PRE_CLOSE_WINDOW: {local.isoformat()}; weekday acquisition starts at 17:17 KST")
+    return local.date()
 
 
 def load_tickers():
@@ -35,10 +45,10 @@ def load_tickers():
         sys.exit(1)
     with open(stocks_path, encoding="utf-8-sig") as f:
         data = json.load(f)
-    return [s["ticker"] for s in data.get("stocks", [])]
+    return tickers_of(data)
 
 
-def fetch_one(ticker: str, start: str, end: str):
+def fetch_one(ticker: str, start: str, end: str, fdr, pd):
     """FinanceDataReader로 일별 OHLCV 가져오기"""
     try:
         df = fdr.DataReader(ticker, start, end)
@@ -54,7 +64,9 @@ def fetch_one(ticker: str, start: str, end: str):
         for idx, row in df.iterrows():
             d = idx.strftime("%Y-%m-%d") if hasattr(idx, "strftime") else str(idx)[:10]
             close = float(row["Close"])
-            volume = int(row["Volume"]) if pd.notna(row["Volume"]) else 0
+            if pd.isna(row["Volume"]) or row["Volume"] != int(row["Volume"]):
+                raise ValueError(f"Unknown or invalid volume on {d}")
+            volume = int(row["Volume"])
             if close <= 0:
                 continue
             points.append({"d": d, "c": close, "v": volume})
@@ -65,6 +77,17 @@ def fetch_one(ticker: str, start: str, end: str):
 
 
 def main():
+    # Check before even loading the provider or opening the output directory. Do not
+    # wait until commit time: a long run could otherwise publish an intraday capture.
+    try:
+        end_dt = collection_end(datetime.now(timezone.utc))
+    except ValueError as exc:
+        sys.exit(str(exc))
+    try:
+        import FinanceDataReader as fdr
+        import pandas as pd
+    except ImportError:
+        sys.exit("Run: python -m pip install finance-datareader pandas")
     print("=" * 60)
     print("  Ornscore - Price History Fetcher")
     print("=" * 60)
@@ -77,37 +100,33 @@ def main():
     print(f"[2/3] Output dir: {out_dir}")
 
     # 5년 + 여유 (백테스트용). 차트는 최근 구간만 사용.
-    end_dt = datetime.now()
     start_dt = end_dt - timedelta(days=365 * 5 + 40)
     start_str = start_dt.strftime("%Y-%m-%d")
     end_str = end_dt.strftime("%Y-%m-%d")
     print(f"      Range: {start_str} ~ {end_str}")
 
-    print(f"\n[3/3] Fetching ~{len(tickers)} stocks (이거 시간 좀 걸려)...")
-    n = len(tickers)
-    success = 0
-    fail = 0
-    skipped = 0
-    total_size = 0
+    print(f"\n[3/3] Fetching {len(tickers)} stocks")
+    with TemporaryDirectory(prefix=".price-batch-", dir=ROOT) as staging:
+        try:
+            collect_batch(tickers, staging, start_str, end_str, fdr, pd)
+        except ValueError as exc:
+            sys.exit(str(exc))
+        # Nothing in public/data/prices is replaced until every input has passed.
+        for ticker in tickers:
+            name = f"{ticker}.json"
+            os.replace(os.path.join(staging, name), os.path.join(out_dir, name))
+    print(f"Done: {len(tickers)} validated price histories")
 
-    for i, ticker in enumerate(tickers):
-        out_path = os.path.join(out_dir, f"{ticker}.json")
-        # 이미 오늘 받은 거면 스킵 (재실행 효율)
-        # (실제로는 매일 새로 받는 게 안전 — 주석 해제 옵션)
-        # if os.path.exists(out_path):
-        #     mt = datetime.fromtimestamp(os.path.getmtime(out_path))
-        #     if mt.date() == datetime.now().date():
-        #         skipped += 1
-        #         continue
 
-        points = fetch_one(ticker, start_str, end_str)
+def collect_batch(tickers, staging, start_str, end_str, fdr, pd):
+    dates = None
+    for i, ticker in enumerate(tickers, 1):
+        points = fetch_one(ticker, start_str, end_str, fdr, pd)
         if points is None or len(points) < 5:
-            fail += 1
-            if (i + 1) % 20 == 0:
-                print(f"      {i+1}/{n}  OK={success} FAIL={fail}")
-            time.sleep(0.2)
-            continue
+            raise ValueError(f"INCOMPLETE_BATCH: {ticker} has insufficient price history")
 
+        if any(p["d"] > end_str for p in points):
+            raise ValueError(f"FUTURE_PRICE_DATE: {ticker} contains a price after {end_str}; stop refresh")
         payload = {
             "ticker": ticker,
             "generatedAt": datetime.now().isoformat(),
@@ -116,20 +135,12 @@ def main():
             "to": points[-1]["d"],
             "points": points,  # [{d, c, v}, ...]
         }
-        with open(out_path, "w", encoding="utf-8") as f:
+        dates = common_dates(ticker, payload, dates)
+        with open(os.path.join(staging, f"{ticker}.json"), "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False)
-        total_size += os.path.getsize(out_path)
-        success += 1
-
-        if (i + 1) % 20 == 0:
-            print(f"      {i+1}/{n}  OK={success} FAIL={fail}  ({total_size/1024:.0f}KB total)")
+        if i % 20 == 0:
+            print(f"      {i}/{len(tickers)}")
         time.sleep(0.15)
-
-    print("\n" + "=" * 60)
-    print(f"  Done. OK={success}  FAIL={fail}  SKIPPED={skipped}")
-    print(f"  Total size: {total_size/1024/1024:.2f} MB")
-    print(f"  Avg per stock: {total_size/max(success,1)/1024:.1f} KB")
-    print("=" * 60)
 
 
 if __name__ == "__main__":

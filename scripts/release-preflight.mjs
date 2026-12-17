@@ -105,6 +105,7 @@ const RUN_BUILD = hasFlag("--build") || (!hasFlag("--no-build") && !BASE);
 
 // --- offline (server-independent) gates -------------------------------------
 const OFFLINE_GATES = [
+  { name: "verify:price-snapshot", command: "python", args: ["-X", "utf8", "-B", "scripts/sync_prices_to_stocks.py", "--check"] },
   { name: "typecheck", command: "npx", args: ["tsc", "--noEmit"], shell: true },
   {
     name: "verify:metrics",

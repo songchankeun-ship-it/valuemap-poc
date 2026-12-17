@@ -7,6 +7,15 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-17 KST: collection-only release candidate (not deployed)
+
+- Branch `codex/price-cohort-release-20261217` is based directly on the observed origin/main `78fce1bd`. It takes only the price window, cohort validation, synchronization and tests from the integration branch at `b3f895e7`. No briefing or comparison UI, public data, workflow, packages or credentials are included.
+- Previously the synchronizer skipped missing files and assigned the latest ticker date to the entire universe. In a temporary copy it retained 138 entries dated Dec 16, even with one missing chart and a Dec 15 Samsung price. This reproduces a defect; it is not evidence that the live file had mixed dates.
+- A weekday collection now refuses to start before 17:17 KST. Missing/invalid provider histories or divergent pairs of observation dates stop the batch before any chart is replaced. The aggregate is replaced only after the full universe agrees. Trading suspensions or a feed discrepancy can therefore stop a refresh; investigate the affected dates rather than silently filling a prior close.
+- Run `python -X utf8 -B scripts/sync_prices_to_stocks.py --check` for the read-only price/date/daily-change audit. Actual production stocks.json matched the local aggregate at 20261216. All 138 local chart histories aligned on Dec 15 -> 16. Starting from the Dec 15 aggregate (`cfbfdbf3`) in a temporary directory, the new sync reproduced exactly the 138 Dec 16 price and change pairs. The bad-input replays left the aggregate hash unchanged. None of this certifies exchange-final values.
+- Independent RC checkout: `python -X utf8 -B -m unittest discover -s scripts -p "test_price*.py"` passed 8/8; `npm run release:preflight -- --offline-only --build` passed 25/25 with test-only Supabase settings. This includes the new read-only chart/aggregate gate and production build, not live persistence or deployment.
+- Next decision: obtain owner approval for a prospective release of this candidate only. Recheck main before release. Do not rerun the old workflow or backfill Dec 11/15/16 as final closes: obtain independently finalized source records first. The previously observed missing score-storage credential and lack of a verified 138-row database receipt are separate; changing a secret requires owner approval. No push, live collection, correction or deployment performed.
+
 - Treat this file as the shared memory between Codex, Claude, GPT, the home PC, and the work PC.
 - Read this file before changing code, and update it before ending a meaningful work session.
 - Keep project-specific rules in `CLAUDE.md` and `AGENTS.md` pointed back to this handoff.
