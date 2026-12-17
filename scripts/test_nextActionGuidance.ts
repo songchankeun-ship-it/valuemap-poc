@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { classifyConclusion } from "../src/lib/conclusion";
 import { valuationBasisOf } from "../src/lib/financialEvidence";
 import { readingsOf } from "../src/lib/metricReadings";
+import { volumeWindow } from "../src/lib/volumeWindow";
 import { buildTodayCandidateEvidence, snapshotIsoDate, verifiedPreviousSession } from "../src/lib/todayCandidateEvidence";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -113,7 +114,7 @@ check("Today compares exact session scores and shows actual largest component mo
   compared.change.kind === "compared" && compared.change.before === 60.5 && compared.change.after === 68.1 &&
     compared.change.delta === 7.6 && compared.change.metrics.flow === 29 && compared.change.leadingMetric === "flow" &&
     compared.change.metrics.momentum === -1 && compared.change.metrics.value === 0 &&
-    compared.next.kind === "flow" && compared.next.href === "/stock/005930#summary");
+    compared.next.kind === "flow" && compared.next.href === "/stock/005930#volume-trend");
 check("Today does not use older scores, another ticker, null or ambiguous duplicate scores",
   [
     [{ ...stored, business_date: "2026-11-25" }],
@@ -145,11 +146,27 @@ const malformed = buildTodayCandidateEvidence({ ...input, filingSource: "live", 
 const spike = buildTodayCandidateEvidence({ ...input, filingSource: "live", filings, volumeStats: { recent5dAvg: 150, recent20dAvg: 100, ratio: 1.5 } });
 check("Today next check uses only a same-date live filing and prioritizes actual volume spikes",
   live.next.kind === "filing" && live.next.href === "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000333" &&
-    example.next.kind !== "filing" && malformed.next.kind !== "filing" && spike.next.kind === "volume-spike");
+    example.next.kind !== "filing" && malformed.next.kind !== "filing" && spike.next.kind === "volume-spike" &&
+    spike.next.href === "/stock/005930#volume-trend");
 check("Today requests scores only for the exact previous date",
   read("src/lib/scoreHistory.ts").includes('.eq("business_date", date)') &&
     read("src/app/today/page.tsx").includes("getCandidateScoresOn(top3.map((s) => s.ticker), previousDate)"));
 
+const sessions = Array.from({ length: 20 }, (_, i) => ({
+  d: "2026-11-" + String(i + 1).padStart(2, "0"), v: i < 15 ? 10 : i === 19 ? 0 : 30, c: 10,
+}));
+const sampleStats = { recent5dAvg: 24, recent20dAvg: 13, ratio: 1.78 };
+const sample = volumeWindow(sessions, "20261120", sampleStats);
+check("Volume window includes the last five in the twenty and retains zero-volume days",
+  sample?.mean20 === 13.5 && sample.mean5 === 24 && sample.above === 4 && sample.days.at(-1)?.v === 0);
+check("Volume chart refuses stale, incomplete, repeated, invalid and inconsistent data",
+  [volumeWindow(sessions, "20261121", sampleStats), volumeWindow(sessions.slice(1), "20261120", sampleStats),
+    volumeWindow([sessions[1], ...sessions.slice(1)], "20261120", sampleStats),
+    volumeWindow([{ ...sessions[0], v: -1 }, ...sessions.slice(1)], "20261120", sampleStats),
+    volumeWindow(sessions, "20261120", { ...sampleStats, ratio: 1.7 }),
+    volumeWindow(sessions, "20261120", { ...sampleStats, recent5dAvg: 25 }),
+    volumeWindow(sessions.map(p => ({ ...p, v: 0 })), "20261120", { recent5dAvg: 0, recent20dAvg: 0, ratio: 0 })
+  ].every(result => result === null));
 if (failed > 0) {
   console.error(`\n${failed} check(s) failed.`);
   process.exit(1);

@@ -123,7 +123,7 @@ export function buildTodayCandidateEvidence(input: {
     typeof ratio === "number" && Number.isFinite(ratio) && ratio >= 0 ? { avg5, avg20, ratio } : null;
 
   const detail = `/stock/${ticker}`;
-  if (volume && volume.ratio >= 1.5) return { change, volume, next: { kind: "volume-spike", href: detail + "#summary" } };
+  if (volume && volume.ratio >= 1.5) return { change, volume, next: { kind: "volume-spike", href: detail + "#volume-trend" } };
   if (asOf && input.filingSource === "live") {
     const date = asOf.replaceAll("-", "");
     const filing = input.filings
@@ -143,6 +143,6 @@ export function buildTodayCandidateEvidence(input: {
     .sort((a, b) => current[a] - current[b])[0];
   const metric = strongestMove ?? (largePriceMove ? "momentum" : weakestCurrent);
   const kind = metric === "value" || (metric && currentPriceAligned) ? metric : "basis";
-  const target = kind === "value" ? "#financials" : kind === "basis" ? "#basis" : "#summary";
+  const target = kind === "value" ? "#financials" : kind === "basis" ? "#basis" : kind === "flow" ? "#volume-trend" : "#summary";
   return { change, volume, next: { kind, href: detail + target } };
 }

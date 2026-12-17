@@ -7,6 +7,13 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-17 KST: stock detail volume trend, local preview only
+
+- Based on the briefing release `dd78205f`. A volume-specific next check now opens `/stock/<ticker>#volume-trend`, selects the summary tab and focuses its 20-session chart below the sticky navigation. Ordinary stock links, other evidence destinations and the original price chart remain available.
+- The feature compares the same overlapping 5/20-session windows as the published flow stats, including zero-volume days. Missing, stale or inconsistent data gets an explicit unavailable state, not a substitute ratio. The daily table exposes all 20 exact share counts. No metric, price history, DB, package, workflow or production setting changed.
+- Read-only Dec 16 snapshot audit: all 138 windows matched the published stats. Lotte Rental: 191,411 versus 134,238 shares, 1.43x; 3 of 5 sessions above the 20-session mean; last session 5,579 shares. Unit checks cover incomplete history, zero volumes, stale dates, duplicates and mismatched published values.
+- Compare the actual briefing click on baseline :4512/today and preview :4516/today. Captures, gate log and browser checks are in sibling `volume-detail-preview/`. Verified 1280x800, 390x844 and 320x568; keyboard tabs, daily table, original chart overlay, legacy summary hash and mobile dark-mode direct entry. The baseline stock screen has existing contrast, search edge and skip-link audit findings outside the new chart. Await owner preview review before any push or deployment.
+
 ### 2026-12-17 KST: /today first look, preview only
 
 - This isolated branch starts at the deployed collection guard `5ba6acf5`. No deploy, sync, database access to production, data modification, scoring change or external component installation into the site. The separate exact-history branch is not silently bundled.

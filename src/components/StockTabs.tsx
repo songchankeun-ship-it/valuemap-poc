@@ -27,16 +27,30 @@ export function StockTabs({ tabs }: { tabs: StockTab[] }) {
   const tabCopy = stockDetailCopy[locale].tabs;
   const [active, setActive] = useState(tabs[0]?.id ?? "");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [volumeEntry, setVolumeEntry] = useState(0);
 
   useEffect(() => {
     const apply = () => {
       const h = typeof window !== "undefined" ? window.location.hash.replace("#", "") : "";
-      if (h && tabs.some((t) => t.id === h)) setActive(h);
+      if (h === "volume-trend") {
+        setActive("summary");
+        setVolumeEntry(n => n + 1);
+      } else if (h && tabs.some((t) => t.id === h)) setActive(h);
     };
     apply();
     window.addEventListener("hashchange", apply);
     return () => window.removeEventListener("hashchange", apply);
   }, [tabs]);
+
+  useEffect(() => {
+    if (!volumeEntry || active !== "summary" || window.location.hash !== "#volume-trend") return;
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById("volume-trend");
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [active, volumeEntry]);
 
   function select(id: string) {
     setActive(id);

@@ -17,6 +17,8 @@ import {
   comparisonBasisDateHint,
 } from "@/lib/scoreComparison";
 import { StockPriceChartLazy } from "@/components/StockPriceChartLazy";
+import { VolumeTrend } from "@/components/VolumeTrend";
+import { volumeWindow } from "@/lib/volumeWindow";
 import { StockPriceSummary } from "@/components/StockPriceSummary";
 import { getPriceHistory } from "@/lib/priceHistory";
 import { BeginnerReading } from "@/components/BeginnerReading";
@@ -631,6 +633,7 @@ export default async function StockDetailPage({ params }: PageProps) {
             content: (
               <>
       {/* 주가 차트 (가격 데이터 있을 때만) — 설계서 §9.3 순서 5: 차트/추가 분석은 마지막 깊이 */}
+      <VolumeTrend name={s.name} data={volumeWindow(priceHistory?.points, dataMetadata.asOfBusinessDate, s.flowStats)} />
       {priceHistory && priceHistory.points.length >= 2 ? (
         <>
           <StockPriceChartLazy ticker={s.ticker} name={s.name} points={priceHistory.points} />
