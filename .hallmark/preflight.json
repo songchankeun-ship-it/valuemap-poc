@@ -1,0 +1,12 @@
+{
+  "target": "/today",
+  "mode": "redesign",
+  "scope": "app",
+  "baseline": "5ba6acf5",
+  "brand": "ORNScore",
+  "material": "Published snapshot date, ranked candidates, existing score and volume evidence",
+  "audience": "Readers deciding which stock and which number to inspect after the session",
+  "use": "Open the first candidate's evidence from the first viewport",
+  "keeps": ["research-desk palette", "global navigation", "market and Top 3 sections", "existing calculation and evidence links"],
+  "changes": ["snapshot dateline", "single candidate opening", "two explicitly labelled volume periods on one scale"]
+}

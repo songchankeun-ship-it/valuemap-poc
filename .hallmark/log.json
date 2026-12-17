@@ -1,0 +1,12 @@
+[
+  {
+    "mode": "redesign",
+    "scope": "app",
+    "depth": "full",
+    "target": "/today first screen",
+    "theme": "brand",
+    "genre": "modern-minimal",
+    "signature": "The next measured number beside its stock, with volume periods sharing one scale",
+    "preserve": "Rank order, evidence priority and missing-prior behavior, market summary and shortlist links"
+  }
+]

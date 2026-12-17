@@ -19,6 +19,7 @@ import { valuationBasisOf } from "@/lib/financialEvidence";
 import { buildTodayCandidateEvidence, snapshotIsoDate, verifiedPreviousSession } from "@/lib/todayCandidateEvidence";
 import type { MetricKey } from "@/lib/copy/home";
 import { TodayContent } from "@/components/today/TodayContent";
+import snapshot from "../../../public/data/stocks.json";
 import type {
   TodayStockRaw,
   TodayTopRaw,
@@ -311,6 +312,7 @@ export default async function TodayPage() {
     <TodayContent
       isClosed={isClosed}
       dataAsOf={dataAsOf}
+      snapshotDate={snapshotIsoDate(snapshot.asOfBusinessDate)}
       dataStale={dataStale}
       totalCount={dataMetadata.count}
       strongCount={strongCount}

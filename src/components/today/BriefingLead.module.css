@@ -1,0 +1,66 @@
+/* Hallmark · theme: brand · scope: app · redesign: full · built: ORNScore */
+/* The two volume periods share one linear scale; the date labels the observation, not the visit. */
+.mast {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  padding-bottom: .75rem;
+  border-bottom: 2px solid var(--research-accent);
+}
+.mast h1 { font-size: 1.35rem; line-height: 1.25; font-weight: 750; }
+.date, .caption, .identity, .score, .history, .explain, .bars {
+  font-size: .8125rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.date time { color: var(--foreground); font-weight: 650; margin-inline-start: .25rem; }
+.mast h1, .lead h2 { text-wrap: balance; }
+body:has(.mast) :global(.skip-link):not(:focus) { left: 0; clip-path: inset(50%); pointer-events: none; }
+body:has(.mast) :global(.desk-header) input[role="combobox"] { border-color: var(--muted); }
+body:has(.mast) :global(.desk-header) input[role="combobox"]:focus-visible { outline: 2px solid var(--research-accent); outline-offset: 2px; }
+.leadGroup { font-variant-numeric: tabular-nums; }
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 2.5rem;
+  padding: .375rem 0 1.25rem;
+  border-bottom: 1px solid var(--research-line);
+  color: var(--foreground);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.lead h2 { margin: .5rem 0 .25rem; font-size: 2.625rem; line-height: 1.17; font-weight: 750; min-width: 0; overflow-wrap: break-word; }
+.lead h2 a:hover { text-decoration: underline; text-underline-offset: .16em; }
+.lead a:focus-visible { outline: 2px solid var(--research-accent); outline-offset: 4px; }
+.identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem; }
+.identity span { border-inline-start: 1px solid var(--research-line); padding-inline-start: .55rem; }
+.score { margin-top: 1.2rem; color: var(--foreground); }
+.score strong { margin-inline-start: .2rem; }
+.history { margin-top: .2rem; }
+.next { border-inline-start: 1px solid var(--research-line); padding-inline-start: 2rem; }
+.next h3 { font-size: .875rem; font-weight: 500; color: var(--muted); }
+.next h3 span { margin-inline-start: .6rem; }
+.reading { margin: .15rem 0 .45rem; color: var(--research-accent); font-size: 3.125rem; font-weight: 740; line-height: 1.12; }
+.reading span { margin-inline-start: .2rem; font-size: 1.125rem; }
+.bars { display: grid; gap: .15rem; max-width: 24rem; }
+.bars div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .5rem; align-items: center; }
+.bars dd { display: grid; grid-template-columns: minmax(1rem, 1fr) minmax(6rem, auto); gap: .65rem; align-items: center; text-align: end; }
+.track { height: .35rem; background: var(--research-line); display: block; }
+.track i { display: block; height: 100%; background: var(--research-accent); }
+.bars div + div .track i { background: var(--muted); }
+.action { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: .4rem; font-size: .875rem; font-weight: 650; color: var(--research-accent); }
+.action:hover { text-decoration: underline; text-underline-offset: .2em; }
+.action:active, .lead h2 a:active { color: var(--foreground); }
+@media (max-width: 720px) {
+  .lead { grid-template-columns: minmax(0, 1fr); row-gap: .9rem; padding-top: 0; padding-bottom: .35rem; }
+  .lead h2 { font-size: 2.125rem; margin: .2rem 0; }
+  .score { margin-top: .5rem; }
+  .history { margin-top: 0; }
+  .next { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--research-line); padding-top: .8rem; }
+  .reading { font-size: 2.5rem; }
+  .bars { max-width: 28rem; }
+  .bars div { grid-template-columns: 6.5rem minmax(0, 1fr); }
+  .action { margin-top: .15rem; }
+}

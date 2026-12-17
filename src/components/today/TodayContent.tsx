@@ -8,6 +8,8 @@ import { TodayStatusBar } from "@/components/today/TodayStatusBar";
 import { MarketSnapshotCards } from "@/components/home/MarketSnapshotCards";
 import type { TodayDisclosureSummary } from "@/lib/todayDisclosure";
 import { TodayTopSection } from "@/components/today/TodayTopSection";
+import { BriefingLead } from "./BriefingLead";
+import leadStyle from "./BriefingLead.module.css";
 import type { StockCandidate } from "@/components/home/StockCandidateCard";
 import type { StrongMetric, RiskKind, MetricKey } from "@/lib/copy/home";
 import { SignalSection } from "@/components/today/SignalSection";
@@ -77,6 +79,7 @@ export interface TodayBigMoverChip {
 export interface TodayContentProps {
   isClosed: boolean;
   dataAsOf: string;
+  snapshotDate: string | null;
   dataStale: boolean;
   // KPI 카드
   totalCount: number;
@@ -116,15 +119,6 @@ export function TodayContent(props: TodayContentProps) {
   const basisLang = locale === "en" ? "en" : "ko";
   // 델타의 실제 비교 기준 라벨(전 거래일 / N거래일 전 / 최근 저장 데이터). 카피가 "전일"이라 단정하지 않게 한다.
   const basisLabel = comparisonBasisLabel(props.comparisonBasis, basisLang);
-
-  // 헤더 날짜 — 현재 KST 날짜를 로케일에 맞춰 표기(데이터 기준일 dataAsOf와는 별개).
-  const today = new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ko-KR", {
-    timeZone: "Asia/Seoul",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    weekday: "long",
-  }).format(new Date());
 
   const fmtSigned = (v: number) => (v >= 0 ? "+" : "") + Math.round(v);
   const fmtPct = (v: number) => (v >= 0 ? "+" : "") + v.toFixed(0) + "%";
@@ -243,19 +237,22 @@ export function TodayContent(props: TodayContentProps) {
   return (
     <div className="research-desk research-today space-y-5 md:space-y-6">
       {/* ── 구간 1 · 오늘 한 줄 요약(변화 중심) ── */}
-      <header className="research-screen-heading">
-        <p className="research-section-label tabular-nums">{today}</p>
+      <header className={leadStyle.mast}>
         <h1>{t.briefingTitle}</h1>
-        <p className="research-screen-deck">
-          {props.hasDeltas ? t.summaryWithDeltas(basisLabel) : t.summaryNoDeltas}
+        <p className={leadStyle.date}>{locale === "ko" ? "데이터 기준일" : "Data as of"}{" "}
+          {props.snapshotDate ? <time dateTime={props.snapshotDate}>{props.dataAsOf}</time>
+            : (locale === "ko" ? "미확인" : "Unavailable")}
         </p>
+      </header>
+      <div className={leadStyle.leadGroup}>
+        {props.top3[0] ? <BriefingLead stock={props.top3[0]} /> : <p>{t.top3Empty}</p>}
         {props.isClosed ? (
           <p className="text-[11px] text-amber-700 dark:text-amber-400 mt-1.5">{t.closedNoticePrefix}<strong className="tabular-nums">{props.dataAsOf}</strong>{t.closedNoticeSuffix}</p>
         ) : null}
         {props.dataStale ? (
           <p className="text-[11px] text-amber-700 dark:text-amber-400 mt-1.5">{t.stalePrefix}<strong>{t.staleBold}</strong>{t.staleSuffix}</p>
         ) : null}
-      </header>
+      </div>
 
       <div>
         <section className="research-market-pulse" aria-labelledby="market-breadth-title">
@@ -286,6 +283,9 @@ export function TodayContent(props: TodayContentProps) {
           volumeSpikeCount={props.activitySurgeCount}
           disclosureSummary={props.disclosureSummary}
         />
+        <p className="research-screen-deck">
+          {props.hasDeltas ? t.summaryWithDeltas(basisLabel) : t.summaryNoDeltas}
+        </p>
       </div>
 
       {hasChangeRows ? (

@@ -7,6 +7,14 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-17 KST: /today first look, preview only
+
+- This isolated branch starts at the deployed collection guard `5ba6acf5`. No deploy, sync, database access to production, data modification, scoring change or external component installation into the site. The separate exact-history branch is not silently bundled.
+- Header now labels the published business date rather than today's calendar date. The first ranked candidate uses the existing evidence-selected next check; for a flow check with measured volume the feature shows the 5-day / 20-day ratio, both averages on a common scale, and the original chart destination. Missing prior scores are not inferred. Summary, Top 3 and other routes still work.
+- Loopback production builds: baseline :4511/today, preview :4512/today. Isolated Dec 16 snapshot: Lotte Rental 089860, score 83, 191,411 / 134,238 shares, displayed ratio 1.43. Actual 390px capture: candidate bottom 247px, number bottom 415px (old list candidate bottom 677px). Also tested 1280x800 and 320x568, no horizontal page overflow, and the mobile click opened the summary tab with a price chart summary. Separate temporary prior-score fixture verified a real comparison rather than an unavailable label. No live persistence was tested.
+- Build/quality: 25/25 local preflight including production build. Hallmark rendered before/after: 2 -> 0 floor failures; kept 51/51 links, 1/1 fields, 11/11 headings, 78/78 figures. Existing small/mobile wrap and fine-print items below the feature remain deferred to separate scope; font/palette warnings remain. Hallmark therefore still returns advisory findings, not an all-clear. The market overview and the full ranked list now sit lower, deliberately.
+- Local visual evidence: .hallmark/compare.html and the sibling briefing-preview-1217 directory (full-resolution viewport PNGs, paired desktop/mobile PNGs, checks.json). Owner reviews this preview before deciding whether to release it.
+
 ### 2026-12-17 KST: collection-only release candidate (not deployed)
 
 - Branch `codex/price-cohort-release-20261217` is based directly on the observed origin/main `78fce1bd`. It takes only the price window, cohort validation, synchronization and tests from the integration branch at `b3f895e7`. No briefing or comparison UI, public data, workflow, packages or credentials are included.
