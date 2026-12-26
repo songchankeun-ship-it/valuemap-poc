@@ -25,12 +25,16 @@ KST = timezone(timedelta(hours=9))
 EARLIEST_COLLECTION_KST = (17, 17)
 
 
-def collection_end(now):
+def collection_end(now, *, scheduled=False):
     if now.utcoffset() is None:
         raise ValueError("Collection clock must have an explicit timezone")
     local = now.astimezone(KST)
     if local.weekday() >= 5:
         return local.date() - timedelta(days=local.weekday() - 4)
+    # A weekday cron can reach the runner after midnight in Korea. Only
+    # request the previous date; never let this path consume today's prices.
+    if scheduled and 1 <= local.weekday() <= 4 and local.hour < 6:
+        return local.date() - timedelta(days=1)
     if (local.hour, local.minute) < EARLIEST_COLLECTION_KST:
         raise ValueError(f"PRE_CLOSE_WINDOW: {local.isoformat()}; weekday acquisition starts at 17:17 KST")
     return local.date()
@@ -80,7 +84,12 @@ def main():
     # Check before even loading the provider or opening the output directory. Do not
     # wait until commit time: a long run could otherwise publish an intraday capture.
     try:
-        end_dt = collection_end(datetime.now(timezone.utc))
+        now = datetime.now(timezone.utc)
+        scheduled = (os.environ.get("GITHUB_ACTIONS") == "true" and
+                     os.environ.get("GITHUB_EVENT_NAME") == "schedule")
+        end_dt = collection_end(now, scheduled=scheduled)
+        local = now.astimezone(KST)
+        delayed = local.weekday() < 5 and end_dt < local.date()
     except ValueError as exc:
         sys.exit(str(exc))
     try:
@@ -108,7 +117,10 @@ def main():
     print(f"\n[3/3] Fetching {len(tickers)} stocks")
     with TemporaryDirectory(prefix=".price-batch-", dir=ROOT) as staging:
         try:
-            collect_batch(tickers, staging, start_str, end_str, fdr, pd)
+            dates = collect_batch(tickers, staging, start_str, end_str, fdr, pd)
+            # Missing sessions and holidays need review, not a fabricated close.
+            if delayed and (not dates or dates[-1] != end_str):
+                raise ValueError(f"DELAYED_PRICE_DATE: expected histories through {end_str}")
         except ValueError as exc:
             sys.exit(str(exc))
         # Nothing in public/data/prices is replaced until every input has passed.
@@ -141,6 +153,7 @@ def collect_batch(tickers, staging, start_str, end_str, fdr, pd):
         if i % 20 == 0:
             print(f"      {i}/{len(tickers)}")
         time.sleep(0.15)
+    return dates
 
 
 if __name__ == "__main__":

@@ -66,6 +66,12 @@ Add stable human notes below this managed block or in separate docs. The AI Dev 
 
 ## Manual Notes
 
+### 2026-12-23 KST: overnight scheduled price collection candidate
+
+- Baseline 75567cb. Scheduled runs 50862666876 and 51101014453 reached the price step after midnight KST and stopped before fetching. Replay both start times offline.
+- Only scheduled GitHub Actions starts Tue-Fri before 06:00 KST may request the prior date. Require matching previous/current dates across the universe and that exact end date. Holidays or missing closes stop the delayed batch for review. Daytime and manual restrictions stay in place. This does not certify exchange finality.
+- Offline price tests passed 13/13 with synthetic fixtures. Full build, provider behavior, deployment and score receipts remain unverified. No live rerun, backfill, secret, schedule or production data change. Score persistence configuration is a separate issue. Do not retry a historical run against production.
+
 ### 2026-12-02 - [codex] - Daum Webmaster ownership
 
 - Replaced the generated robots metadata route with a static text route at the same `/robots.txt` URL so the owner's Daum verification comment can be included verbatim.
