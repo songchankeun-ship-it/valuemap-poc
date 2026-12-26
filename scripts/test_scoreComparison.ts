@@ -8,6 +8,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { todayMarketChanges } from "../src/lib/todayMarketChanges";
 import {
   type ComparisonBasis,
   marketDateSequence,
@@ -127,6 +128,40 @@ const MARKET = ["2026-07-15", "2026-07-14", "2026-07-11"];
   const todayContent = readFileSync(join(repo, "src/components/today/TodayContent.tsx"), "utf8");
   check("TodayContent consumes comparisonBasis prop", /props\.comparisonBasis/.test(todayContent));
   check("TodayContent derives basisLabel", /comparisonBasisLabel\(/.test(todayContent));
+}
+
+{
+  const date = "2026-12-15";
+  const stocks = Array.from({ length: 138 }, (_, i) => ({
+    ticker: String(i).padStart(6, "0"), name: String(i),
+    compositeScore: i === 0 ? 80 : i === 1 ? 79.9 : 60,
+    momentum: 60, flow: 60, value: 60, volScore: 60,
+  }));
+  const history = stocks.map(s => ({ ticker: s.ticker, business_date: date, composite: String(s.compositeScore),
+    momentum: 60, flow: 60, value: 60, vol: 60 }));
+  history[0].composite = "50";
+  history[1].composite = "80";
+  const run = (rows: Parameters<typeof todayMarketChanges>[3], previous: string | null = date) =>
+    todayMarketChanges(stocks, stocks.length, previous, rows);
+  const result = run([...history].reverse());
+  check("exact full cohorts: real entry, decimal dropout, rank and mover", !!result &&
+    result.newEntrants[0]?.delta === 30 && result.dropouts[0]?.delta === -0.1 &&
+    result.rankRisers[0]?.change === 137 && result.bigMovers[0]?.ticker === stocks[0].ticker);
+  check("missing row, duplicate, foreign ticker or stale date cannot create market changes", [
+    [], history.slice(1), [history[1], ...history.slice(1)],
+    [{ ...history[0], ticker: "999999" }, ...history.slice(1)],
+    [{ ...history[0], business_date: "2026-12-14" }, ...history.slice(1)],
+  ].every(rows => run(rows) === null) && run(history, null) === null);
+  check("missing or invalid component is not zero", [null, "", " ", 101, NaN, false].every(
+    flow => run([{ ...history[0], flow }, ...history.slice(1)]) === null));
+  check("current snapshot missing a metric or count mismatch is not a complete comparison",
+    todayMarketChanges([{ ...stocks[0], volScore: null }, ...stocks.slice(1)], 138, date, history) === null &&
+    todayMarketChanges(stocks.slice(1), 138, date, history.slice(1)) === null &&
+    todayMarketChanges(stocks.slice(1), 137, date, history.slice(1)) === null);
+  check("market comparison does not attribute substituted valuations", !!result && result.bigMovers[0].metricChange.value === undefined);
+  const flat = run(history.map((s, i) => ({ ...s, composite: stocks[i].compositeScore, flow: 0 })));
+  check("complete unchanged composites are distinct from missing data", !!flat &&
+    [flat.newEntrants, flat.dropouts, flat.rankRisers, flat.bigMovers].every(list => list.length === 0));
 }
 
 if (failed > 0) {

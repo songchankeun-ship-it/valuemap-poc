@@ -103,8 +103,13 @@ check("Today previous trading session crosses the weekend without substituting w
   verifiedPreviousSession("2026-11-30", [monday, monday]) === "2026-11-27");
 
 const stored = { ticker: "005930", business_date: "2026-11-26", composite: "60.5", momentum: 62, flow: 35, value: 80, vol: 65 };
+const priceWindow = (spike = false) => Array.from({ length: 20 }, (_, i) => ({
+  d: "2026-11-" + String(2 + i + 2 * Math.floor(i / 5)).padStart(2, "0"),
+  c: i === 19 ? 110 : 100,
+  v: i < 15 ? (spike ? 83 : 93) + Number(i % 3 === 2) : spike ? 150 : 120,
+}));
 const input = {
-  ticker: stored.ticker, asOf, previousDate, currentClose: 110, points, measuredValuation: true,
+  ticker: stored.ticker, asOf, previousDate, currentClose: 110, points: priceWindow(), measuredValuation: true,
   current: { composite: 68.1, momentum: 61, flow: 64, value: 80, vol: 67 },
   previousScores: [stored], volumeStats: { recent5dAvg: 120, recent20dAvg: 100, ratio: 1.2 },
   filingSource: "unavailable", filings: [],
@@ -143,30 +148,53 @@ const filings = [{ disclosure: { stock_code: input.ticker, rcept_dt: "20261127",
 const live = buildTodayCandidateEvidence({ ...input, filingSource: "live", filings });
 const example = buildTodayCandidateEvidence({ ...input, filingSource: "sample", filings });
 const malformed = buildTodayCandidateEvidence({ ...input, filingSource: "live", filings: [{ disclosure: { ...filings[0].disclosure, rcept_no: "20261126000333" } }] });
-const spike = buildTodayCandidateEvidence({ ...input, filingSource: "live", filings, volumeStats: { recent5dAvg: 150, recent20dAvg: 100, ratio: 1.5 } });
+const spike = buildTodayCandidateEvidence({ ...input, points: priceWindow(true), filingSource: "live", filings, volumeStats: { recent5dAvg: 150, recent20dAvg: 100, ratio: 1.5 } });
 check("Today next check uses only a same-date live filing and prioritizes actual volume spikes",
   live.next.kind === "filing" && live.next.href === "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000333" &&
     example.next.kind !== "filing" && malformed.next.kind !== "filing" && spike.next.kind === "volume-spike" &&
     spike.next.href === "/stock/005930#volume-trend");
 check("Today requests scores only for the exact previous date",
   read("src/lib/scoreHistory.ts").includes('.eq("business_date", date)') &&
-    read("src/app/today/page.tsx").includes("getCandidateScoresOn(top3.map((s) => s.ticker), previousDate)"));
+    read("src/app/today/page.tsx").includes("getCandidateScoresOn(tickers, previousDate)") &&
+    !/get(?:Score|Metric)ChangesBatch/.test(read("src/app/today/page.tsx")));
 
 const sessions = Array.from({ length: 20 }, (_, i) => ({
   d: "2026-11-" + String(i + 1).padStart(2, "0"), v: i < 15 ? 10 : i === 19 ? 0 : 30, c: 10,
 }));
 const sampleStats = { recent5dAvg: 24, recent20dAvg: 13, ratio: 1.78 };
-const sample = volumeWindow(sessions, "20261120", sampleStats);
+const sample = volumeWindow(sessions, "20261120", sampleStats, 10);
 check("Volume window includes the last five in the twenty and retains zero-volume days",
   sample?.mean20 === 13.5 && sample.mean5 === 24 && sample.above === 4 && sample.days.at(-1)?.v === 0);
 check("Volume chart refuses stale, incomplete, repeated, invalid and inconsistent data",
-  [volumeWindow(sessions, "20261121", sampleStats), volumeWindow(sessions.slice(1), "20261120", sampleStats),
-    volumeWindow([sessions[1], ...sessions.slice(1)], "20261120", sampleStats),
-    volumeWindow([{ ...sessions[0], v: -1 }, ...sessions.slice(1)], "20261120", sampleStats),
-    volumeWindow(sessions, "20261120", { ...sampleStats, ratio: 1.7 }),
-    volumeWindow(sessions, "20261120", { ...sampleStats, recent5dAvg: 25 }),
-    volumeWindow(sessions.map(p => ({ ...p, v: 0 })), "20261120", { recent5dAvg: 0, recent20dAvg: 0, ratio: 0 })
+  [volumeWindow(sessions, "20261121", sampleStats, 10), volumeWindow(sessions.slice(1), "20261120", sampleStats, 10),
+    volumeWindow([sessions[1], ...sessions.slice(1)], "20261120", sampleStats, 10),
+    volumeWindow([{ ...sessions[0], v: -1 }, ...sessions.slice(1)], "20261120", sampleStats, 10),
+    volumeWindow(sessions, "20261120", { ...sampleStats, ratio: 1.7 }, 10),
+    volumeWindow(sessions, "20261120", { ...sampleStats, recent5dAvg: 25 }, 10),
+    volumeWindow(sessions.map(p => ({ ...p, v: 0 })), "20261120", { recent5dAvg: 0, recent20dAvg: 0, ratio: 0 }, 10)
   ].every(result => result === null));
+check("Briefing and detail agree on verified volume, including zero recent volume",
+  [input, { ...input, points: input.points.map((p,i) => ({ ...p, v: i < 15 ? 100 : 0 })),
+    volumeStats: { recent5dAvg: 0, recent20dAvg: 75, ratio: 0 } }].every(i => {
+    const detail = volumeWindow(i.points, "20261127", i.volumeStats, i.currentClose);
+    const brief = buildTodayCandidateEvidence(i);
+    return detail && brief.volume && brief.volume.ratio === detail.ratio && brief.next.kind === "flow" &&
+      brief.volume.avg5 === Math.trunc(detail.mean5) && brief.volume.avg20 === Math.trunc(detail.mean20);
+  }));
+check("Missing or conflicting volume cannot produce a multiple, spike or dead chart link",
+  [{ ...input, points }, { ...input, currentClose: 101 }, { ...input, asOf: null },
+    { ...input, points: [{ ...input.points[0], d: "2026-10-32" }, ...input.points.slice(1)] },
+    { ...input, volumeStats: { ...input.volumeStats, ratio: 9.99 } },
+    { ...input, volumeStats: { ...input.volumeStats, ratio: 1.201 } },
+    { ...input, volumeStats: { ...input.volumeStats, recent5dAvg: 121 } }].every(i => {
+    const brief = buildTodayCandidateEvidence(i);
+    return !volumeWindow(i.points, i.asOf?.replaceAll("-", ""), i.volumeStats, i.currentClose) &&
+      brief.volume === null && brief.next.kind === "basis" && brief.next.href.endsWith("#basis");
+  }));
+check("A rejected spike does not suppress a verified live filing or an independent score comparison", (() => {
+  const e = buildTodayCandidateEvidence({ ...input, volumeStats: { ...input.volumeStats, ratio: 9.99 }, filingSource: "live", filings });
+  return e.volume === null && e.next.kind === "filing" && e.change.kind === "compared" && e.change.delta === 7.6;
+})());
 if (failed > 0) {
   console.error(`\n${failed} check(s) failed.`);
   process.exit(1);

@@ -4,7 +4,8 @@ import { getPriceLagSummary } from "@/lib/priceLag";
 import { fmtWon } from "@/lib/format";
 import { compositeOf } from "@/lib/score";
 import { sectorOf } from "@/lib/sector";
-import { activitySurge } from "@/lib/homeSnapshot";
+import { activitySurge, candidateVolumeRatio } from "@/lib/homeSnapshot";
+import { getPriceHistory } from "@/lib/priceHistory";
 import { HomeHero } from "@/components/home/HomeHero";
 import { PairPriceChart } from "@/components/research/PairPriceChart";
 import { resolveComparison } from "@/lib/comparison";
@@ -144,7 +145,7 @@ export default async function HomePage() {
   };
 
   // ── 후보 카드 뷰모델 ──
-  const candidates: StockCandidate[] = topCandidates.map((s, i) => {
+  const candidates = await Promise.all(topCandidates.map(async (s, i): Promise<StockCandidate> => {
     const r3m = typeof s.returns?.r3m === "number" ? s.returns.r3m : null;
     const metrics = strongMetrics(s);
     // 가장 강한 지표의 전체 풀 상대순위 → 카드별로 다른 "근거" 한 줄(값 결측 시 null → noReason 폴백).
@@ -163,6 +164,7 @@ export default async function HomePage() {
       changePct: s.changePct,
       r3m,
       score: displayCompositeScore(s),
+      volumeRatio: candidateVolumeRatio(s, await getPriceHistory(s.ticker), dataMetadata.asOfBusinessDate),
       metrics,
       lead,
       m: {
@@ -174,7 +176,7 @@ export default async function HomePage() {
       riskKind: riskKindOf(s, r3m),
       highReturn: r3m !== null && r3m >= 80,
     };
-  });
+  }));
   const todayCompareHref =
     topCandidates.length >= 2
       ? `/compare?stocks=${topCandidates.slice(0, 3).map((s) => s.ticker).join(",")}`

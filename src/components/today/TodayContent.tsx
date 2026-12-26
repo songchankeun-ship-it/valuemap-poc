@@ -73,7 +73,7 @@ export interface TodayBigMoverChip {
   name: string;
   ticker: string;
   delta: number;
-  metricChange?: { momentum: number; flow: number; value: number; vol: number };
+  metricChange?: { momentum: number; flow: number; value?: number; vol: number };
 }
 
 export interface TodayContentProps {
@@ -120,7 +120,7 @@ export function TodayContent(props: TodayContentProps) {
   // 델타의 실제 비교 기준 라벨(전 거래일 / N거래일 전 / 최근 저장 데이터). 카피가 "전일"이라 단정하지 않게 한다.
   const basisLabel = comparisonBasisLabel(props.comparisonBasis, basisLang);
 
-  const fmtSigned = (v: number) => (v >= 0 ? "+" : "") + Math.round(v);
+  const fmtSigned = (v: number) => (v >= 0 ? "+" : "") + v;
   const fmtPct = (v: number) => (v >= 0 ? "+" : "") + v.toFixed(0) + "%";
 
   // ── 동적 신호 문구 빌더(copy의 locale 함수 사용) ──
@@ -293,7 +293,7 @@ export function TodayContent(props: TodayContentProps) {
           <div className="research-band-heading">
             <GitCompareArrows className="research-section-label shrink-0" size={17} aria-hidden="true" />
             <h2>{t.changeTitle}</h2>
-            <span className="text-[10px] text-zinc-500 dark:text-zinc-400">{basisLabel}</span>
+            <span className="text-[10px] text-zinc-500 dark:text-zinc-400">{basisLabel}{props.comparisonBasis.kind !== "unavailable" && ` · ${props.comparisonBasis.fromDate} → ${props.comparisonBasis.toDate}`}</span>
           </div>
           <div className="research-change-grid">
             {props.newEntrants.length > 0 ? (
@@ -302,7 +302,7 @@ export function TodayContent(props: TodayContentProps) {
                 <div className="flex flex-wrap gap-1.5">
                   {props.newEntrants.map((s) => (
                     <Link key={s.ticker} prefetch={false} href={"/stock/" + s.ticker} className="research-change-link">
-                      {s.name} <span className="tabular-nums">{s.composite} (▲{Math.round(s.delta)})</span>
+                      {s.name} <span className="tabular-nums">{s.composite} (▲{s.delta})</span>
                     </Link>
                   ))}
                 </div>
@@ -314,7 +314,7 @@ export function TodayContent(props: TodayContentProps) {
                 <div className="flex flex-wrap gap-1.5">
                   {props.dropouts.map((s) => (
                     <Link key={s.ticker} prefetch={false} href={"/stock/" + s.ticker} className="research-change-link">
-                      {s.name} <span className="tabular-nums">{s.composite} (▼{Math.abs(Math.round(s.delta))})</span>
+                      {s.name} <span className="tabular-nums">{s.composite} (▼{Math.abs(s.delta)})</span>
                     </Link>
                   ))}
                 </div>
@@ -339,10 +339,10 @@ export function TodayContent(props: TodayContentProps) {
                   {props.bigMovers.map((s) => {
                     const up = s.delta >= 0;
                     const mc = s.metricChange;
-                    const cause = mc ? `${M.momentum} ${fmtSigned(mc.momentum)} · ${M.flow} ${fmtSigned(mc.flow)} · ${M.value} ${fmtSigned(mc.value)} · ${M.vol} ${fmtSigned(mc.vol)}` : undefined;
+                    const cause = mc ? `${M.momentum} ${fmtSigned(mc.momentum)} · ${M.flow} ${fmtSigned(mc.flow)} · ${M.value} ${mc.value === undefined ? t.topEvidence.metricUnknown : fmtSigned(mc.value)} · ${M.vol} ${fmtSigned(mc.vol)}` : undefined;
                     return (
                       <Link key={s.ticker} prefetch={false} href={"/stock/" + s.ticker} title={cause} className="research-change-link">
-                        {s.name} <span data-tone={up ? "up" : "down"} className="tabular-nums">{up ? "▲" : "▼"}{Math.abs(Math.round(s.delta))}</span>
+                        {s.name} <span data-tone={up ? "up" : "down"} className="tabular-nums">{up ? "▲" : "▼"}{Math.abs(s.delta)}</span>
                       </Link>
                     );
                   })}

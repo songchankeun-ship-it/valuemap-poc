@@ -7,6 +7,11 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-26 KST: home and briefing evidence
+
+- Home and briefing use the same close and volume-window checks as the linked chart. Market-wide changes require complete, exact-date scores for the same 138 tickers. Missing market coverage does not invalidate independently verified candidate history.
+- Offline preflight including build 25/25, score comparison checks and 12 chart navigations across 1440, 390 and 320 px passed on the 2026-12-24 snapshot. No collection, score persistence, historical data or workflow changes.
+
 ### 2026-12-17 KST: stock detail volume trend, local preview only
 
 - Based on the briefing release `dd78205f`. A volume-specific next check now opens `/stock/<ticker>#volume-trend`, selects the summary tab and focuses its 20-session chart below the sticky navigation. Ordinary stock links, other evidence destinations and the original price chart remain available.

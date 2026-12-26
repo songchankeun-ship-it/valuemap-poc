@@ -27,6 +27,7 @@ export interface StockCandidate {
   m: { momentum: number; flow: number; value: number; vol: number };
   /** 주의 문구 종류 — 문장은 로케일별 렌더(서버는 원시 점수로 분기만). */
   riskKind: RiskKind;
+  volumeRatio?: number | null;
   highReturn: boolean;
 }
 
@@ -48,7 +49,8 @@ export function StockCandidateCard({
   const weakestMetric = (["momentum", "flow", "value", "vol"] as const).reduce((weakest, key) =>
     c.m[key] < c.m[weakest] ? key : weakest,
   );
-  const firstCheck = c.riskKind.startsWith("surge")
+  const surge = c.riskKind.startsWith("surge");
+  const firstCheck = surge
     ? t.topCandidate.risk[c.riskKind]
     : t.topCandidate.nextCheck[weakestMetric];
   const changeTone = c.changePct >= 0 ? "text-red-600 dark:text-red-400" : "text-blue-600 dark:text-blue-400";
@@ -83,9 +85,28 @@ export function StockCandidateCard({
           {rowEvidence ?? (
             <>
               <p className="text-xs leading-relaxed text-[var(--muted)] break-keep">{reason}</p>
-              <p className="mt-0.5 text-[13px] leading-relaxed break-keep">
-                <span className="research-section-label">{t.topCandidate.firstCheck}</span>{" "}{firstCheck}
-              </p>
+              {!surge && weakestMetric === "flow" && c.volumeRatio != null ? (
+                <Link
+                  href={`/stock/${c.ticker}#volume-trend`}
+                  prefetch={false}
+                  data-analytics-event="home_candidate_open"
+                  data-analytics-ticker={c.ticker}
+                  data-analytics-rank={String(c.rank)}
+                  data-analytics-slot="volume"
+                  className="group mt-1 inline-flex min-h-11 flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] break-keep"
+                >
+                  <span className="sr-only">{c.name} {t.topCandidate.firstCheck} </span>
+                  <strong className="tabular-nums">{t.topCandidate.volumeMultiple(c.volumeRatio)}</strong>
+                  <span className="text-xs text-[var(--muted)]">{t.topCandidate.volumeBasis}</span>
+                  <span className="research-link inline-flex items-center gap-1 text-xs group-hover:underline">
+                    {t.topCandidate.volumeChart}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ) : (
+                <p className="mt-0.5 text-[13px] leading-relaxed break-keep">
+                  <span className="research-section-label">{t.topCandidate.firstCheck}</span>{" "}{firstCheck}
+                </p>
+              )}
             </>
           )}
         </div>

@@ -29,10 +29,10 @@ export const todayCopy = {
     // ── 오늘 한 줄 요약(변화 중심 · 첫 문장) ──
     // 변화 데이터가 있으면 변화를, 없으면 현재 강점 기준임을 솔직히 밝힌다(가짜 변화 금지).
     // basis = 실제 비교 기준 라벨(전 거래일 / N거래일 전 / 최근 저장 데이터). "전일"이라 단정하지 않는다.
-    summaryWithDeltas: (basis: string) => `${basis} 점수가 달라진 후보를 정리했습니다. 변화가 큰 종목부터 확인하세요.`,
-    summaryNoDeltas: "아직 비교할 최근 변화 데이터가 없어, 오늘은 현재 강점이 큰 후보를 기준으로 정리했습니다.",
+    summaryWithDeltas: (basis: string) => `${basis} 종목별 점수와 순위를 비교했습니다.`,
+    summaryNoDeltas: "전 거래일과 전체 종목을 비교할 점수가 충분하지 않아, 시장 전체의 점수·순위 변화는 표시하지 않습니다.",
     // 변화 데이터가 없을 때 후보 목록이 '변화'가 아니라 '현재 강점'임을 명시.
-    strengthFallbackNote: "최근 변화 데이터가 없어 아래 후보는 현재 강점(점수·지표) 기준입니다 — 변화가 아닙니다.",
+    strengthFallbackNote: "아래 후보는 점수 변화가 아니라 현재 점수와 지표를 기준으로 골랐습니다.",
     noChangeNote: (basis: string) => `${basis} 뚜렷한 변화가 없어 아래 후보는 현재 강점(점수·지표) 기준입니다.`,
     signalsStrengthNote: "아래 목록은 최근 변화가 아니라 현재 강점(점수·지표) 기준입니다.",
     disclosureHeading: "확인할 공시 신호",
@@ -212,9 +212,9 @@ export const todayCopy = {
     // When change data exists, describe the change against its actual basis; otherwise say plainly
     // that the list is by current strength (never fabricate a previous-day delta).
     // basis = the actual comparison label (previous trading day / N trading days ago / recent stored data).
-    summaryWithDeltas: (basis: string) => `We've gathered the candidates whose scores changed ${basis}. Start with the biggest movers.`,
-    summaryNoDeltas: "There's no recent change data to compare yet, so today's list is ordered by current strength, not by change.",
-    strengthFallbackNote: "No recent change data, so the candidates below reflect current strength (score/metrics) — not change.",
+    summaryWithDeltas: (basis: string) => `Scores and ranks are compared ${basis}.`,
+    summaryNoDeltas: "A complete comparison with the previous trading day is unavailable. Market-wide score and rank changes are not shown.",
+    strengthFallbackNote: "The candidates below reflect current scores and metrics, not changes.",
     noChangeNote: (basis: string) => `No notable change ${basis}, so the candidates below reflect current strength (score/metrics).`,
     signalsStrengthNote: "The lists below reflect current strength (score/metrics), not recent change.",
     disclosureHeading: "Disclosure signals to check",

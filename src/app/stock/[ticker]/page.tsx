@@ -633,7 +633,7 @@ export default async function StockDetailPage({ params }: PageProps) {
             content: (
               <>
       {/* 주가 차트 (가격 데이터 있을 때만) — 설계서 §9.3 순서 5: 차트/추가 분석은 마지막 깊이 */}
-      <VolumeTrend name={s.name} data={volumeWindow(priceHistory?.points, dataMetadata.asOfBusinessDate, s.flowStats)} />
+      <VolumeTrend name={s.name} data={volumeWindow(priceHistory?.points, dataMetadata.publishedBusinessDate, s.flowStats, s.currentPrice)} />
       {priceHistory && priceHistory.points.length >= 2 ? (
         <>
           <StockPriceChartLazy ticker={s.ticker} name={s.name} points={priceHistory.points} />

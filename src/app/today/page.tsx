@@ -1,14 +1,10 @@
 import { realStockPool, dataMetadata, formatBizDateLong, isDataStale } from "@/lib/realStocks";
 import { getRecentSignals } from "@/lib/recentSignals";
 import { summarizeTodayDisclosures } from "@/lib/todayDisclosure";
-import {
-  getScoreChangesBatch,
-  getMetricChangesBatch,
-  getCandidateScoresOn,
-  EMPTY_SCORE_CHANGES_BATCH,
-  EMPTY_METRIC_CHANGES_BATCH,
-  type MetricChange,
-} from "@/lib/scoreHistory";
+import { getCandidateScoresOn } from "@/lib/scoreHistory";
+import { todayMarketChanges } from "@/lib/todayMarketChanges";
+import type { ComparisonBasis } from "@/lib/scoreComparison";
+import published from "../../../public/data/stocks.json";
 import { isSuspect } from "@/lib/dataQuality";
 import { compositeOf } from "@/lib/score";
 import { sectorOf } from "@/lib/sector";
@@ -19,14 +15,10 @@ import { valuationBasisOf } from "@/lib/financialEvidence";
 import { buildTodayCandidateEvidence, snapshotIsoDate, verifiedPreviousSession } from "@/lib/todayCandidateEvidence";
 import type { MetricKey } from "@/lib/copy/home";
 import { TodayContent } from "@/components/today/TodayContent";
-import snapshot from "../../../public/data/stocks.json";
 import type {
   TodayStockRaw,
   TodayTopRaw,
   TodayDisclosureRaw,
-  TodayChangeChip,
-  TodayRankChip,
-  TodayBigMoverChip,
 } from "@/components/today/TodayContent";
 
 interface SignalDisclosure {
@@ -129,7 +121,7 @@ export default async function TodayPage() {
   // 코드(src/lib/ai-insight.ts, cron)는 프로버넌스 계약이 갖춰진 뒤 재도입을 위해 보존한다.
   // 재도입 방지 가드: scripts/test_todayInsightProvenance.ts.
   const tickers = realStockPool.map((s) => s.ticker);
-  const asOf = snapshotIsoDate(dataMetadata.asOfBusinessDate);
+  const asOf = snapshotIsoDate(dataMetadata.publishedBusinessDate);
   const referenceTickers = ["005930", "000660"];
   const historyTickers = [...new Set([...referenceTickers, ...top3.map((s) => s.ticker)])];
   const candidateInputs = Promise.all(historyTickers.map(async (ticker) => [ticker, await getPriceHistory(ticker)] as const))
@@ -137,24 +129,18 @@ export default async function TodayPage() {
       const prices = new Map(entries);
       const previousDate = verifiedPreviousSession(asOf, referenceTickers.map((ticker) => prices.get(ticker)?.points));
       const previousScores = previousDate
-        ? await withTimeout(getCandidateScoresOn(top3.map((s) => s.ticker), previousDate), 4000, [])
+        ? await withTimeout(getCandidateScoresOn(tickers, previousDate), 4000, [])
         : [];
       return { prices, previousDate, previousScores };
     });
-  const [recentSig, scoreBatch, metricBatch, topInputs] = await Promise.all([
+  const [recentSig, topInputs] = await Promise.all([
     withTimeout(getRecentSignals(7), 4000, { days: 7, totalDisclosures: 0, signalCount: 0, signals: [] } as Awaited<ReturnType<typeof getRecentSignals>>),
-    withTimeout(getScoreChangesBatch(tickers), 4000, EMPTY_SCORE_CHANGES_BATCH),
-    withTimeout(getMetricChangesBatch(tickers), 4000, EMPTY_METRIC_CHANGES_BATCH),
     candidateInputs,
   ]);
-  // 델타는 숫자 맵으로 투영해 기존 선정 로직을 그대로 유지하되, 비교 날짜(basis)는 batch 에 실려 이동한다.
-  const scoreDeltas: Record<string, number> = {};
-  for (const [t, d] of Object.entries(scoreBatch.byTicker)) scoreDeltas[t] = d.delta;
-  const metricChanges: Record<string, MetricChange> = {};
-  for (const [t, e] of Object.entries(metricBatch.byTicker)) {
-    metricChanges[t] = { momentum: e.momentum, flow: e.flow, value: e.value, vol: e.vol };
-  }
-  const comparisonBasis = scoreBatch.sharedBasis;
+  const changes = todayMarketChanges(published.stocks, published.count, topInputs.previousDate, topInputs.previousScores);
+  const comparisonBasis: ComparisonBasis = changes && topInputs.previousDate && asOf
+    ? { kind: "previous-trading-day", fromDate: topInputs.previousDate, toDate: asOf }
+    : { kind: "unavailable" };
   const disclosureSummary = summarizeTodayDisclosures(recentSig);
   const universeTickers = new Set(realStockPool.map((x) => x.ticker));
 
@@ -197,6 +183,7 @@ export default async function TodayPage() {
 
   // ── 오늘의 Top 3 후보(카드 표시값 + note 빌더용 원시값) ──
   const top3Raw: TodayTopRaw[] = top3.map((s, i) => {
+    const raw = published.stocks.find(row => row.ticker === s.ticker);
     const r3m = typeof s.returns?.r3m === "number" ? s.returns.r3m : null;
     const measuredValuation = valuationBasisOf(s) === "measured";
     return {
@@ -221,7 +208,8 @@ export default async function TodayPage() {
         ticker: s.ticker,
         asOf,
         previousDate: topInputs.previousDate,
-        current: { composite: compositeOf(s), momentum: s.momentum, flow: s.flow, value: s.value, vol: s.vol },
+        current: { composite: raw?.compositeScore ?? NaN, momentum: raw?.momentum ?? NaN,
+          flow: raw?.flow ?? NaN, value: raw?.value ?? NaN, vol: raw?.volScore ?? NaN },
         currentClose: s.currentPrice,
         points: topInputs.prices.get(s.ticker)?.points,
         previousScores: topInputs.previousScores,
@@ -259,60 +247,11 @@ export default async function TodayPage() {
     })
     .filter((x): x is TodayDisclosureRaw => x !== null);
 
-  // ── 최근 장마감 변화(전일 대비) 계산 ──
-  const hasDeltas = Object.keys(scoreDeltas).length > 0;
-  const newEntrants: TodayChangeChip[] = hasDeltas
-    ? realStockPool
-        .filter((s) => compositeOf(s) >= 80 && scoreDeltas[s.ticker] !== undefined && compositeOf(s) - scoreDeltas[s.ticker] < 80)
-        .sort((a, b) => (scoreDeltas[b.ticker] || 0) - (scoreDeltas[a.ticker] || 0))
-        .slice(0, 6)
-        .map((s) => ({ name: s.name, ticker: s.ticker, composite: Math.round(compositeOf(s)), delta: scoreDeltas[s.ticker] }))
-    : [];
-  const dropouts: TodayChangeChip[] = hasDeltas
-    ? realStockPool
-        .filter((s) => compositeOf(s) < 80 && scoreDeltas[s.ticker] !== undefined && compositeOf(s) - scoreDeltas[s.ticker] >= 80)
-        .sort((a, b) => (scoreDeltas[a.ticker] || 0) - (scoreDeltas[b.ticker] || 0))
-        .slice(0, 6)
-        .map((s) => ({ name: s.name, ticker: s.ticker, composite: Math.round(compositeOf(s)), delta: scoreDeltas[s.ticker] }))
-    : [];
-  const bigMovers: TodayBigMoverChip[] = hasDeltas
-    ? realStockPool
-        .filter((s) => Math.abs(scoreDeltas[s.ticker] ?? 0) >= 8)
-        .sort((a, b) => Math.abs(scoreDeltas[b.ticker]) - Math.abs(scoreDeltas[a.ticker]))
-        .slice(0, 6)
-        .map((s) => {
-          const mc = metricChanges[s.ticker];
-          return {
-            name: s.name,
-            ticker: s.ticker,
-            delta: scoreDeltas[s.ticker],
-            metricChange: mc ? { momentum: mc.momentum, flow: mc.flow, value: mc.value, vol: mc.vol } : undefined,
-          };
-        })
-    : [];
-  const todayComp: Record<string, number> = {};
-  const yesterComp: Record<string, number> = {};
-  for (const s of realStockPool) {
-    const t = Math.round(compositeOf(s));
-    todayComp[s.ticker] = t;
-    yesterComp[s.ticker] = t - Math.round(scoreDeltas[s.ticker] ?? 0);
-  }
-  const rankIn = (map: Record<string, number>, val: number) =>
-    realStockPool.filter((p) => map[p.ticker] > val).length + 1;
-  const rankRisers: TodayRankChip[] = hasDeltas
-    ? realStockPool
-        .map((s) => ({ s, change: rankIn(yesterComp, yesterComp[s.ticker]) - rankIn(todayComp, todayComp[s.ticker]) }))
-        .filter((x) => x.change >= 5)
-        .sort((a, b) => b.change - a.change)
-        .slice(0, 6)
-        .map(({ s, change }) => ({ name: s.name, ticker: s.ticker, change }))
-    : [];
-
   return (
     <TodayContent
       isClosed={isClosed}
       dataAsOf={dataAsOf}
-      snapshotDate={snapshotIsoDate(snapshot.asOfBusinessDate)}
+      snapshotDate={asOf}
       dataStale={dataStale}
       totalCount={dataMetadata.count}
       strongCount={strongCount}
@@ -331,12 +270,12 @@ export default async function TodayPage() {
       downCount={downCount}
       flatCount={flatCount}
       breadthPct={breadthPct}
-      hasDeltas={hasDeltas}
+      hasDeltas={changes !== null}
       comparisonBasis={comparisonBasis}
-      newEntrants={newEntrants}
-      dropouts={dropouts}
-      rankRisers={rankRisers}
-      bigMovers={bigMovers}
+      newEntrants={changes?.newEntrants ?? []}
+      dropouts={changes?.dropouts ?? []}
+      rankRisers={changes?.rankRisers ?? []}
+      bigMovers={changes?.bigMovers ?? []}
     />
   );
 }

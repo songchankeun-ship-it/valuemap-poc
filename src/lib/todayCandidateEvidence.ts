@@ -1,5 +1,6 @@
 import { dartFilingUrl } from "./disclosureHighlights";
 import type { PricePoint } from "./priceHistory";
+import { volumeWindow } from "./volumeWindow";
 
 export const candidateMetrics = ["momentum", "flow", "value", "vol"] as const;
 type CandidateMetric = (typeof candidateMetrics)[number];
@@ -71,6 +72,14 @@ function score(value: unknown): number | null {
 
 const roundDelta = (n: number) => Math.round(n * 10) / 10 || 0;
 
+// Historical rows have no valueNA flag; a value indistinguishable from the substitute is not attributable.
+export function comparableValuation(measured: boolean, prior: CandidateScoreRow) {
+  const other = [prior.momentum, prior.flow, prior.vol].map(score);
+  const value = score(prior.value);
+  return measured && value !== null && other.every((v): v is number => v !== null) &&
+    Math.abs(value - other.reduce((a, b) => a + b, 0) / 3) > 0.051;
+}
+
 export function buildTodayCandidateEvidence(input: {
   ticker: string;
   asOf: string | null;
@@ -103,24 +112,15 @@ export function buildTodayCandidateEvidence(input: {
       const to = score(current[key]);
       if (from !== null && to !== null) metrics[key] = roundDelta(to - from);
     }
-    // History has no valueNA flag. A value matching the three-factor substitute
-    // cannot be distinguished from a measured score and is not attributed.
-    const priorOthers = [score(prior.momentum), score(prior.flow), score(prior.vol)];
-    const priorValuation = score(prior.value);
-    if (!measuredValuation || priorValuation === null || priorOthers.some((v) => v === null) ||
-        Math.abs(priorValuation - priorOthers.reduce<number>((sum, v) => sum + (v ?? 0), 0) / 3) <= 0.051) {
-      delete metrics.value;
-    }
+    if (!comparableValuation(measuredValuation, prior)) delete metrics.value;
     const leadingMetric = candidateMetrics
       .filter((key) => !!metrics[key])
       .sort((a, b) => Math.abs(metrics[b] ?? 0) - Math.abs(metrics[a] ?? 0))[0] ?? null;
     change = { kind: "compared", previousDate, asOf, before, after, delta: roundDelta(after - before), metrics, leadingMetric };
   }
 
-  const { recent5dAvg: avg5, recent20dAvg: avg20, ratio } = input.volumeStats ?? {};
-  const volume = currentPriceAligned && typeof avg5 === "number" && Number.isFinite(avg5) && avg5 >= 0 &&
-    typeof avg20 === "number" && Number.isFinite(avg20) && avg20 > 0 &&
-    typeof ratio === "number" && Number.isFinite(ratio) && ratio >= 0 ? { avg5, avg20, ratio } : null;
+  const window = volumeWindow(points, asOf?.replaceAll("-", ""), input.volumeStats, currentClose);
+  const volume = window ? { avg5: Math.trunc(window.mean5), avg20: Math.trunc(window.mean20), ratio: window.ratio } : null;
 
   const detail = `/stock/${ticker}`;
   if (volume && volume.ratio >= 1.5) return { change, volume, next: { kind: "volume-spike", href: detail + "#volume-trend" } };
@@ -142,7 +142,7 @@ export function buildTodayCandidateEvidence(input: {
     .filter((key) => (key !== "value" || measuredValuation) && score(current[key]) !== null)
     .sort((a, b) => current[a] - current[b])[0];
   const metric = strongestMove ?? (largePriceMove ? "momentum" : weakestCurrent);
-  const kind = metric === "value" || (metric && currentPriceAligned) ? metric : "basis";
+  const kind = metric === "value" || (metric && currentPriceAligned && (metric !== "flow" || volume)) ? metric : "basis";
   const target = kind === "value" ? "#financials" : kind === "basis" ? "#basis" : kind === "flow" ? "#volume-trend" : "#summary";
   return { change, volume, next: { kind, href: detail + target } };
 }

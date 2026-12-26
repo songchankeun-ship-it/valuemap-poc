@@ -43,6 +43,7 @@ export function BriefingLead({ stock }: { stock: TodayTopRaw }) {
         </dl>}
         {key && !volumeCheck && <p className={s.explain}>{ko ? "분석 종목 안에서의 상대 점수입니다." : "Score relative to the covered stocks."}</p>}
         {next.kind === "filing" && <p className={s.explain}>{next.filingTitle}</p>}
+        {!volume && next.kind === "basis" && <p className={s.explain}>{t.topEvidence.volumeUnavailable}</p>}
         {next.kind === "filing" ? <a className={s.action} href={next.href} target="_blank" rel="noopener noreferrer">{checkLink}</a>
           : <Link className={s.action} prefetch={false} href={next.href}>{checkLink}</Link>}
       </div>

@@ -79,6 +79,8 @@ function deriveBusinessDate(asOf?: string, gen?: string): string | undefined {
 }
 
 export const dataMetadata = {
+  // Evidence comparisons require the declared session, never the file generation date.
+  publishedBusinessDate: typeof raw.asOfBusinessDate === "string" ? raw.asOfBusinessDate as string : undefined,
   generatedAt: raw.generatedAt as string | undefined,
   source: raw.source as string | undefined,
   count: (raw.count || realStockPool.length) as number,

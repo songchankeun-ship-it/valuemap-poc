@@ -4,7 +4,19 @@
 // 입력은 주식 체결 수량(거래량)이며 거래대금(원)이 아니다 — 계약 정본은 realStocks.ts flowStats 주석.
 // 실제 거래량 급증 데이터가 생기면 이 헬퍼만 교체하면 된다(파생 추정값임을 라벨로 명시).
 import type { RealStock } from "./realStocks";
+import type { PriceHistory } from "./priceHistory";
+import { volumeWindow } from "./volumeWindow";
 import { isSuspect } from "./dataQuality";
+
+// A low relative flow score does not imply volume is below its 20-day average.
+export function candidateVolumeRatio(
+  stock: Pick<RealStock, "ticker" | "currentPrice" | "flowStats">,
+  history: PriceHistory | null, asOf: string | undefined,
+): number | null {
+  if (!history || history.ticker !== stock.ticker || !Array.isArray(history.points) ||
+      history.count !== history.points.length || history.to !== history.points.at(-1)?.d) return null;
+  return volumeWindow(history.points, asOf, stock.flowStats, stock.currentPrice)?.ratio ?? null;
+}
 
 // 최근 거래량이 평소(20일 평균)의 1.5배 이상이면 '거래 관심 증가'로 본다.
 export const VOLUME_SPIKE_RATIO = 1.5;

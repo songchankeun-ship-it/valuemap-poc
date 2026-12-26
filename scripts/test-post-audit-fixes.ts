@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homeCopy } from "../src/lib/copy/home";
+import { candidateVolumeRatio } from "../src/lib/homeSnapshot";
 import { parseRecentViews, RECENT_VIEW_MAX_AGE_DAYS } from "../src/lib/recentViews";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -38,6 +39,24 @@ for (const locale of ["ko", "en"] as const) {
   check(`${locale} candidate guidance covers four metrics`, Object.keys(checks).sort().join(",") === "flow,momentum,value,vol");
   check(`${locale} candidate guidance is metric-specific`, new Set(Object.values(checks)).size === 4);
 }
+
+const points = Array.from({ length: 20 }, (_, i) => ({
+  d: `2026-10-${String(i + 1).padStart(2, "0")}`, c: 100, v: i < 15 ? 80 : 160,
+}));
+const history = { ticker: "000001", count: 20, from: points[0].d, to: points[19].d, generatedAt: "", points };
+const stock = { ticker: "000001", currentPrice: 100, flowStats: { recent5dAvg: 160, recent20dAvg: 100, ratio: 1.6 } };
+const asOf = "20261020";
+check("candidate volume uses the chart multiple", candidateVolumeRatio(stock, history, asOf) === 1.6);
+check("home rejects a mismatched 20-day average even when the ratio looks right",
+  candidateVolumeRatio({ ...stock, flowStats: { ...stock.flowStats, recent20dAvg: 99 } }, history, asOf) === null);
+check("no volume link for missing or stale history", candidateVolumeRatio(stock, null, asOf) === null &&
+  candidateVolumeRatio(stock, history, "20261021") === null);
+check("no volume link for wrong ticker, close or ratio", candidateVolumeRatio({ ...stock, ticker: "000002" }, history, asOf) === null &&
+  candidateVolumeRatio({ ...stock, currentPrice: 101 }, history, asOf) === null &&
+  candidateVolumeRatio({ ...stock, flowStats: { ...stock.flowStats, ratio: 0.9 } }, history, asOf) === null);
+check("zero recent volume is real evidence", candidateVolumeRatio(
+  { ...stock, flowStats: { recent5dAvg: 0, recent20dAvg: 60, ratio: 0 } },
+  { ...history, points: points.map((p, i) => i < 15 ? p : { ...p, v: 0 }) }, asOf) === 0);
 
 const globals = read("src/app/globals.css");
 const tabs = read("src/components/StockTabs.tsx");
