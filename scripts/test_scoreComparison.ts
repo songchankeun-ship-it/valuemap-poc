@@ -8,7 +8,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { todayMarketChanges } from "../src/lib/todayMarketChanges";
+import { todayMarketChanges, watchlistScoreDeltas } from "../src/lib/todayMarketChanges";
 import {
   type ComparisonBasis,
   marketDateSequence,
@@ -162,6 +162,25 @@ const MARKET = ["2026-07-15", "2026-07-14", "2026-07-11"];
   const flat = run(history.map((s, i) => ({ ...s, composite: stocks[i].compositeScore, flow: 0 })));
   check("complete unchanged composites are distinct from missing data", !!flat &&
     [flat.newEntrants, flat.dropouts, flat.rankRisers, flat.bigMovers].every(list => list.length === 0));
+}
+
+{
+  const current = [{ ticker: "005930", compositeScore: 68.1 }, { ticker: "000660", compositeScore: 74 }];
+  const date = "2026-12-23";
+  const prior = { ticker: "005930", business_date: date, composite: "66.8" };
+  const older = { ...prior, business_date: "2026-12-18" };
+  const partial = watchlistScoreDeltas(current, date, [older, prior]);
+  check("watchlist compares the current publication against an exact single prior row",
+    partial["005930"] === 1.3 && !("000660" in partial));
+  check("watchlist rejects a stale pair, duplicate dates, missing session and invalid scores",
+    !Object.keys(watchlistScoreDeltas(current, date, [older, { ...older, business_date: "2026-12-17" }])).length &&
+    !Object.keys(watchlistScoreDeltas(current, date, [prior, prior])).length &&
+    !Object.keys(watchlistScoreDeltas(current, null, [prior])).length &&
+    [null, "", " ", -1, 101, NaN, false].every(composite =>
+      !Object.keys(watchlistScoreDeltas(current, date, [{ ...prior, composite }])).length));
+  check("watchlist distinguishes a flat score from missing and retains negative moves",
+    watchlistScoreDeltas(current, date, [{ ...prior, composite: 68.1 }])["005930"] === 0 &&
+    watchlistScoreDeltas(current, date, [{ ...prior, composite: 80 }])["005930"] === -11.9);
 }
 
 if (failed > 0) {

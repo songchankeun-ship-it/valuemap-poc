@@ -3,7 +3,12 @@ import { getAllStocks } from "@/lib/mockData";
 import { createClient } from "@/lib/supabase/server";
 import recentSignalsRaw from "../../../public/disclosure-samples/recent-signals.json";
 import { compositeOf } from "@/lib/score";
-import { getScoreChangesBatch, EMPTY_SCORE_CHANGES_BATCH } from "@/lib/scoreHistory";
+import { getCandidateScoresOn } from "@/lib/scoreHistory";
+import { getPriceHistory } from "@/lib/priceHistory";
+import { snapshotIsoDate, verifiedPreviousSession } from "@/lib/todayCandidateEvidence";
+import { watchlistScoreDeltas } from "@/lib/todayMarketChanges";
+import type { ComparisonBasis } from "@/lib/scoreComparison";
+import published from "../../../public/data/stocks.json";
 import type { StockForMatch } from "@/lib/matchConfig";
 import { realStockPool, type RealStock } from "@/lib/realStocks";
 import { isSuspect } from "@/lib/dataQuality";
@@ -94,15 +99,17 @@ export default async function WatchlistPage() {
     .sort((a, b) => b.momentum - a.momentum || a.ticker.localeCompare(b.ticker));
   pickExample(byMomentum, (s) => `추세 상위 · 모멘텀 ${Math.round(s.momentum)}점`);
 
-  const scoreBatch = await withTimeout(
-    getScoreChangesBatch(allStocks.map((s) => s.ticker)),
-    4000,
-    EMPTY_SCORE_CHANGES_BATCH,
-  );
-  // 델타는 숫자 맵으로 투영(기존 클라이언트 로직 유지) + 실제 비교 기준(basis)을 함께 넘긴다.
-  const tickerToDelta: Record<string, number> = {};
-  for (const [t, d] of Object.entries(scoreBatch.byTicker)) tickerToDelta[t] = d.delta;
-  const changeBasis = scoreBatch.sharedBasis;
+  // Match the briefing's published session, never the two newest rows of a stale history.
+  const asOf = snapshotIsoDate(published.asOfBusinessDate);
+  const references = await Promise.all(["005930", "000660"].map(getPriceHistory));
+  const previousDate = verifiedPreviousSession(asOf, references.map((series) => series?.points));
+  const history = previousDate
+    ? await withTimeout(getCandidateScoresOn(published.stocks.map((s) => s.ticker), previousDate), 4000, [])
+    : [];
+  const tickerToDelta = watchlistScoreDeltas(published.stocks, previousDate, history);
+  const changeBasis: ComparisonBasis = asOf && previousDate
+    ? { kind: "previous-trading-day", fromDate: previousDate, toDate: asOf }
+    : { kind: "unavailable" };
 
   // ticker → 최강 신호 매핑
   const signals = ((recentSignalsRaw as { signals?: RawSignal[] }).signals ?? []);

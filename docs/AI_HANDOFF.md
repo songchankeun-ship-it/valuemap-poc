@@ -7,6 +7,12 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-26 KST: watchlist comparison window
+
+- The watchlist used the newest two stored rows, even when both were older than the published session. It now uses the same two reference price series as the briefing and only reads the matching previous date. Missing or duplicate rows do not count as flat. Unverified weekday gaps still suppress comparisons.
+- Individual deltas can survive partial coverage. The first review count covers all qualifying entries; only the displayed preview is capped at three. The saved local check remains a separate comparison.
+- Offline preflight 25/25 plus score comparison and growth tests passed. Local production build with synthetic history: stale pair, valid, partial and failed reads at 1440/390/320 px passed; the completed review survived reload. No changes to data, score calculation, persistence, auth or tracking.
+
 ### 2026-12-26 KST: home and briefing evidence
 
 - Home and briefing use the same close and volume-window checks as the linked chart. Market-wide changes require complete, exact-date scores for the same 138 tickers. Missing market coverage does not invalidate independently verified candidate history.

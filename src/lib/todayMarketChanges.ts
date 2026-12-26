@@ -25,6 +25,29 @@ function difference(after: number, before: number) {
   return Math.round((after - before) * 10) / 10;
 }
 
+/** Individual changes may survive partial history; ambiguous rows must not become zeroes. */
+export function watchlistScoreDeltas(
+  stocks: readonly Pick<PublishedStock, "ticker" | "compositeScore">[],
+  previousDate: string | null,
+  history: readonly Pick<CandidateScoreRow, "ticker" | "business_date" | "composite">[],
+): Record<string, number> {
+  const deltas: Record<string, number> = {};
+  if (!previousDate) return deltas;
+  const prior = new Map<string, number | null>();
+  for (const row of history) {
+    if (row.business_date !== previousDate) continue;
+    prior.set(row.ticker, prior.has(row.ticker) ? null : score(row.composite));
+  }
+  for (const stock of stocks) {
+    const before = prior.get(stock.ticker);
+    const after = score(stock.compositeScore);
+    if (/^\d{6}$/.test(stock.ticker) && before != null && after !== null) {
+      deltas[stock.ticker] = difference(after, before);
+    }
+  }
+  return deltas;
+}
+
 /** Cross-sectional ranks and threshold counts require the same complete universe on both dates. */
 export function todayMarketChanges(
   stocks: readonly PublishedStock[], count: number, previousDate: string | null,

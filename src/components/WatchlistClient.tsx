@@ -541,9 +541,6 @@ export function WatchlistClient({
     );
   }
 
-  // 점수 델타의 실제 비교 기준 라벨(전 거래일 / N거래일 전 / 최근 저장 데이터). "오늘 변화"가 무엇 대비인지 명시.
-  const changeBasisLabel = comparisonBasisLabel(changeBasis, "ko");
-
   // 관심 종목 점수 변화 요약(오늘 기준 · 중립 표현)
   let upCount = 0;
   let downCount = 0;
@@ -560,6 +557,10 @@ export function WatchlistClient({
     else if (r < 0) downCount += 1;
     else flatCount += 1;
   }
+
+  const changeBasisLabel = changeBasis.kind === "unavailable" || missingDeltaCount === watchlist.length
+    ? null
+    : `${comparisonBasisLabel(changeBasis, "ko")} · ${changeBasis.fromDate} → ${changeBasis.toDate}`;
 
   // 오늘 변화가 있는 종목 — 점수 델타 또는 공시 신호가 있는 관심 종목만(참고 표시, 매매 추천 아님)
   // 실제 존재하는 필드(종합 점수 델타·공시 신호)만 사용하고 지표별 델타는 만들지 않는다.
@@ -580,8 +581,7 @@ export function WatchlistClient({
       const byDelta = Math.abs(b.delta) - Math.abs(a.delta);
       if (byDelta !== 0) return byDelta;
       return (b.signal?.strength ?? 0) - (a.signal?.strength ?? 0);
-    })
-    .slice(0, 3);
+    });
 
   const currentRoutineStocks = watchlist.map((item) => {
     const info = allStocks.find((stock) => stock.ticker === item.ticker);
@@ -721,7 +721,7 @@ export function WatchlistClient({
           <div className="research-watch-pulse">
             <div>
               <h2 id="watchlist-overview-title">내 관심종목 변화</h2>
-              <p>{changeBasis.kind === "unavailable" ? "비교할 이전 점수 데이터 없음" : changeBasisLabel}</p>
+              <p>{changeBasisLabel ?? "비교할 이전 점수 데이터 없음"}</p>
             </div>
             <dl>
               {([["상승", upCount, "up"], ["하락", downCount, "down"], ["보합", flatCount, "flat"], ["비교 자료 없음", missingDeltaCount, "missing"]] as const).map(([label, count, tone]) => (
@@ -976,9 +976,9 @@ export function WatchlistClient({
           changed.length > 0 ? (
             <div className="research-watch-changes mb-4">
               <div className="mb-0.5 text-sm font-semibold text-zinc-900 dark:text-zinc-100">점수 변화 · 예시 공시</div>
-              <p className="mb-3 text-xs text-zinc-500 dark:text-zinc-400 break-words">{changeBasis.kind === "unavailable" ? "비교할 점수 기록 없음" : `점수 ${changeBasisLabel}`}</p>
+              <p className="mb-3 text-xs text-zinc-500 dark:text-zinc-400 break-words">{changeBasisLabel ? `점수 ${changeBasisLabel}` : "비교할 점수 기록 없음"}</p>
               <ul className="space-y-1">
-                {changed.map((c) => (
+                {changed.slice(0, 3).map((c) => (
                   <li key={c.ticker}>
                     <Link
                       href={`/stock/${c.ticker}`}
