@@ -13,6 +13,7 @@ import { getPriceLagSummary } from "@/lib/priceLag";
 import { readStatusHistory } from "@/lib/statusHistory";
 import { StatusContent } from "@/components/status/StatusContent";
 import { trustKeywords, uniqueKeywords } from "@/lib/seoKeywords";
+import { calendarDaysSince } from "@/lib/marketCalendar";
 
 export const metadata = {
   title: "주식 데이터 기준일·출처 — 오른스코어",
@@ -21,17 +22,6 @@ export const metadata = {
 };
 
 export const revalidate = 600;
-
-// asOfBusinessDate(YYYYMMDD) 기준 경과일 계산
-function daysSince(yyyymmdd: string | undefined): number | null {
-  if (!yyyymmdd || !/^\d{8}$/.test(yyyymmdd)) return null;
-  const y = Number(yyyymmdd.slice(0, 4));
-  const m = Number(yyyymmdd.slice(4, 6));
-  const d = Number(yyyymmdd.slice(6, 8));
-  const then = new Date(y, m - 1, d).getTime();
-  if (Number.isNaN(then)) return null;
-  return Math.floor((Date.now() - then) / (1000 * 60 * 60 * 24));
-}
 
 // generatedAt(ISO·GitHub Actions UTC 기준 naive)을 "원본 UTC"와 "KST(+9h)" 두 표기로 변환.
 // 한국 사용자 혼동(장마감 전 오전처럼 보임) 방지를 위해 KST를 우선 노출한다.
@@ -50,7 +40,7 @@ function formatScoreTimes(iso: string | undefined): { kst: string; utc: string }
 }
 
 export default async function StatusPage() {
-  const priceAge = daysSince(dataMetadata.asOfBusinessDate);
+  const priceAge = calendarDaysSince(dataMetadata.asOfBusinessDate, new Date());
   // 헤더·푸터와 동일한 기준(2영업일 이상 경과)으로 지연 판정 — 화면 간 신선도 표기 일치.
   const priceStale = isDataStale(dataMetadata.asOfBusinessDate);
   const alertedCount = (await getAlertedTickers()).size;

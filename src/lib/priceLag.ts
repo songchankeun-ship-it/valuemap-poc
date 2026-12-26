@@ -14,6 +14,7 @@
 import fs from "fs";
 import path from "path";
 import { realStockPool, dataMetadata } from "@/lib/realStocks";
+import { marketDay, marketDaysBetween } from "./marketCalendar";
 
 export interface LaggedSymbol {
   ticker: string;
@@ -42,23 +43,10 @@ function isYmd(s: string | null | undefined): s is string {
   return !!s && /^\d{8}$/.test(s);
 }
 
-/** from(과거) 다음 평일부터 to(포함)까지의 평일 수. from >= to면 0. */
 function businessDaysBetween(fromYmd: string, toYmd: string): number {
-  const toDate = (v: string) =>
-    new Date(Date.UTC(Number(v.slice(0, 4)), Number(v.slice(4, 6)) - 1, Number(v.slice(6, 8))));
-  const from = toDate(fromYmd);
-  const to = toDate(toYmd);
-  if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime()) || from.getTime() >= to.getTime()) {
-    return 0;
-  }
-  let behind = 0;
-  const cursor = new Date(from);
-  while (cursor.getTime() < to.getTime()) {
-    cursor.setUTCDate(cursor.getUTCDate() + 1);
-    const wd = cursor.getUTCDay();
-    if (wd !== 0 && wd !== 6) behind += 1;
-  }
-  return behind;
+  const from = marketDay(fromYmd);
+  const to = marketDay(toYmd);
+  return from && to ? marketDaysBetween(from, to) : 0;
 }
 
 /** 종목 가격 파일의 마지막 거래일 YYYYMMDD. 없거나 형식 오류면 null. */

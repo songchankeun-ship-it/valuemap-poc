@@ -6,6 +6,8 @@
 // - 오늘 종가가 반영됐거나 아직 장중/컷오프 전이면 fresh.
 // - 2영업일 이상 뒤처지면 stale(파이프라인 지연).
 import { computeMarketFreshness, type MarketFreshnessState } from "../src/lib/freshness";
+import { calendarDaysSince } from "../src/lib/marketCalendar";
+import { businessDaysSince } from "../src/lib/realStocks";
 
 let failed = 0;
 function check(name: string, cond: boolean): void {
@@ -51,8 +53,27 @@ check("awaiting expectedTradingDate = today(Fri)", a.expectedTradingDate === "20
 check("awaiting tradingDaysBehind = 1", a.tradingDaysBehind === 1);
 check("awaiting afterClose = true", a.afterClose === true);
 
+for (const [day, last] of [
+  ["2026-12-25", "20261224"], ["2026-12-27", "20261224"],
+  ["2026-12-31", "20261230"], ["2027-01-01", "20261230"], ["2027-01-03", "20261230"],
+]) {
+  const now = new Date(day + "T21:00:00+09:00");
+  const result = computeMarketFreshness(last, now);
+  check(day + " closure does not flag missing data", result.expectedTradingDate === last &&
+    result.state === "fresh" && !result.afterClose && businessDaysSince(last, now) === 0);
+}
+check("KST date at midnight, not elapsed UTC days",
+  calendarDaysSince("20261224", kst(2026, 12, 27, 0, 0)) === 3 &&
+  calendarDaysSince("20261224", kst(2026, 12, 26, 23, 59)) === 2);
+check("KST pre-cutoff after New Year", state("20261230", kst(2027, 1, 4, 19, 29)) === "fresh");
+check("cutoff still requires the new close", state("20261230", kst(2027, 1, 4, 19, 30)) === "awaiting_close");
+check("one missing real session still flagged on closure", state("20261229", kst(2027, 1, 1, 10, 0)) === "stale");
+check("two missed closes", state("20261229", kst(2027, 1, 4, 19, 30)) === "stale");
+check("invalid date cannot roll forward", state("20260231", kst(2026, 3, 3, 10, 0)) === "unknown");
+check("next Monday counts once", businessDaysSince("20261224", kst(2026, 12, 28, 0, 0)) === 1);
+
 if (failed > 0) {
   console.error(`\n${failed} assertion(s) failed.`);
   process.exit(1);
 }
-console.log("PASS: freshness (13 assertions)");
+console.log("PASS: freshness, KST rollover, verified year-end closures and missed sessions");

@@ -98,6 +98,8 @@ export const DEFAULT_TEMPORAL = Object.freeze({
 // detection (below) is the always-authoritative part and never depends on this list;
 // an operator can replace it entirely with --calendar. Substitute holidays are
 // included where a fixed-date holiday falls on a weekend.
+// Only the documented New Year boundary, not a full 2027 calendar.
+const yearEnd = JSON.parse(readFileSync(resolve(REPO_ROOT, "src/lib/krxYearEnd.json"), "utf8"));
 export const DEFAULT_HOLIDAYS_2026 = Object.freeze([
   "2026-01-01", // New Year's Day
   "2026-02-16", "2026-02-17", "2026-02-18", // Seollal (Lunar New Year)
@@ -109,9 +111,9 @@ export const DEFAULT_HOLIDAYS_2026 = Object.freeze([
   "2026-09-24", "2026-09-25", "2026-09-26", // Chuseok
   "2026-10-03", "2026-10-05", // National Foundation Day (+ substitute Mon)
   "2026-10-09", // Hangeul Day
-  "2026-12-25", // Christmas
-  "2026-12-31", // KRX year-end closure
+  ...yearEnd.holidays.filter((date) => date.startsWith("2026-")),
 ]);
+const DEFAULT_HOLIDAYS = Object.freeze([...new Set([...DEFAULT_HOLIDAYS_2026, ...yearEnd.holidays])]);
 
 // Auth-language contract markers (Korean-only public v1) — the same constants the
 // login preflight enforces. None of the toggle markers may appear; lang="ko" and the
@@ -150,7 +152,7 @@ export function kstParts(now, offsetMinutes = DEFAULT_TEMPORAL.kstOffsetMinutes)
   return { dateIso: `${y}-${pad2(m)}-${pad2(d)}`, dow, minutes };
 }
 
-export function previousTradingDateIso(dateIso, holidays = DEFAULT_HOLIDAYS_2026) {
+export function previousTradingDateIso(dateIso, holidays = DEFAULT_HOLIDAYS) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateIso || ""))) return null;
   const holidaySet = holidays instanceof Set ? holidays : new Set(holidays || []);
   const cursor = new Date(`${dateIso}T00:00:00Z`);
@@ -172,7 +174,7 @@ export function classifyTemporal({ now, holidays, closeMinutes, graceMinutes, ks
   if (Number.isFinite(closeMinutes)) cfg.closeMinutes = closeMinutes;
   if (Number.isFinite(graceMinutes)) cfg.graceMinutes = graceMinutes;
   if (Number.isFinite(kstOffsetMinutes)) cfg.kstOffsetMinutes = kstOffsetMinutes;
-  const holidaySet = holidays instanceof Set ? holidays : new Set(holidays || DEFAULT_HOLIDAYS_2026);
+  const holidaySet = holidays instanceof Set ? holidays : new Set(holidays || DEFAULT_HOLIDAYS);
 
   const parts = kstParts(now, cfg.kstOffsetMinutes);
   const deadlineMinutes = cfg.closeMinutes + cfg.graceMinutes;

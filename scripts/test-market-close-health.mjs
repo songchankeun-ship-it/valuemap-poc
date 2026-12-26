@@ -201,6 +201,12 @@ async function main() {
   check("§0h default holiday list is non-empty + ISO", DEFAULT_HOLIDAYS_2026.length > 0 && DEFAULT_HOLIDAYS_2026.every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)));
   check("§0i previous trading day skips a weekend", previousTradingDateIso("2026-07-20") === "2026-07-17");
   check("§0j previous trading day skips a listed holiday", previousTradingDateIso("2026-08-18") === "2026-08-14");
+  check("§0k Christmas weekend", previousTradingDateIso("2026-12-28") === "2026-12-24");
+  check("§0l New Year closure", classifyTemporal({ now: new Date("2027-01-01T20:00:00+09:00") }).reason === "holiday");
+  check("§0m New Year weekend", previousTradingDateIso("2027-01-04") === "2026-12-30");
+  check("§0n override still wins", previousTradingDateIso("2027-01-04", []) === "2027-01-01");
+  check("§0o first 2027 close required at existing deadline",
+    classifyTemporal({ now: new Date("2027-01-04T19:00:00+09:00") }).requiredBusinessDateIso === "2027-01-04");
 
   // =========================================================================
   // §1  pure: local-data invariants

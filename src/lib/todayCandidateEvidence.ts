@@ -1,6 +1,7 @@
 import { dartFilingUrl } from "./disclosureHighlights";
 import type { PricePoint } from "./priceHistory";
 import { volumeWindow } from "./volumeWindow";
+import { isMarketClosed } from "./marketCalendar";
 
 export const candidateMetrics = ["momentum", "flow", "value", "vol"] as const;
 type CandidateMetric = (typeof candidateMetrics)[number];
@@ -55,10 +56,10 @@ export function verifiedPreviousSession(
 ): string | null {
   if (!asOf || references.length < 2) return null;
   const day = new Date(asOf);
-  if (!Number.isFinite(day.getTime()) || [0, 6].includes(day.getUTCDay())) return null;
+  if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== asOf || isMarketClosed(day)) return null;
   do {
     day.setUTCDate(day.getUTCDate() - 1);
-  } while ([0, 6].includes(day.getUTCDay()));
+  } while (isMarketClosed(day));
   const previous = day.toISOString().slice(0, 10);
   return references.every((points) => points?.at(-1)?.d === asOf && points.at(-2)?.d === previous)
     ? previous

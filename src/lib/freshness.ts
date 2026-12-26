@@ -7,10 +7,11 @@
  *
  * 이 모듈은 stocks.json 등 무거운 데이터를 import하지 않는 순수 함수만 노출한다
  * (클라이언트 번들 경량 유지). 판정은 데이터 기준일(YYYYMMDD)과 현재 시각(KST)만으로 결정론적이다.
- * 공휴일 캘린더는 없으므로 "마지막 KRX 거래일"은 평일(월~금) 근사이며, 뒤처짐이 1영업일이고
+ * 마지막 거래일은 평일에서 확인된 휴장일만 제외해 추정하며, 뒤처짐이 1영업일이고
  * 오늘 장마감 수집 시점을 지난 경우에만 awaiting_close로 완화 판정한다(휴장일 오탐 최소화).
  */
 import type { Locale } from "@/lib/i18n";
+import { isMarketClosed, kstDay, marketDay, marketDaysBetween } from "./marketCalendar";
 
 export type MarketFreshnessState = "fresh" | "awaiting_close" | "stale" | "unknown";
 
@@ -30,85 +31,26 @@ export interface MarketFreshness {
  */
 export const COLLECTION_CUTOFF_MINUTES = 19 * 60 + 30; // 19:30 KST
 
-function kstParts(now: Date) {
-  const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
-  return {
-    y: kst.getUTCFullYear(),
-    m: kst.getUTCMonth() + 1,
-    d: kst.getUTCDate(),
-    weekday: kst.getUTCDay(), // 0=일 .. 6=토
-    minutes: kst.getUTCHours() * 60 + kst.getUTCMinutes(),
-  };
-}
-
-function ymd(y: number, m: number, d: number): string {
-  return `${y}${String(m).padStart(2, "0")}${String(d).padStart(2, "0")}`;
-}
-
-function isWeekend(dt: Date): boolean {
-  const wd = dt.getUTCDay();
-  return wd === 0 || wd === 6;
-}
-
-/**
- * 데이터 기준일(asOf, YYYYMMDD)과 현재 시각으로 시장 데이터 신선도를 판정한다.
- * - fresh: asOf가 예상 거래일과 같거나(또는 앞섬) → 최신 반영.
- * - awaiting_close: 오늘 평일 장마감 컷오프를 지났지만 asOf가 직전 거래일 → 오늘 종가 수집 전(경미).
- * - stale: 그 밖에 2영업일 이상 뒤처짐 → 파이프라인 갱신 지연.
- */
+/** Before the existing 19:30 cutoff only the prior close is required. */
 export function computeMarketFreshness(asOf: string | undefined, now: Date): MarketFreshness {
-  const unknown: MarketFreshness = {
-    state: "unknown",
-    expectedTradingDate: null,
-    tradingDaysBehind: null,
-    afterClose: false,
-  };
-  if (!asOf || !/^\d{8}$/.test(asOf)) return unknown;
-
-  const { y, m, d, minutes } = kstParts(now);
-  // KST 자정을 UTC Date로 표현해 날짜 산술을 로컬 타임존과 무관하게 수행한다.
-  const todayKst = new Date(Date.UTC(y, m - 1, d));
-  const afterCutoff = minutes >= COLLECTION_CUTOFF_MINUTES;
-  const todayIsWeekday = !isWeekend(todayKst);
-  const afterClose = todayIsWeekday && afterCutoff;
-
-  // 오늘(KST) 이하에서 가장 최근 평일.
-  const lastWeekday = new Date(todayKst);
-  while (isWeekend(lastWeekday)) {
-    lastWeekday.setUTCDate(lastWeekday.getUTCDate() - 1);
+  const asOfDate = marketDay(asOf);
+  if (!asOfDate || !Number.isFinite(now.getTime())) {
+    return { state: "unknown", expectedTradingDate: null, tradingDaysBehind: null, afterClose: false };
   }
-  const lastIsToday = lastWeekday.getTime() === todayKst.getTime();
 
-  // 종가가 이미 수집돼 있어야 할 "예상 거래일".
-  // 오늘이 평일이라도 아직 장마감 수집 컷오프 전이면 오늘 종가는 기대 대상이 아니므로 직전 평일을 예상일로 본다.
-  const expected = new Date(lastWeekday);
-  if (lastIsToday && !afterCutoff) {
+  const kst = new Date(now.getTime() + 9 * 3_600_000);
+  const expected = kstDay(now);
+  const afterClose = !isMarketClosed(expected) &&
+    kst.getUTCHours() * 60 + kst.getUTCMinutes() >= COLLECTION_CUTOFF_MINUTES;
+  if (!afterClose) {
     do {
       expected.setUTCDate(expected.getUTCDate() - 1);
-    } while (isWeekend(expected));
+    } while (isMarketClosed(expected));
   }
-  const expectedYmd = ymd(expected.getUTCFullYear(), expected.getUTCMonth() + 1, expected.getUTCDate());
-
-  if (asOf === expectedYmd) {
+  const expectedYmd = expected.toISOString().slice(0, 10).replaceAll("-", "");
+  const behind = marketDaysBetween(asOfDate, expected);
+  if (behind === 0) {
     return { state: "fresh", expectedTradingDate: expectedYmd, tradingDaysBehind: 0, afterClose };
-  }
-
-  const asOfDate = new Date(
-    Date.UTC(Number(asOf.slice(0, 4)), Number(asOf.slice(4, 6)) - 1, Number(asOf.slice(6, 8))),
-  );
-  if (Number.isNaN(asOfDate.getTime())) return unknown;
-
-  // 데이터 기준일이 예상 거래일보다 오히려 앞서면(빌드가 미래 배치를 담은 경우 등) 비정상 아님 → fresh.
-  if (asOfDate.getTime() >= expected.getTime()) {
-    return { state: "fresh", expectedTradingDate: expectedYmd, tradingDaysBehind: 0, afterClose };
-  }
-
-  // asOf가 예상 거래일보다 며칠(평일) 뒤처졌는지.
-  let behind = 0;
-  const cursor = new Date(asOfDate);
-  while (cursor.getTime() < expected.getTime()) {
-    cursor.setUTCDate(cursor.getUTCDate() + 1);
-    if (!isWeekend(cursor)) behind += 1;
   }
 
   // 정확히 1거래일 뒤처졌고 오늘 평일 장마감 컷오프를 지난 상황 → "오늘 장마감 데이터 수집 전".

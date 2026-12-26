@@ -102,6 +102,20 @@ const monday = [{ ...points[0], d: "2026-11-27" }, { ...points[1], d: "2026-11-3
 check("Today previous trading session crosses the weekend without substituting weekdays",
   verifiedPreviousSession("2026-11-30", [monday, monday]) === "2026-11-27");
 
+for (const [from, to, expected] of [
+  ["2026-12-24", "2026-12-28", "2026-12-24"],
+  ["2026-12-30", "2027-01-04", "2026-12-30"],
+  ["2026-12-30", "2026-12-31", null],
+  ["2026-12-30", "2027-01-01", null],
+  ["2026-12-29", "2027-01-04", null],
+  ["2026-12-24", "2026-12-29", null],
+  ["2027-01-04", "2027-01-06", null],
+] as const) {
+  const pair = [{ ...points[0], d: from }, { ...points[1], d: to }];
+  check("strict reference session " + from + " to " + to,
+    verifiedPreviousSession(to, [pair, pair]) === expected && verifiedPreviousSession(to, [pair, points]) === null);
+}
+
 const stored = { ticker: "005930", business_date: "2026-11-26", composite: "60.5", momentum: 62, flow: 35, value: 80, vol: 65 };
 const priceWindow = (spike = false) => Array.from({ length: 20 }, (_, i) => ({
   d: "2026-11-" + String(2 + i + 2 * Math.floor(i / 5)).padStart(2, "0"),

@@ -1,5 +1,6 @@
 ﻿import stocksData from "../../public/data/stocks.json";
 import type { MockStock } from "./mockData";
+import { kstDay, marketDay, marketDaysBetween } from "./marketCalendar";
 
 export interface RealStock extends MockStock {
   beta?: number | null;
@@ -128,24 +129,10 @@ export function formatBizDateMobile(yyyymmdd?: string): string {
   return "-";
 }
 
-/** 데이터 기준일로부터 경과 영업일 수(월~금). 형식 불명 시 null. */
-export function businessDaysSince(yyyymmdd?: string): number | null {
-  if (!yyyymmdd || !/^\d{8}$/.test(yyyymmdd)) return null;
-  const y = Number(yyyymmdd.slice(0, 4));
-  const mo = Number(yyyymmdd.slice(4, 6));
-  const da = Number(yyyymmdd.slice(6, 8));
-  const dataDate = new Date(y, mo - 1, da);
-  if (Number.isNaN(dataDate.getTime())) return null;
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  let days = 0;
-  const cursor = new Date(dataDate);
-  while (cursor < today) {
-    cursor.setDate(cursor.getDate() + 1);
-    const wd = cursor.getDay();
-    if (wd !== 0 && wd !== 6) days += 1;
-  }
-  return days;
+/** KST 기준 경과 평일 수에서 확인된 휴장일 제외. */
+export function businessDaysSince(yyyymmdd?: string, now = new Date()): number | null {
+  const from = marketDay(yyyymmdd);
+  return from ? marketDaysBetween(from, kstDay(now)) : null;
 }
 
 /** 데이터가 2영업일 이상 지났으면 stale로 간주 — 자동 갱신 지연·실패 경고용. */

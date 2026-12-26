@@ -1,5 +1,7 @@
 import { realStockPool, dataMetadata, formatBizDateLong, isDataStale } from "@/lib/realStocks";
 import { getRecentSignals } from "@/lib/recentSignals";
+import { computeMarketFreshness } from "@/lib/freshness";
+import { isMarketClosed, kstDay } from "@/lib/marketCalendar";
 import { summarizeTodayDisclosures } from "@/lib/todayDisclosure";
 import { getCandidateScoresOn } from "@/lib/scoreHistory";
 import { todayMarketChanges } from "@/lib/todayMarketChanges";
@@ -80,10 +82,12 @@ export const metadata = {
 export const revalidate = 3600;
 
 export default async function TodayPage() {
-  const kstDay = new Date(Date.now() + 9 * 3600 * 1000).getUTCDay(); // 0=일,6=토
-  const isClosed = kstDay === 0 || kstDay === 6;
+  const now = new Date();
+  const freshness = computeMarketFreshness(dataMetadata.asOfBusinessDate, now);
+  // Only promise the most recent close if the published day actually matches it.
+  const isClosed = isMarketClosed(kstDay(now)) && freshness.expectedTradingDate === dataMetadata.asOfBusinessDate;
   const dataAsOf = formatBizDateLong(dataMetadata.asOfBusinessDate);
-  const dataStale = isDataStale(dataMetadata.asOfBusinessDate);
+  const dataStale = isDataStale(dataMetadata.asOfBusinessDate) || freshness.state === "stale";
 
   const validStocks = realStockPool.filter((s) => s.compositeScore !== undefined);
   const compositeSorted = [...validStocks].filter((s) => !isSuspect(s)).sort((a, b) => compositeOf(b) - compositeOf(a));

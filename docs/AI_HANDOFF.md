@@ -7,6 +7,12 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-27 KST: Christmas and year-end trading sessions
+
+- At 055fd6b the Dec 24 close was flagged late over the Christmas weekend; before 09:00 KST the server also showed two calendar days instead of three. Use Korean calendar days for age and exclude weekends and verified closures for session counts. The UI cutoff remains 19:30 KST; the separate health deadline remains 19:00.
+- The [KRX market notice](https://kind.krx.co.kr/external/2026/12/17/000119/20261216003059/99303.htm) confirms Dec 30 as the final session and Jan 4 as the first. The shared exceptions are not a full 2027 calendar. Recheck before extending. Dec 24 to Dec 28 and Dec 30 to Jan 4 still require matching reference charts and actual history. Never substitute another day for missing scores.
+- Offline preflight passed 25/25 including build. Freshness, status, comparison and session tests passed; local status, today and watchlist checked at 1440/390/320 px. No data, calculation, persistence, scheduling or configuration changes.
+
 ### 2026-12-27 KST: correction filter and receipt links
 
 - At 1036d31 a corrected contract appeared under contracts but not under corrections. Select matching reports from the already displayed signals before grouping. Within the correction tab, count each receipt once and retain distinct amendments even for one issuer on the same day. Other tabs keep issuer/type grouping.
