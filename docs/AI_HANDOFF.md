@@ -7,6 +7,12 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-27 KST: correction filter and receipt links
+
+- At 1036d31 a corrected contract appeared under contracts but not under corrections. Select matching reports from the already displayed signals before grouping. Within the correction tab, count each receipt once and retain distinct amendments even for one issuer on the same day. Other tabs keep issuer/type grouping.
+- The correction rows and priority shelf show the receipt linked to DART. Check the stated reason and before/after amounts or dates in the filing itself. This is not a claim that the terms changed. No acquisition, retention, schema, scoring, tracking or SEO change. Coverage remains the displayed subset, not every filing in the period.
+- Disclosure hierarchy and offline preflight (25/25 including build) passed. Local 1440/390/320 px fixtures exercised mixed types, duplicate and separate receipts, a newer ordinary contract, scope selection, empty state and intercepted source links.
+
 ### 2026-12-26 KST: watchlist comparison window
 
 - The watchlist used the newest two stored rows, even when both were older than the published session. It now uses the same two reference price series as the briefing and only reads the matching previous date. Missing or duplicate rows do not count as flat. Unverified weekday gaps still suppress comparisons.

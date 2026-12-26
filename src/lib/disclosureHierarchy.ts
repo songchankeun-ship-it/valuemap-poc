@@ -23,6 +23,23 @@ export function isCorrectionFiling(reportName: string | undefined | null): boole
   return typeof reportName === "string" && reportName.includes("정정");
 }
 
+// 한 접수번호에 여러 신호가 붙고, 표시 한도에서 정정 신호만 잘릴 수 있다.
+// 회사별로 묶기 전에 정정 원문만 남겨야 더 최근 일반 공시가 링크를 대신하지 않는다.
+export function selectCorrectionSignals<T extends {
+  signalType: string;
+  disclosure: { report_nm: string; rcept_no: string };
+}>(signals: readonly T[]): T[] {
+  const seen = new Set<string>();
+  return signals.filter(({ signalType, disclosure }) => {
+    if (signalType !== "correction" && !isCorrectionFiling(disclosure.report_nm)) return false;
+    const receipt = disclosure.rcept_no;
+    if (!receipt) return true;
+    if (seen.has(receipt)) return false;
+    seen.add(receipt);
+    return true;
+  });
+}
+
 /** 분류 근거 — 자동 유형 분류가 붙었으면 'auto', 원문만 있으면 'raw'(합성 라벨 금지). */
 export function classificationBasisOf(signal: DisclosureSignalLike | null | undefined): "auto" | "raw" {
   return signal ? "auto" : "raw";

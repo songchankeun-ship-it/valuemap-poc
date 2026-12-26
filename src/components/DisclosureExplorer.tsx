@@ -6,7 +6,7 @@ import { Heart, ExternalLink, ArrowRight, AlertTriangle, RefreshCw, Inbox, Info,
 import { SignalGuideExpand } from "./SignalGuideExpand";
 import { findGuideByLabel } from "@/lib/signalGuide";
 import { DISCLOSURE_TYPE_ORDER, typeMetaOf } from "@/lib/disclosureType";
-import { isCorrectionFiling } from "@/lib/disclosureHierarchy";
+import { isCorrectionFiling, selectCorrectionSignals } from "@/lib/disclosureHierarchy";
 import { dartFilingUrl, selectDisclosureHighlights } from "@/lib/disclosureHighlights";
 import { addToWatchlist, removeFromWatchlist, isInWatchlist, getWatchlist } from "@/lib/watchlist";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -73,7 +73,7 @@ function filingDate(value: string) {
 function FilingSource({ filing, t }: { filing: GroupedSignal; t: ExplorerCopy }) {
   const href = dartFilingUrl(filing.representative.disclosure.rcept_no);
   return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={t.viewSourceAria(filing.corp_name)} className="research-filings-source">
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${t.viewSourceAria(filing.corp_name)} · ${t.receiptLabel(filing.representative.disclosure.rcept_no)}`} className="research-filings-source">
       {t.viewSource}<ExternalLink size={15} aria-hidden="true" />
     </a>
   ) : <span className="research-filings-source-missing">{t.unavailableSource}</span>;
@@ -123,10 +123,13 @@ function WatchlistToggle({ code, name, t }: { code: string; name: string; t: Exp
   );
 }
 
-function groupSignals(signals: DisclosureSignal[]): GroupedSignal[] {
+function groupSignals(signals: DisclosureSignal[], by: "issuer-type" | "receipt" = "issuer-type"): GroupedSignal[] {
   const groups = new Map<string, GroupedSignal>();
   for (const sig of signals) {
-    const key = sig.disclosure.corp_name + "_" + sig.signalType;
+    // Two revisions of the same contract can have different original links.
+    const key = by === "receipt"
+      ? sig.disclosure.rcept_no || `unlinked-${groups.size}`
+      : sig.disclosure.corp_name + "_" + sig.signalType;
     // 정정 여부는 disclosureHierarchy 단일 소스로 결정론 판별(디텍터·배지와 동일).
     const isRevision = isCorrectionFiling(sig.disclosure.report_nm);
     if (!groups.has(key)) {
@@ -286,19 +289,20 @@ export function DisclosureExplorer({ initialData, universe = [] }: { initialData
   const grouped = groupSignals(data.signals);
   const isWatchTab = filterType === "watchlist";
   // 유형/전체 탭의 기준 범위: 분석 대상만 / 전체 시장. '내 관심종목' 탭은 범위 토글과 무관하게 관심 집합만.
-  const typeScopeBase = scope === "all" ? grouped : grouped.filter((g) => g.stock_code && universeSet.has(g.stock_code));
-  const universeCount = grouped.filter((g) => g.stock_code && universeSet.has(g.stock_code)).length;
-  const watchlistCount = grouped.filter((g) => g.stock_code && watchTickers.has(g.stock_code)).length;
-  // 유형별 카운트(탭 배지) — 현재 범위 기준으로 일관.
-  const signalCounts = typeScopeBase.reduce<Record<string, number>>((acc, g) => {
-    acc[g.signalType] = (acc[g.signalType] || 0) + 1;
-    return acc;
-  }, {});
-  // 표시할 카드 목록: 관심 탭이면 관심 집합, 아니면 범위 기준 후 유형 필터.
-  const scoped = isWatchTab
-    ? grouped.filter((g) => g.stock_code && watchTickers.has(g.stock_code))
-    : typeScopeBase;
-  const filtered = isWatchTab || filterType === "all" ? scoped : scoped.filter((g) => g.signalType === filterType);
+  const isAnalyzed = (g: GroupedSignal) => !!g.stock_code && universeSet.has(g.stock_code);
+  const analyzed = grouped.filter(isAnalyzed);
+  const typeScopeBase = scope === "all" ? grouped : analyzed;
+  const watchGroups = grouped.filter((g) => g.stock_code && watchTickers.has(g.stock_code));
+  const corrections = groupSignals(selectCorrectionSignals(data.signals), "receipt");
+  const isCorrectionTab = filterType === "correction";
+  const correctionGroups = scope === "all" ? corrections : corrections.filter(isAnalyzed);
+  function groupsForTab(tab: string) {
+    if (tab === "all") return typeScopeBase;
+    if (tab === "watchlist") return watchGroups;
+    if (tab === "correction") return correctionGroups;
+    return typeScopeBase.filter((g) => g.signalType === tab);
+  }
+  const filtered = groupsForTab(filterType);
   const isSample = data.source?.startsWith("sample") ?? false;
   const collectedAt = isSample ? null : fmtKST(data.fetchedAt);
   const collectedSource = sourceLabel(data.source, t);
@@ -307,11 +311,11 @@ export function DisclosureExplorer({ initialData, universe = [] }: { initialData
   const highlights = selectDisclosureHighlights(filtered);
   const tabs = [
     { key: "all", label: t.tabAll, count: typeScopeBase.length },
-    { key: "watchlist", label: t.tabWatchlist, count: watchlistCount },
+    { key: "watchlist", label: t.tabWatchlist, count: watchGroups.length },
     ...DISCLOSURE_TYPE_ORDER.map((type) => ({
       key: type,
       label: typeMetaOf(type).shortLabel,
-      count: signalCounts[type] ?? 0,
+      count: groupsForTab(type).length,
     })),
   ];
 
@@ -338,6 +342,7 @@ export function DisclosureExplorer({ initialData, universe = [] }: { initialData
                     <strong>{g.corp_name}</strong>
                     <span>{g.signalLabel}</span>
                     <span className="tabular-nums">{filingDate(g.rcept_dt_latest)}</span>
+                    {isCorrectionTab ? <span>{t.receiptLabel(g.representative.disclosure.rcept_no)}</span> : null}
                   </p>
                   <p className="research-filing-title">{g.representative.disclosure.report_nm}</p>
                 </div>
@@ -360,7 +365,7 @@ export function DisclosureExplorer({ initialData, universe = [] }: { initialData
           {!isWatchTab ? (
             <div role="group" aria-label={t.scopeGroupAria} className="research-filings-options">
               {([
-                { key: "universe", label: t.scopeUniverse, count: universeCount },
+                { key: "universe", label: t.scopeUniverse, count: analyzed.length },
                 { key: "all", label: t.scopeAll, count: grouped.length },
               ] as const).map((opt) => (
                 <button key={opt.key} type="button" onClick={() => setScope(opt.key)} aria-pressed={scope === opt.key} className="research-filings-control">
@@ -390,7 +395,7 @@ export function DisclosureExplorer({ initialData, universe = [] }: { initialData
       <div className="research-band-heading">
         <h2>{t.resultTitle}</h2>
         <span className="text-xs text-[var(--muted)]" role="status">
-          {t.listCount(filtered.length)} · {t.dateOrder}
+          {isCorrectionTab ? t.countUnit(filtered.length) : t.listCount(filtered.length)} · {t.dateOrder}
         </span>
       </div>
       <div className="space-y-2">
@@ -444,7 +449,9 @@ export function DisclosureExplorer({ initialData, universe = [] }: { initialData
             const Icon = meta.Icon;
             const desc = t.descriptions[g.signalLabel] || t.descFallback;
             const guide = findGuideByLabel(g.signalLabel);
-            const checkPoint = guide?.checkPoints?.[0] ?? desc;
+            const checkPoint = isCorrectionFiling(disclosure.report_nm)
+              ? t.correctionCheck
+              : guide?.checkPoints?.[0] ?? desc;
             const code = g.stock_code;
             const inUniverse = code !== undefined && universeSet.has(code);
             const filer = disclosure.flr_nm && disclosure.flr_nm !== g.corp_name ? disclosure.flr_nm : null;
@@ -455,7 +462,11 @@ export function DisclosureExplorer({ initialData, universe = [] }: { initialData
                     <p className="research-filings-meta">
                       <span className="research-filings-type"><Icon size={15} aria-hidden="true" />{g.signalType === "correction" ? g.signalLabel : meta.label} · {t.autoClassified}</span>
                       <span className="tabular-nums">{filingDate(g.rcept_dt_latest)} {t.submitted}</span>
-                      {g.count > 1 || g.hasRevision ? <span>{g.hasRevision ? t.revisionIncluded : ""}{t.countUnit(g.count)}</span> : null}
+                      {isCorrectionTab && dartFilingUrl(disclosure.rcept_no) ? (
+                        <span>{t.receiptLabel(disclosure.rcept_no)}</span>
+                      ) : g.count > 1 || g.hasRevision ? (
+                        <span>{g.hasRevision ? t.revisionIncluded : ""}{t.countUnit(g.count)}</span>
+                      ) : null}
                     </p>
                     <p className="research-filing-company">
                       {g.signalType === "insider_buy" && filer ? <small>{t.targetCompanyLabel}</small> : null}

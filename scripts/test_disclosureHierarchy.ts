@@ -18,10 +18,11 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import {
   isCorrectionFiling,
+  selectCorrectionSignals,
   presentOptionalFields,
   classificationBasisOf,
 } from "../src/lib/disclosureHierarchy";
-import { firstSignalOf } from "../src/lib/disclosure-signals";
+import { detectSignals, firstSignalOf } from "../src/lib/disclosure-signals";
 import { dartFilingUrl, selectDisclosureHighlights } from "../src/lib/disclosureHighlights";
 import type { Disclosure } from "../src/lib/dart";
 import { disclosureExplorerCopy, disclosureSummaryCopy } from "../src/lib/copy/disclosures";
@@ -92,6 +93,25 @@ eq("D2 자사주 취득 → treasury_buy", firstSignalOf(mk("주요사항보고�
 check("D3 disclosure-signals imports isCorrectionFiling", read("src/lib/disclosure-signals.ts").includes("isCorrectionFiling(d.report_nm)"));
 check("D3 DisclosureExplorer groups via isCorrectionFiling", read("src/components/DisclosureExplorer.tsx").includes("isCorrectionFiling(sig.disclosure.report_nm)"));
 
+const amended = mk("[기재정정]단일판매ㆍ공급계약체결");
+const ordinary = { ...mk("단일판매ㆍ공급계약체결"), rcept_dt: "20260102", rcept_no: "20260102000001" };
+const both = detectSignals([ordinary, amended]);
+const contractsOnly = both.filter((s) => s.signalType === "single_contract");
+eq("D4 same issuer, newer ordinary contract cannot replace a correction missing its generic signal",
+  selectCorrectionSignals(contractsOnly).map((s) => s.disclosure.rcept_no), [amended.rcept_no]);
+eq("D5 two classifications, one corrected receipt",
+  selectCorrectionSignals(both).map((s) => s.disclosure.rcept_no), [amended.rcept_no]);
+eq("D6 retain separate receipts and ordinary correction-only filings",
+  selectCorrectionSignals(detectSignals([amended, { ...ordinary, report_nm: "[정정]사업보고서" }]))
+    .map((s) => s.disclosure.rcept_no).sort(), [amended.rcept_no, ordinary.rcept_no]);
+eq("D7 no correction from an ordinary contract", selectCorrectionSignals(detectSignals([ordinary])), []);
+const secondAmendment = { ...amended, rcept_no: "20260101000002" };
+eq("D8 same issuer, same type and day, two different amended receipts",
+  selectCorrectionSignals(detectSignals([amended, secondAmendment, amended]))
+    .map((s) => s.disclosure.rcept_no).sort(), [amended.rcept_no, secondAmendment.rcept_no].sort());
+check("D9 the correction tab keeps individual receipt links rather than just the issuer representative",
+  read("src/components/DisclosureExplorer.tsx").includes('groupSignals(selectCorrectionSignals(data.signals), "receipt")'));
+
 // ── E. 반복 수집 범위 고지 축소 ─────────────────────────────────────
 const explorerSrc = read("src/components/DisclosureExplorer.tsx");
 const disclosuresCopy = read("src/lib/copy/disclosures.ts");
@@ -161,6 +181,12 @@ check("H5 direct source is a native link and the shelf respects the active filte
   explorerSrc.includes("selectDisclosureHighlights(filtered)"));
 check("H6 sample provenance is visible before the highlighted filings",
   explorerSrc.indexOf("t.sampleNotice") < explorerSrc.indexOf("t.priorityTitle"));
+const amendedBuyback = {
+  ...filing("treasury_buy", "20260728000002"),
+  representative: { disclosure: { rcept_no: "20260728000002", report_nm: "[정정]자기주식취득결정" } },
+};
+eq("H7 corrected representative belongs on the priority shelf even with another primary type",
+  selectDisclosureHighlights([amendedBuyback, filing("treasury_buy", "20260728000003")]), [amendedBuyback]);
 
 // ── 자기검증: 탐지 로직이 실제로 동작함을 증명 ─────────────────────
 check("selftest: correction detector fires on '정정'", "사업보고서(정정)".includes("정정"));
