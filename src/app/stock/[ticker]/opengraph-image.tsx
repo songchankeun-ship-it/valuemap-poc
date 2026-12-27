@@ -1,5 +1,8 @@
 import { ImageResponse } from "next/og";
-import { getStockByTicker } from "@/lib/mockData";
+import { dataMetadata, formatBizDateLong, realStockPool } from "@/lib/realStocks";
+import { financialEvidenceCopy } from "@/lib/financialEvidence";
+import { measuredValue } from "@/lib/valuationFilters";
+import { compositeOf } from "@/lib/score";
 import { getOgImageFonts } from "@/lib/ogImageFonts";
 
 export const runtime = "nodejs";
@@ -9,7 +12,7 @@ export const contentType = "image/png";
 
 export default async function Image({ params }: { params: Promise<{ ticker: string }> }) {
   const { ticker } = await params;
-  const s = getStockByTicker(ticker);
+  const s = realStockPool.find((stock) => stock.ticker === ticker);
   const fonts = await getOgImageFonts();
 
   if (!s) {
@@ -34,13 +37,16 @@ export default async function Image({ params }: { params: Promise<{ ticker: stri
     );
   }
 
-  const composite = Math.round((s.momentum + s.flow + s.value + s.vol) / 4);
+  const composite = Math.round(compositeOf(s));
+  const evidence = financialEvidenceCopy.ko;
+  const session = dataMetadata.publishedBusinessDate;
+  const basis = session && /^\d{8}$/.test(session) ? formatBizDateLong(session) + " 기준" : evidence.unverifiedCloseDate;
   const scoreColor = composite >= 70 ? "#10B981" : composite >= 50 ? "#3B82F6" : "#94A3B8";
 
   const metrics = [
     { label: "M", full: "추세", score: s.momentum, color: "#3B82F6" },
     { label: "F", full: "거래활성도", score: s.flow, color: "#10B981" },
-    { label: "V", full: "밸류", score: s.value, color: "#06B6D4" },
+    { label: "V", full: "밸류", score: measuredValue(s), color: "#06B6D4" },
     { label: "Vo", full: "위험조정", score: s.vol, color: "#F97316" },
   ];
 
@@ -55,7 +61,7 @@ export default async function Image({ params }: { params: Promise<{ ticker: stri
           display: "flex",
           flexDirection: "column",
           background: "white",
-          padding: "60px 80px",
+          padding: "48px 80px",
           position: "relative",
           fontFamily: "Pretendard",
         }}
@@ -66,7 +72,7 @@ export default async function Image({ params }: { params: Promise<{ ticker: stri
             display: "flex",
             alignItems: "center",
             gap: 14,
-            marginBottom: 40,
+            marginBottom: 30,
           }}
         >
           <div
@@ -89,7 +95,7 @@ export default async function Image({ params }: { params: Promise<{ ticker: stri
             오른스코어
           </div>
           <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#10B981" }} />
+            <div style={{ display: "flex", fontSize: 18, color: "#475569" }}>{basis} ·</div>
             <div style={{ display: "flex", fontSize: 18, color: "#64748B", fontWeight: 500 }}>ornscore.com</div>
           </div>
         </div>
@@ -113,7 +119,7 @@ export default async function Image({ params }: { params: Promise<{ ticker: stri
         </div>
 
         {/* 가격 + 등락률 */}
-        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 40 }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 30 }}>
           <div style={{ display: "flex", fontSize: 44, fontWeight: 700, color: "#0F172A" }}>
             {`${s.currentPrice.toLocaleString()}원`}
           </div>
@@ -123,7 +129,7 @@ export default async function Image({ params }: { params: Promise<{ ticker: stri
         </div>
 
         {/* 큰 점수 + 4지표 */}
-        <div style={{ display: "flex", alignItems: "center", gap: 48, marginBottom: 40 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 48 }}>
           {/* 큰 점수 원 */}
           <div
             style={{
@@ -144,7 +150,12 @@ export default async function Image({ params }: { params: Promise<{ ticker: stri
 
           {/* 4지표 바 */}
           <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 16 }}>
-            {metrics.map((m) => (
+            {metrics.map((m) => m.score === null ? (
+              <div key={m.label} style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 18, color: "#475569" }}>
+                <div style={{ display: "flex", width: 100, fontWeight: 600 }}>{m.full}</div>
+                <div style={{ display: "flex" }}>{s.valueNA ? "계산 불가 · 종합은 3개 지표 기준" : evidence.noValue}</div>
+              </div>
+            ) : (
               <div key={m.label} style={{ display: "flex", alignItems: "center", gap: 16 }}>
                 <div style={{ width: 100, display: "flex", fontSize: 18, color: "#475569", fontWeight: 600 }}>
                   {m.full}

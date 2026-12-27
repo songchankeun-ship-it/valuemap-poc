@@ -2,6 +2,8 @@ import { ImageResponse } from "next/og";
 import { getSeoTopic } from "@/lib/seoTopics";
 import { dataMetadata, formatBizDateLong } from "@/lib/realStocks";
 import { getOgImageFonts } from "@/lib/ogImageFonts";
+import { isSuspect } from "@/lib/dataQuality";
+import { financialEvidenceCopy } from "@/lib/financialEvidence";
 
 export const runtime = "nodejs";
 export const alt = "오른스코어 종목 탐색 주제";
@@ -29,7 +31,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           <div style={{ width: 48, height: 48, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 10, background: "#2563eb", color: "white", fontSize: 28, fontWeight: 700 }}>O</div>
           <div style={{ display: "flex", fontSize: 30, fontWeight: 700 }}>오른스코어</div>
         </div>
-        <div style={{ display: "flex", fontSize: 18, color: "#64748b" }}>{`${formatBizDateLong(dataMetadata.asOfBusinessDate)} 기준`}</div>
+        <div style={{ display: "flex", fontSize: 18, color: "#475569" }}>
+          {`종가 ${formatBizDateLong(dataMetadata.asOfBusinessDate)} · ${financialEvidenceCopy.ko.financialPeriod}`}
+        </div>
       </div>
 
       <div style={{ marginTop: 48, display: "flex", flexDirection: "column" }}>
@@ -44,7 +48,10 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             <div style={{ width: 38, height: 38, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8, background: "#dbeafe", color: "#1d4ed8", fontSize: 20, fontWeight: 700 }}>{index + 1}</div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", fontSize: 24, fontWeight: 700 }}>{stock.name}</div>
-              <div style={{ display: "flex", marginTop: 3, fontSize: 16, color: "#64748b" }}>{stock.ticker}</div>
+              <div style={{ display: "flex", marginTop: 3, fontSize: 16, color: "#475569" }}>
+                {stock.ticker}
+                {isSuspect(stock) ? <span style={{ marginLeft: 10, color: "#92400e" }}>검증보류</span> : null}
+              </div>
             </div>
           </div>
         ))}

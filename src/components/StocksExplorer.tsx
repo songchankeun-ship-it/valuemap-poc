@@ -9,6 +9,8 @@ import { getRecentViews, type RecentView } from "@/lib/recentViews";
 import { addConditionAlert } from "@/lib/conditionAlerts";
 import { DataStatusBadge, DataLagBadge } from "@/components/trust/badges";
 import { StockResultsTable, deriveSignals } from "@/components/stocks/StockResultsTable";
+import { financialEvidenceCopy } from "@/lib/financialEvidence";
+import { compareValuation, DEFAULT_PBR_MAX, DEFAULT_PER_MAX, matchesValuationFilters, measuredValue, NO_MAX } from "@/lib/valuationFilters";
 import { AddToWatchlistButton } from "@/components/AddToWatchlistButton";
 import { useLanguage } from "@/components/LanguageProvider";
 import { stocksCopy } from "@/lib/copy/stocks";
@@ -31,6 +33,7 @@ interface Stock {
   momentum: number;
   flow: number;
   value: number;
+  valueNA?: boolean;
   vol: number;
   compositeScore?: number;
   themes: string[];
@@ -75,10 +78,6 @@ type MarketFilter = "all" | "KOSPI" | "KOSDAQ";
 const CAP_LARGE = 5_000_000_000_000;
 const CAP_MID = 1_000_000_000_000;
 
-// 극단값 제외(PER≤200·PBR≤30)를 해제하고 전체 138개를 볼 때 PER/PBR 상한에 쓰는 '사실상 상한 없음' 값.
-const NO_MAX = 999999;
-const DEFAULT_PER_MAX = 200;
-const DEFAULT_PBR_MAX = 30;
 // 첫 표시 결과 수(20개) — 이후 '더 보기'로 LOAD_MORE_STEP만큼 필터·정렬을 유지한 채 유한하게 늘린다.
 const INITIAL_VISIBLE = 20;
 const LOAD_MORE_STEP = 20;
@@ -224,13 +223,11 @@ function matchesConfig(s: Stock, c: FilterConfig): boolean {
   if (c.market !== "all" && s.market !== c.market) return false;
   if (!inCapBucket(s.marketCap, c.capBucket)) return false;
   if ((s.compositeScore || 0) < c.minComposite) return false;
-  if (s.per > 0 && (s.per < c.perMin || s.per > c.perMax)) return false;
-  if (s.pbr > 0 && (s.pbr < c.pbrMin || s.pbr > c.pbrMax)) return false;
+  if (!matchesValuationFilters(s, c)) return false;
   if (c.roeMin > 0 && s.roe < c.roeMin) return false;
   if (c.divYieldMin > 0 && s.dividendYield < c.divYieldMin) return false;
   if (c.momentumMin > 0 && s.momentum < c.momentumMin) return false;
   if (c.flowMin > 0 && s.flow < c.flowMin) return false;
-  if (c.valueMin > 0 && s.value < c.valueMin) return false;
   if (c.volMin > 0 && s.vol < c.volMin) return false;
   if (c.excludeLoss && !(s.eps > 0)) return false;
   if (c.themes.length > 0 && !s.themes.some((t) => c.themes.includes(t))) return false;
@@ -545,15 +542,13 @@ export function StocksExplorer({ stocks, allThemes, initialThemes, initialSector
 
   const sorted = useMemo(() => {
     return [...filtered].sort((a, b) => {
+      if (sortKey === "per" || sortKey === "pbr" || sortKey === "value") return compareValuation(a, b, sortKey, sortDir);
       let av = 0;
       let bv = 0;
       if (sortKey === "compositeScore") { av = a.compositeScore || 0; bv = b.compositeScore || 0; }
       else if (sortKey === "momentum") { av = a.momentum; bv = b.momentum; }
       else if (sortKey === "flow") { av = a.flow; bv = b.flow; }
-      else if (sortKey === "value") { av = a.value; bv = b.value; }
       else if (sortKey === "vol") { av = a.vol; bv = b.vol; }
-      else if (sortKey === "per") { av = a.per; bv = b.per; }
-      else if (sortKey === "pbr") { av = a.pbr; bv = b.pbr; }
       else if (sortKey === "roe") { av = a.roe; bv = b.roe; }
       else if (sortKey === "dividendYield") { av = a.dividendYield; bv = b.dividendYield; }
       else if (sortKey === "marketCap") { av = a.marketCap; bv = b.marketCap; }
@@ -793,6 +788,11 @@ export function StocksExplorer({ stocks, allThemes, initialThemes, initialSector
                 </span>
                 {s.dividendYield > 0 ? <span className="text-[11px] text-zinc-500 dark:text-zinc-400 tabular-nums">{t.chip.div}{s.dividendYield.toFixed(1)}%</span> : null}
               </div>
+              {measuredValue(s) === null ? (
+                <span className="mt-1 block break-keep text-xs text-zinc-600 dark:text-zinc-300">
+                  {s.valueNA ? financialEvidenceCopy[locale].threeFactors : t.metric.value + " · " + financialEvidenceCopy[locale].noValue}
+                </span>
+              ) : null}
             </div>
             <div className="text-right shrink-0">
               <div className="flex items-baseline gap-1 justify-end">

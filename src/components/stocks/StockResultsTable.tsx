@@ -5,6 +5,8 @@ import { fmtWon } from "@/lib/format";
 import { scoreColorOf } from "@/lib/scoreColor";
 import { useLanguage } from "@/components/LanguageProvider";
 import { stocksCopy } from "@/lib/copy/stocks";
+import { financialEvidenceCopy } from "@/lib/financialEvidence";
+import { measuredValue } from "@/lib/valuationFilters";
 import { DataLagBadge } from "@/components/trust/badges";
 
 // /stocks 데스크톱 점수 히트맵 테이블 — 카드와 같은 점수 색 규칙(scoreColor)을 쓴다.
@@ -24,6 +26,7 @@ export interface StockRowVM {
   momentum: number;
   flow: number;
   value: number;
+  valueNA?: boolean;
   vol: number;
   compositeScore?: number;
   themes: string[];
@@ -39,19 +42,20 @@ const KO_SIGNAL: SignalLabels = stocksCopy.ko.signal;
 // 점수에서 파생한 신호 칩(강점/주의) — 카드 리스트와 동일 규칙. 공시 실데이터를 날조하지 않는다.
 // 라벨은 로케일 copy(sig)에서 주입한다(미전달 시 한국어).
 export function deriveSignals(
-  s: { momentum: number; flow: number; value: number; vol: number; changePct: number; r3m?: number | null },
+  s: Pick<StockRowVM, "momentum" | "flow" | "per" | "pbr" | "value" | "valueNA" | "vol" | "changePct" | "r3m">,
   sig: SignalLabels = KO_SIGNAL,
 ): { strengths: string[]; warnings: string[] } {
   const strengths: string[] = [];
+  const value = measuredValue(s);
   if (s.momentum >= 70) strengths.push(sig.strongTrend);
   if (s.flow >= 70) strengths.push(sig.activeTrade);
-  if (s.value >= 70) strengths.push(sig.undervalued);
+  if (value !== null && value >= 70) strengths.push(sig.undervalued);
   if (s.vol >= 70) strengths.push(sig.goodRisk);
   const warnings: string[] = [];
   if (s.momentum < 40) warnings.push(sig.weakTrend);
   if (s.flow < 40) warnings.push(sig.lowTrade);
-  if (s.value < 40) warnings.push(sig.valueBurden);
-  if (s.vol < 40) warnings.push(sig.highVol);
+  if (value !== null && value < 40) warnings.push(sig.valueBurden);
+  if (s.vol < 40) warnings.push(sig.lowRiskAdjusted);
   if (s.changePct < 0) warnings.push(sig.priceFalling);
   if (s.r3m != null && s.r3m >= 50) warnings.push(sig.surgeCaution);
   return { strengths, warnings };
@@ -105,6 +109,7 @@ export function StockResultsTable({ rows, laggedTickers = [] }: { rows: StockRow
         <tbody>
           {rows.map((s) => {
             const { strengths, warnings } = deriveSignals(s, t.signal);
+            const value = measuredValue(s);
             const chips = [...strengths.slice(0, 1), ...warnings.slice(0, 1)];
             const up = s.changePct >= 0;
             return (
@@ -126,7 +131,13 @@ export function StockResultsTable({ rows, laggedTickers = [] }: { rows: StockRow
                 <td className={TD + " text-center" + SEP}><ScoreHeatCell score={s.compositeScore || 0} lead /></td>
                 <td className={TD + " text-center"}><ScoreHeatCell score={s.momentum} /></td>
                 <td className={TD + " text-center"}><ScoreHeatCell score={s.flow} /></td>
-                <td className={TD + " text-center"}><ScoreHeatCell score={s.value} /></td>
+                <td className={TD + " text-center"}>
+                  {value === null ? (
+                    <span className="text-zinc-600 dark:text-zinc-300" title={s.valueNA ? financialEvidenceCopy[locale].threeFactorDetail : undefined}>
+                      {financialEvidenceCopy[locale].noValue}
+                    </span>
+                  ) : <ScoreHeatCell score={value} />}
+                </td>
                 <td className={TD + " text-center"}><ScoreHeatCell score={s.vol} /></td>
                 <td className={TD + " text-right tabular-nums text-zinc-700 dark:text-zinc-300" + SEP}>{s.per > 0 ? s.per.toFixed(1) : "—"}</td>
                 <td className={TD + " text-right tabular-nums text-zinc-700 dark:text-zinc-300"}>{s.pbr > 0 ? s.pbr.toFixed(2) : "—"}</td>

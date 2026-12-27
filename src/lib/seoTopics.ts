@@ -42,7 +42,7 @@ export const seoTopics: SeoTopic[] = [
     intro:
       "밸류 점수가 높고 PER·PBR 값이 확인되는 종목을 우선 보여줍니다. 업종 구조 차이와 일회성 이익을 함께 확인해야 합니다.",
     selectionLabel: "밸류 점수 높은 순",
-    filterNote: "PER·PBR 값이 0보다 큰 종목 중 밸류 점수와 종합 점수를 함께 봅니다.",
+    filterNote: "PER·PBR이 모두 양수인 종목을 밸류 점수순으로 정렬하고, 동점이면 종합 점수가 높은 종목을 먼저 표시합니다.",
     primaryMetric: "밸류",
     keywords: ["저평가 주식", "저평가 종목", "가치주", "PER PBR 비교", "한국 저평가 주식"],
     stocksHref: "/stocks",
@@ -64,7 +64,7 @@ export const seoTopics: SeoTopic[] = [
     intro:
       "배당수익률이 높은 종목을 먼저 보되, 배당이 높다는 이유만으로 안정적이라고 단정하지 않습니다. 가격 하락, 이익 지속성, 업종 특성을 같이 봅니다.",
     selectionLabel: "배당수익률 높은 순",
-    filterNote: "배당수익률이 0보다 큰 종목을 대상으로 배당률과 위험조정 점수를 함께 표시합니다.",
+    filterNote: "배당수익률이 양수인 종목을 대상으로 하며, 동률이면 위험조정 점수가 높은 종목을 먼저 표시합니다.",
     primaryMetric: "배당수익률",
     keywords: ["배당주", "배당수익률 높은 주식", "고배당주", "한국 배당주", "배당 종목"],
     stocksHref: "/stocks",
@@ -104,7 +104,7 @@ export const seoTopics: SeoTopic[] = [
     intro:
       "PBR이 낮다는 사실만으로 저평가를 뜻하지는 않습니다. 자본 효율, 업종 특성, 실적 흐름을 함께 봐야 합니다.",
     selectionLabel: "PBR 낮은 순",
-    filterNote: "PBR이 0보다 큰 종목 중 낮은 PBR을 우선 정렬하고, ROE와 밸류 점수를 함께 표시합니다.",
+    filterNote: "PBR이 양수인 종목을 낮은 순으로 정렬하고, 동률이면 ROE가 높은 종목을 먼저 표시합니다.",
     primaryMetric: "PBR",
     keywords: ["PBR 낮은 종목", "저PBR 주식", "PBR 낮은 주식", "PBR 비교", "자산가치 주식"],
     stocksHref: "/stocks",
@@ -122,7 +122,7 @@ export const seoTopics: SeoTopic[] = [
     intro:
       "ROE는 자기자본 대비 이익 창출력을 보여주지만, 부채 구조와 일회성 이익의 영향을 받을 수 있습니다. 가격 부담 지표와 함께 보는 것이 안전합니다.",
     selectionLabel: "ROE 높은 순",
-    filterNote: "ROE가 0보다 큰 종목을 대상으로 수익성, PER, PBR, 종합 점수를 함께 표시합니다.",
+    filterNote: "ROE가 양수인 종목을 높은 순으로 정렬하고, 동률이면 종합 점수가 높은 종목을 먼저 표시합니다.",
     primaryMetric: "ROE",
     keywords: ["ROE 높은 종목", "ROE 높은 주식", "수익성 좋은 주식", "ROE 비교", "한국 수익성 주식"],
     stocksHref: "/stocks",

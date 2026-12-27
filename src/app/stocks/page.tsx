@@ -161,6 +161,7 @@ export default async function StocksPage({ searchParams }: PageProps) {
     momentum: s.momentum,
     flow: s.flow,
     value: s.value,
+    valueNA: s.valueNA,
     vol: s.vol,
     compositeScore: s.compositeScore,
     themes: s.themes,

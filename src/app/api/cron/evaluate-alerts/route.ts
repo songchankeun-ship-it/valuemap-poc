@@ -103,6 +103,7 @@ export async function GET(req: Request) {
       momentum: s.momentum,
       flow: s.flow,
       value: s.value,
+      valueNA: s.valueNA,
       vol: s.vol,
       marketCap: s.marketCap,
       market: s.market ?? "KOSPI",

@@ -131,6 +131,15 @@ async function main(): Promise<void> {
   check("7 low-PER opening copy gives the next checks", lowPer?.intro.includes("PBR과 ROE를 다음 순서로") === true);
 
   const topicPageSrc = read("src/app/topics/[slug]/page.tsx");
+  check("7 topic date identifies the close, not a financial reporting period",
+    topicPageSrc.includes("종가 {dataAsOf}") && topicPageSrc.includes("financialEvidenceCopy.ko.financialPeriod"));
+  check("7 shared financial outliers are flagged on topic rows",
+    topicPageSrc.includes("isSuspect(stock)") && topicPageSrc.includes("검증보류"));
+  const topicPreview = read("src/app/topics/[slug]/opengraph-image.tsx");
+  check("7 topic share previews preserve date scope and outlier flags",
+    topicPreview.includes("financialEvidenceCopy.ko.financialPeriod") && topicPreview.includes("isSuspect(stock)"));
+  check("7 topic table places the primary metric next to its row heading",
+    /<th scope="row"[^]*?<\/th>\s*<td[^>]*>\s*\{topicScore\(stock, topic.primaryMetric\)\}/.test(topicPageSrc));
   check("7 topic pages derive crawlable related topics", /const relatedTopics = seoTopics/.test(topicPageSrc));
   check("7 topic pages render related topic hrefs", topicPageSrc.includes("href={`/topics/${related.slug}`}"));
   check("7 topic pages limit related links to four", /\.slice\(0, 4\)/.test(topicPageSrc));

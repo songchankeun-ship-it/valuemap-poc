@@ -7,6 +7,13 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-28 KST: price dates, valuation evidence and discovery
+
+- On 199a3c5 the low-PER table put the key ratio offscreen on phones and implied that the close date covered financials. All nine topic lists now distinguish price dates from unverified reporting periods, put the primary measure beside the issuer and flag outliers in the list and share preview. Preserve topic metadata, candidate order, links and event keys. Do not reconstruct multiples from price, EPS or BPS without matching periods.
+- On the Dec 24 snapshot, 088980 has no PER or PBR. Its replacement value of 35.6 is for the existing composite only. Keep it searchable by default but never rank it as measured valuation. Explicit filters need the corresponding multiple or measured score. The saved-condition matcher follows the same rule. The alert adapter passes valueNA; monitor exclusions and later re-entry without running the notifier. Risk-adjusted performance is not absolute volatility.
+- Both candidates passed offline gates with build and local route checks separately. Local 1440/390/320 px checks covered topic visibility, detail, comparison, the finder and guest analysis. On this snapshot, 200 filter combinations x 138 rows only removed false matches for 088980. No data, score formula, history, workflow, permission or delivery changes. Verify the next publication and storage receipt separately from UI releases.
+- Follow up on saved-condition navigation below topic results, integer rounding at score boundaries and theme-based sector labels.
+
 ### 2026-12-27 KST: keep the first search result actionable
 
 - In the 72078fc build, removing the welcome flag cancelled the dismissal timer and the message intercepted the first autocomplete result. Run on a fresh session with /?welcome=1, without signing in. Focus the header search, enter Samsung Electronics in Korean and activate 005930 via Enter or touch. Back must not repeat the notice.

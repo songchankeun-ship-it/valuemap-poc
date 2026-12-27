@@ -16,6 +16,7 @@ import { listSavedSearches, queueSavedSearchApply, removeSavedSearch, renameSave
 import { matchesConfig, type StockForMatch } from "@/lib/matchConfig";
 import { useLanguage } from "@/components/LanguageProvider";
 import { commonCopy } from "@/lib/i18n";
+import { financialEvidenceCopy } from "@/lib/financialEvidence";
 import { fmtRelativeTime } from "@/lib/format";
 import { buildWatchlistCsv, watchlistCsvFilename } from "@/lib/watchlistCsv";
 import {
@@ -153,7 +154,7 @@ type StockInfo = {
   name: string;
   momentum?: number;
   flow?: number;
-  value?: number;
+  value?: number | null;
   vol?: number;
   compositeScore?: number;
 };
@@ -1159,7 +1160,9 @@ export function WatchlistClient({
                             {([["추세", info.momentum], ["거래활성도", info.flow], ["밸류", info.value], ["위험조정", info.vol]] as const).map(([l, v]) => (
                               <div key={l} className="bg-zinc-50 dark:bg-zinc-800/50 rounded px-1.5 py-1 text-center">
                                 <div className="text-[9px] text-zinc-400 dark:text-zinc-500">{l}</div>
-                                <div className="text-[11px] font-semibold tabular-nums text-zinc-700 dark:text-zinc-300">{v !== undefined ? Math.round(v) : "—"}</div>
+                                <div className="text-[11px] font-semibold tabular-nums text-zinc-700 dark:text-zinc-300">
+                                  {v === null ? financialEvidenceCopy[locale].noValue : v !== undefined ? Math.round(v) : "—"}
+                                </div>
                               </div>
                             ))}
                           </div>

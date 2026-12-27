@@ -3,6 +3,7 @@ import { getAllStocks } from "@/lib/mockData";
 import { createClient } from "@/lib/supabase/server";
 import recentSignalsRaw from "../../../public/disclosure-samples/recent-signals.json";
 import { compositeOf } from "@/lib/score";
+import { measuredValue } from "@/lib/valuationFilters";
 import { getCandidateScoresOn } from "@/lib/scoreHistory";
 import { getPriceHistory } from "@/lib/priceHistory";
 import { snapshotIsoDate, verifiedPreviousSession } from "@/lib/todayCandidateEvidence";
@@ -44,7 +45,7 @@ export default async function WatchlistPage() {
     name: s.name,
     momentum: s.momentum,
     flow: s.flow,
-    value: s.value,
+    value: measuredValue(s),
     vol: s.vol,
     compositeScore: Math.round(compositeOf(s)),
   }));
@@ -62,6 +63,7 @@ export default async function WatchlistPage() {
     momentum: s.momentum,
     flow: s.flow,
     value: s.value,
+    valueNA: s.valueNA,
     vol: s.vol,
     marketCap: s.marketCap,
     market: s.market ?? "KOSPI",
@@ -91,7 +93,7 @@ export default async function WatchlistPage() {
   const todayCompareTickers = byComposite.slice(0, 3).map((s) => s.ticker);
   pickExample(byComposite, (s) => `종합 ${Math.round(compositeOf(s))}점 · 상위권`);
   const byValue = [...exampleCandidates]
-    .filter((s) => s.value > 0 && s.per > 0)
+    .filter((s) => (measuredValue(s) ?? 0) > 0)
     .sort((a, b) => b.value - a.value || a.ticker.localeCompare(b.ticker));
   pickExample(byValue, (s) => `저평가 · 밸류 ${Math.round(s.value)}점`);
   const byMomentum = [...exampleCandidates]

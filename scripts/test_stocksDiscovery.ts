@@ -13,6 +13,9 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { stocksCopy } from "../src/lib/copy/stocks";
+import { deriveSignals } from "../src/components/stocks/StockResultsTable";
+import { matchesConfig, type StockForMatch } from "../src/lib/matchConfig";
+import { compareValuation, measuredValue, NO_MAX } from "../src/lib/valuationFilters";
 
 let failed = 0;
 function check(name: string, cond: boolean): void {
@@ -34,6 +37,44 @@ const src = read("src/components/StocksExplorer.tsx");
 // 사용자 노출 카피(문자열 + 함수 결과)를 실제로 만들어 금지어/필수어를 스캔한다.
 const ko = stocksCopy.ko;
 const en = stocksCopy.en;
+
+// Replacement values contribute to the composite only. Keep default search open.
+const missing = {
+  ticker: "000000", name: "Example", market: "KOSPI", marketCap: 1, themes: [],
+  score: 36, flow: 54, momentum: 53, vol: 0, value: 35.6, valueNA: true,
+  per: 0, pbr: 0, roe: 0, dividendYield: 0, eps: 0, changePct: 0,
+} satisfies StockForMatch & { changePct: number };
+const measured = { ...missing, per: 15, pbr: 1, value: 0, valueNA: false };
+const order = { sortKey: "compositeScore", sortDir: "desc" };
+check("missing multiples remain searchable by ticker", matchesConfig(missing, { ...order, query: missing.ticker }));
+check("default caps retain missing", matchesConfig(missing, { ...order, perMax: 200, pbrMax: 30 }));
+check("unbounded retains missing", matchesConfig(missing, { ...order, perMax: NO_MAX, pbrMax: NO_MAX }));
+for (const filter of [{ perMax: 15 }, { pbrMax: 1 }, { perMin: 1 }, { pbrMin: 1 }, { valueMin: 30 }]) {
+  check("missing is not evidence for " + JSON.stringify(filter), !matchesConfig(missing, { ...order, ...filter }));
+}
+check("confirmed replacement takes precedence over multiples", measuredValue({ ...measured, valueNA: true }) === null);
+check("partial evidence only satisfies the known multiple",
+  matchesConfig({ ...measured, pbr: 0 }, { ...order, perMax: 15 }) &&
+  !matchesConfig({ ...measured, pbr: 0, value: 90 }, { ...order, valueMin: 30 }));
+check("eligible zero and inclusive caps", measuredValue(measured) === 0 &&
+  matchesConfig({ ...measured, value: 30 }, { ...order, perMax: 15, pbrMax: 1, valueMin: 30 }));
+check("nonfinite evidence rejected", measuredValue({ ...measured, value: NaN }) === null &&
+  !matchesConfig({ ...measured, per: Infinity }, { ...order, perMax: 15 }));
+for (const key of ["per", "pbr", "value"] as const) {
+  const higher = { ...measured, per: 16, pbr: 2, value: 80 };
+  for (const dir of ["asc", "desc"] as const) {
+    const sorted = [missing, higher, measured].sort((a, b) => compareValuation(a, b, key, dir));
+    check(key + " " + dir + " missing last", sorted[2] === missing && sorted[0] === (dir === "asc" ? measured : higher));
+  }
+}
+for (const copy of [ko, en]) {
+  const labels = copy.signal;
+  const low = deriveSignals(missing, labels);
+  check("risk score is not absolute volatility", low.warnings.length === 1 && low.warnings[0] === labels.lowRiskAdjusted);
+  check("replacement cannot trigger a strength", !deriveSignals({ ...missing, value: 90 }, labels).strengths.includes(labels.undervalued));
+  check("measured signals remain", deriveSignals(measured, labels).warnings.includes(labels.valueBurden) &&
+    deriveSignals({ ...measured, value: 70 }, labels).strengths.includes(labels.undervalued));
+}
 const koQuality: string[] = [
   ko.qualityRowOn,
   ko.qualityRowOff,
@@ -122,5 +163,5 @@ if (failed > 0) {
   process.exit(1);
 }
 console.log(
-  "PASS: extreme-value exclusion label + 20-row first render + finite accessible show-more (aria-controls/status) + search/count above presets + user-question intro + mobile sheet & zero-result recovery intact",
+  "PASS: valuation evidence, signals and sorting + extreme-value exclusion label + 20-row first render + finite accessible show-more (aria-controls/status) + search/count above presets + user-question intro + mobile sheet & zero-result recovery intact",
 );
