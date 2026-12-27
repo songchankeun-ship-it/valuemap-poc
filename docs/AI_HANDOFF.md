@@ -7,6 +7,12 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-27 KST: keep the first search result actionable
+
+- In the 72078fc build, removing the welcome flag cancelled the dismissal timer and the message intercepted the first autocomplete result. Run on a fresh session with /?welcome=1, without signing in. Focus the header search, enter Samsung Electronics in Korean and activate 005930 via Enter or touch. Back must not repeat the notice.
+- Let the notice expire independently of URL cleanup, dismiss on search focus or navigation, and preserve other parameters and fragments. On /stock/012330?welcome=1&lang=ko#volume-trend check the remaining query, chart focus and manual or five-second dismissal.
+- Offline preflight 25/25 including build. Local 1440/390/320 px checks passed for search, detail and Back, chart anchor, and dismissal. No authentication, session, provider, analytics, scoring or data changes.
+
 ### 2026-12-27 KST: Christmas and year-end trading sessions
 
 - At 055fd6b the Dec 24 close was flagged late over the Christmas weekend; before 09:00 KST the server also showed two calendar days instead of three. Use Korean calendar days for age and exclude weekends and verified closures for session counts. The UI cutoff remains 19:30 KST; the separate health deadline remains 19:00.

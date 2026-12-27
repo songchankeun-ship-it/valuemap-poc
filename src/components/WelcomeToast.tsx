@@ -11,28 +11,41 @@ function WelcomeToastInner() {
   const pathname = usePathname();
   const { locale } = useLanguage();
   const copy = commonCopy[locale].auth.welcomeToast;
-  const [show, setShow] = useState(false);
+  const [shownOn, setShownOn] = useState<string | null>(null);
 
   useEffect(() => {
     if (searchParams.get("welcome") !== "1") return;
 
-    setShow(true);
+    setShownOn(pathname);
 
     // URL 에서 welcome 파라미터 제거 (브라우저 히스토리 더럽히지 않게 replace)
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete("welcome");
-    const qs = params.toString();
-    // 같은 라우트 쿼리 정리는 RSC 재요청(?_rsc=) 없이 — history API로 교체해 abort 방지
-    window.history.replaceState(null, "", qs ? `${pathname}?${qs}` : pathname);
-
-    const timer = setTimeout(() => setShow(false), 5000);
-    return () => clearTimeout(timer);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("welcome");
+    window.history.replaceState(null, "", url.href);
   }, [searchParams, pathname]);
 
-  if (!show) return null;
+  // Removing the query flag reruns the effect above. Keep the timer independent.
+  useEffect(() => {
+    if (!shownOn) return;
+    const dismiss = () => setShownOn(null);
+    const searchFocused = () => document.activeElement?.closest("[data-search-variant]");
+    if (shownOn !== pathname || searchFocused()) {
+      dismiss();
+      return;
+    }
+    const onFocus = () => { if (searchFocused()) dismiss(); };
+    const timer = window.setTimeout(dismiss, 5000);
+    document.addEventListener("focusin", onFocus);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("focusin", onFocus);
+    };
+  }, [shownOn, pathname]);
+
+  if (!shownOn || shownOn !== pathname) return null;
 
   return (
-    <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[70] bg-white dark:bg-zinc-900 border border-emerald-200 rounded-lg shadow-lg px-4 py-3 flex items-start gap-3 max-w-md w-[calc(100%-2rem)]">
+    <div role="status" className="fixed top-20 left-1/2 -translate-x-1/2 z-[70] bg-white dark:bg-zinc-900 border border-emerald-200 rounded-lg shadow-lg px-4 py-3 flex items-start gap-3 max-w-md w-[calc(100%-2rem)]">
       <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
       <div className="flex-1 min-w-0">
         <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{copy.title}</div>
@@ -40,7 +53,7 @@ function WelcomeToastInner() {
       </div>
       <button
         type="button"
-        onClick={() => setShow(false)}
+        onClick={() => setShownOn(null)}
         className="text-zinc-400 dark:text-zinc-500 hover:text-zinc-700 shrink-0"
         aria-label={copy.close}
       >
