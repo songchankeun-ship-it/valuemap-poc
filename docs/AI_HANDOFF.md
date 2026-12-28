@@ -7,6 +7,12 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-28 KST: same-path stock searches
+
+- On 0805ab6, using header search while already on /stocks changed the URL but left the previous tickers on screen. Reapply the incoming query, themes and sector when those values change, not when a ref or hash changes. Do not remount the saved-search reader. Close drafts for the old conditions without submitting them. Existing saved lists and the comparison basket must survive.
+- Reproduce with the Dec 24 public snapshot and default caps: open the bio theme (9), choose the game theme (6), go back/forward, then open all Samsung (8) and Hyundai (10) matches and go back. Compare actual ticker sets, not only counts. At 1440/390/320px: 6/21 correct before, 21/21 after; sector to theme and draft labels also passed locally. Offline build 25/25, local route gates 6/6 excluding performance.
+- The singular theme parameter now sets hasFilters. No new event, no raw search term in route properties, no SDK timing change. Same-path switches are not new route views. Do not treat a classification change or synthetic check as growth.
+
 ### 2026-12-28 KST: explain provisional scores on stock detail
 
 - At e2d88b1 all 15 flagged stocks in the Dec 24 snapshot had financial-ratio warnings, not a one-day price jump. The stock header incorrectly implied a price problem and rank exclusion even while displaying a relative rank.

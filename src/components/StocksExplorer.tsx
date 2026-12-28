@@ -405,6 +405,30 @@ export function StocksExplorer({ stocks, allThemes, initialThemes, initialSector
     setSelectedThemes(new Set(c.themes ?? []));
     setSelectedSector(c.sector ?? "");
   }
+
+  // App Router keeps this component mounted across /stocks searches. Apply
+  // new URL filters before painting without remounting the saved-list reader.
+  const routeFilters = JSON.stringify([initialQuery ?? "", initialThemes ?? [], initialSector ?? ""]);
+  const [appliedRouteFilters, setAppliedRouteFilters] = useState(routeFilters);
+  if (appliedRouteFilters !== routeFilters) {
+    setAppliedRouteFilters(routeFilters);
+    applySavedConfig({
+      query: initialQuery, themes: initialThemes, sector: initialSector,
+      sortKey: "compositeScore", sortDir: "desc",
+    });
+    setThemeQuery("");
+    setShowAllThemes(false);
+    setDrawerOpen(false);
+    setVisibleCount(INITIAL_VISIBLE);
+    // An open draft must not pair its old label with the new conditions.
+    setSaveSearchOpen(false);
+    setSaveSearchName("");
+    setSaveSearchStatus(null);
+    setAlertFormOpen(false);
+    setAlertName("");
+    setAlertStatus(null);
+  }
+
   useEffect(() => {
     const queued = consumeQueuedSavedSearch();
     if (!queued) return;

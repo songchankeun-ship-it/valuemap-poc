@@ -64,7 +64,7 @@ export const ROUTE_CLASSIFIERS: Classifier[] = [
     props: (_parts, params) => ({
       hasQuery: params.has("q"),
       hasFilters:
-        params.has("sector") || params.has("themes") || params.has("market") || params.has("sort"),
+        params.has("sector") || params.has("theme") || params.has("themes") || params.has("market") || params.has("sort"),
     }),
   },
   {

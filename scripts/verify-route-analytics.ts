@@ -36,6 +36,8 @@ const CASES: Array<{ path: string; expect: RouteAnalyticsProps | null }> = [
   { path: "/stocks", expect: { routeKind: "stocks", hasQuery: false, hasFilters: false } },
   { path: "/stocks?q=samsung", expect: { routeKind: "stocks", hasQuery: true, hasFilters: false } },
   { path: "/stocks?sector=IT", expect: { routeKind: "stocks", hasQuery: false, hasFilters: true } },
+  { path: "/stocks?theme=sample", expect: { routeKind: "stocks", hasQuery: false, hasFilters: true } },
+  { path: "/stocks?theme=sample&q=private", expect: { routeKind: "stocks", hasQuery: true, hasFilters: true } },
   { path: "/stocks?themes=ai&sort=score", expect: { routeKind: "stocks", hasQuery: false, hasFilters: true } },
   { path: "/stock/005930", expect: { routeKind: "stock_detail", ticker: "005930" } },
   {

@@ -28,7 +28,7 @@ and free-form values are dropped.
 | Path pattern | `routeKind` | Extra safe props | Notes |
 | --- | --- | --- | --- |
 | `/` | `home` | — | |
-| `/stocks` | `stocks` | `hasQuery`, `hasFilters` | `hasQuery` = `q` present; `hasFilters` = any of `sector`/`themes`/`market`/`sort` present. Raw query text is **not** sent. |
+| `/stocks` | `stocks` | `hasQuery`, `hasFilters` | `hasQuery` = `q` present; `hasFilters` = any of `sector`/`theme`/`themes`/`market`/`sort` present. The event properties do **not** include raw query text. Changes within the same pathname are not separate route views. |
 | `/stock/:ticker` | `stock_detail` | `ticker` | Public ticker path segment only. |
 | `/topics/:slug` | `topic` | `topic` | Public topic slug only. |
 | `/compare/:pair` | `compare_pair` | — | Curated comparison page. The pair value is not emitted. |
