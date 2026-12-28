@@ -8,20 +8,23 @@ export interface QualityInput {
   roe: number;
 }
 
-/** 종목의 극단값/이상치 경고 목록 반환 (없으면 빈 배열) */
-export function getDataWarnings(s: QualityInput, price?: PriceHistory | null): string[] {
-  const w: string[] = [];
+/** Keep the observed condition separate from possible explanations. */
+export function getDataChecks(s: QualityInput, price?: PriceHistory | null) {
+  const checks: { reason: string; reasonEn: string; message: string }[] = [];
+  function add(reason: string, reasonEn: string, detail: string) {
+    checks.push({ reason, reasonEn, message: reason + " — " + detail });
+  }
 
   if (s.per > 0 && s.per < 1) {
-    w.push("PER 1배 미만 — 일회성 이익·자산 재평가 영향일 수 있어 본문 확인 필요");
+    add("PER 1배 미만", "P/E below 1", "일회성 이익·자산 재평가 영향일 수 있어 본문 확인 필요");
   } else if (s.per >= 300) {
-    w.push("PER 300배 이상 — 이익이 미미해 밸류 해석에 주의");
+    add("PER 300배 이상", "P/E of 300 or more", "이익이 미미해 밸류 해석에 주의");
   }
   if (s.roe >= 80) {
-    w.push("ROE 80% 이상 — 일회성 손익·자본 왜곡 가능성 확인");
+    add("ROE 80% 이상", "ROE of 80% or more", "일회성 손익·자본 왜곡 가능성 확인");
   }
   if (s.pbr >= 20) {
-    w.push("PBR 20배 이상 — 고평가 또는 자본 잠식 여부 확인");
+    add("PBR 20배 이상", "P/B of 20 or more", "고평가 또는 자본 잠식 여부 확인");
   }
 
   // 단일일 급변(±32% 초과) 탐지 — 한국 상·하한가 ±30%를 넘는 하루 점프는
@@ -38,12 +41,19 @@ export function getDataWarnings(s: QualityInput, price?: PriceHistory | null): s
       }
     }
     if (Math.abs(maxJump) > 0.32) {
-      w.push(
-        `하루 ${maxJump >= 0 ? "+" : ""}${Math.round(maxJump * 100)}% 급변 — 액면분할·병합 미반영 가능성, 수정주가 확인 필요`,
+      const move = `${maxJump >= 0 ? "+" : ""}${Math.round(maxJump * 100)}%`;
+      add(
+        `하루 ${move} 급변`,
+        `One-day move: ${move}`,
+        "액면분할·병합 미반영 가능성, 수정주가 확인 필요",
       );
     }
   }
-  return w;
+  return checks;
+}
+
+export function getDataWarnings(s: QualityInput, price?: PriceHistory | null): string[] {
+  return getDataChecks(s, price).map(check => check.message);
 }
 
 /** 데이터 완성도(%) — 핵심 필드가 얼마나 채워졌는지. 결측 많으면 점수 신뢰도↓를 투명하게. */

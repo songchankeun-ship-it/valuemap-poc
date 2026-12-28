@@ -7,6 +7,12 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-28 KST: explain provisional scores on stock detail
+
+- At e2d88b1 all 15 flagged stocks in the Dec 24 snapshot had financial-ratio warnings, not a one-day price jump. The stock header incorrectly implied a price problem and rank exclusion even while displaying a relative rank.
+- Show each observed PER, ROE, PBR or daily move condition next to the provisional label. Preserve the longer explanations below, the warning order and thresholds, scoring, ranks, selection rules and public data. A check is not evidence of an erroneous price.
+- Pre-release: 3,876 old/new warning comparisons (138 with and without price history plus boundary cases), 25/25 offline preflight including build, 6/6 local route gates excluding performance. Compared the first low-PER link and five controls at 1440/390/320px: visible causes, no warning for the clean control, unchanged scores. Recheck examples against the current snapshot after refresh.
+
 ### 2026-12-28 KST: price dates, valuation evidence and discovery
 
 - On 199a3c5 the low-PER table put the key ratio offscreen on phones and implied that the close date covered financials. All nine topic lists now distinguish price dates from unverified reporting periods, put the primary measure beside the issuer and flag outliers in the list and share preview. Preserve topic metadata, candidate order, links and event keys. Do not reconstruct multiples from price, EPS or BPS without matching periods.

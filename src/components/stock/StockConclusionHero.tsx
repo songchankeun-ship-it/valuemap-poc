@@ -37,7 +37,7 @@ export function StockConclusionHero({
   completeness,
   metricsVersion,
   valuationBasis,
-  suspect,
+  checkReasons,
   conclusion,
   strengths,
   warnings,
@@ -62,7 +62,7 @@ export function StockConclusionHero({
   completeness: number;
   metricsVersion?: string | null;
   valuationBasis: ValuationBasis;
-  suspect: boolean;
+  checkReasons: { ko: string; en: string }[];
   conclusion: {
     type: string;
     summary: string;
@@ -77,6 +77,7 @@ export function StockConclusionHero({
 }) {
   const { locale } = useLanguage();
   const t = conclusionHeroCopy[locale];
+  const suspect = checkReasons.length > 0;
   return (
     <section className="research-stock-overview">
       <StockHeader
@@ -92,7 +93,10 @@ export function StockConclusionHero({
       {suspect ? (
         <div className="flex items-start gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>{t.suspectBanner}</span>
+          <div className="flex flex-wrap gap-x-2 gap-y-1 break-keep">
+            <strong>{t.suspectBanner}</strong>
+            <span>{checkReasons.map(reason => reason[locale]).join(" · ")}</span>
+          </div>
         </div>
       ) : null}
 

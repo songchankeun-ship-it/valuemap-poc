@@ -174,16 +174,14 @@ export const stockDetailCopy = {
 // ── StockConclusionHero ──
 export const conclusionHeroCopy = {
   ko: {
-    suspectBanner:
-      "가격 데이터 검증 중 — 아래 점수는 임시 계산값이며, 공식 후보·순위에서 제외됩니다.",
+    suspectBanner: "검증보류 · 임시 점수",
     nextToCheck: "추가로 확인할 메뉴",
     disclaimerMain: "매수·매도 추천이 아닌 탐색 우선순위입니다.",
     disclaimerSub:
       "아직 실험 단계 지표라 향후 수익률을 의미하지 않아요 — 결정 전 공시·재무 근거를 함께 확인하세요.",
   },
   en: {
-    suspectBanner:
-      "Price data under review — the score below is a provisional estimate and is excluded from official candidates and rankings.",
+    suspectBanner: "Under review · provisional score",
     nextToCheck: "More checks",
     disclaimerMain: "A research priority, not a buy/sell recommendation.",
     disclaimerSub:
@@ -220,7 +218,7 @@ export const priorityScoreCardCopy = {
     suspectPill: "이상값 점검 중 · 임시 점수",
     passPill: "이상값 점검 통과",
     confidenceGloss:
-      "‘필수 데이터’는 점수 계산에 필요한 값이 얼마나 채워졌는지, ‘이상값 점검’은 가격 데이터에 튀는 값이 없는지 자동 확인한 결과예요. 완성도가 높아도 원본 데이터의 정확성이나 향후 수익을 보장하지는 않습니다. 점검 중인 종목은 임시 점수라 공식 후보·순위에서 빠집니다.",
+      "‘필수 데이터’는 점수 계산에 필요한 값이 얼마나 채워졌는지, ‘이상값 점검’은 재무 지표나 하루 가격 변동이 점검 기준에 해당하는지 보여 줍니다. 점검 중에는 점수와 상대 순위를 참고용으로만 봐 주세요. 완성도가 높아도 원본 데이터의 정확성이나 향후 수익을 보장하지는 않습니다.",
   },
   en: {
     title: "Research priority",
@@ -249,7 +247,7 @@ export const priorityScoreCardCopy = {
     suspectPill: "Outlier check in progress · provisional score",
     passPill: "Passed outlier check",
     confidenceGloss:
-      "‘Required data’ is how much of the values needed to compute the score are filled in; ‘outlier check’ is an automated check for spikes in the price data. Even at high completeness, this does not guarantee source-data accuracy or future returns. Stocks still under check carry a provisional score and are left out of official candidates and rankings.",
+      "‘Required data’ measures how many score inputs are present. The outlier check flags unusual financial ratios or one-day price changes. Treat the score and relative rank as provisional during review. High completeness does not guarantee source-data accuracy or future returns.",
   },
 } as const satisfies Record<Locale, unknown>;
 

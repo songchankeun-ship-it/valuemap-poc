@@ -22,7 +22,7 @@ import { volumeWindow } from "@/lib/volumeWindow";
 import { StockPriceSummary } from "@/components/StockPriceSummary";
 import { getPriceHistory } from "@/lib/priceHistory";
 import { BeginnerReading } from "@/components/BeginnerReading";
-import { getDataWarnings, dataCompleteness } from "@/lib/dataQuality";
+import { getDataChecks, dataCompleteness } from "@/lib/dataQuality";
 import { MetricInsightCards } from "@/components/stock/MetricInsightCards";
 import { SectorComparison } from "@/components/stock/SectorComparison";
 import { StockTabs } from "@/components/StockTabs";
@@ -344,7 +344,7 @@ export default async function StockDetailPage({ params }: PageProps) {
     priceLagsGlobal && priceAsOfDigits ? formatBizDateLong(priceAsOfDigits) : null;
   // LivePrice 종가 라벨: 정상이면 전역 기준일, 지연이면 종가가 실제로 찍힌 과거 기준일.
   const livePriceAsOf = priceLagAsOf ?? globalAsOf;
-  const dataWarnings = getDataWarnings(s, priceHistory);
+  const dataChecks = getDataChecks(s, priceHistory);
   // 3개월(약 63거래일) 급등 위험 — 점수보다 먼저 노출
   let surge3m: number | null = null;
   {
@@ -409,7 +409,6 @@ export default async function StockDetailPage({ params }: PageProps) {
   });
 
   // ── 상단 결론 카드(StockConclusionHero) 입력값 ──────────────────────
-  const suspect = dataWarnings.length > 0;
   const conclusion = classifyConclusion({ momentum: s.momentum, flow: s.flow, value: s.value, vol: s.vol, surge3m, valuationUnavailable });
   const metricSignals = [
     { metric: "추세", score: s.momentum },
@@ -557,7 +556,7 @@ export default async function StockDetailPage({ params }: PageProps) {
         completeness={completeness}
         metricsVersion={dataStatus.metricsVersionLabel}
         valuationBasis={valuationBasis}
-        suspect={suspect}
+        checkReasons={dataChecks.map(({ reason, reasonEn }) => ({ ko: reason, en: reasonEn }))}
         conclusion={conclusion}
         strengths={heroStrengths}
         warnings={heroWarnings}
@@ -579,7 +578,7 @@ export default async function StockDetailPage({ params }: PageProps) {
             labelKey: "basis",
             content: (
               <>
-      <DataWarningsBanner warnings={dataWarnings} />
+      <DataWarningsBanner warnings={dataChecks.map(check => check.message)} />
 
       {/* 왜 이 점수? — 종합 점수 근거 보기(설계서 2 §5.1~5.2). 결론 다음 첫 깊이 = 근거 */}
       <ScoreBasisBreakdown basis={scoreBasis} valuationBasis={valuationBasis} />

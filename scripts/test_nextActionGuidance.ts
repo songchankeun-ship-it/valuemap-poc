@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { classifyConclusion } from "../src/lib/conclusion";
+import { getDataChecks, getDataWarnings } from "../src/lib/dataQuality";
 import { valuationBasisOf } from "../src/lib/financialEvidence";
 import { readingsOf } from "../src/lib/metricReadings";
 import { volumeWindow } from "../src/lib/volumeWindow";
@@ -40,6 +41,24 @@ check("weak risk-adjusted links to the summary/chart tab", risk.nextHref === "#s
 const neutral = classifyConclusion({ momentum: 60, flow: 60, value: 60, vol: 60 });
 check("neutral result asks for a recent disclosure check", neutral.riskNote.includes("최근 공시"));
 check("neutral result links to disclosures", neutral.nextHref === "#disclosures");
+
+const belowOne = { per: 0.33, pbr: 1, roe: 10 };
+const normalMultiples = { per: 1, pbr: 1, roe: 10 };
+check("a low PER names the multiple, not a price problem",
+  getDataChecks(belowOne).map(c => c.reason).join() === "PER 1배 미만" &&
+  getDataWarnings(belowOne)[0] === "PER 1배 미만 — 일회성 이익·자산 재평가 영향일 수 있어 본문 확인 필요");
+check("all applicable reasons remain visible in the same order",
+  getDataChecks({ per: 300, pbr: 20, roe: 80 }).map(c => c.reason).join() === "PER 300배 이상,ROE 80% 이상,PBR 20배 이상");
+check("a missing PER or exactly one does not create a low PER warning",
+  [0, 1].every(per => !getDataChecks({ ...normalMultiples, per }).length));
+const jumps = {
+  ticker: "TEST", generatedAt: "", from: "", to: "", count: 31,
+  points: Array.from({ length: 31 }, (_, i) => ({ d: String(i), c: i === 30 ? 60 : 100, v: 1 })),
+};
+check("a genuine jump shows up alone or alongside financial checks",
+  getDataChecks(normalMultiples, jumps).map(c => c.reason).join() === "하루 -40% 급변" &&
+  getDataChecks(belowOne, jumps).map(c => c.reasonEn).join() === "P/E below 1,One-day move: -40%" &&
+  getDataChecks(belowOne, jumps).map(c => c.reason).join() === "PER 1배 미만,하루 -40% 급변");
 
 check("a confirmed replacement is not measured valuation", valuationBasisOf({ per: null, pbr: null, valueNA: true }) === "three-factors");
 check("unknown weighting is not inferred from a missing multiple", valuationBasisOf({ per: 15, pbr: null }) === "unavailable");
