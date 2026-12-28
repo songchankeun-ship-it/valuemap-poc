@@ -8,12 +8,20 @@
 import { computeMarketFreshness, marketClockWindow, type MarketFreshnessState } from "../src/lib/freshness";
 import { calendarDaysSince } from "../src/lib/marketCalendar";
 import { businessDaysSince } from "../src/lib/realStocks";
+import { dataStatusByLocale } from "../src/lib/dataStatus";
 
 let failed = 0;
 function check(name: string, cond: boolean): void {
   if (!cond) {
     failed++;
     console.error(`FAIL: ${name}`);
+  }
+}
+
+// The date declared in compute_metrics.py is independent of daily file generation.
+for (const [locale, status] of Object.entries(dataStatusByLocale)) {
+  if (status.metricsVersion === "2.4") {
+    check(locale + " Metrics 2.4 effective date", status.metricsEffectiveDate === "2026.06.14");
   }
 }
 

@@ -107,6 +107,19 @@ for (const alias of ["최근 흐름", "관심 증가", "가격 부담", "출렁�
   check(`6c: beginner alias exists (${alias})`, SURFACES.stockDetail.includes(alias));
 }
 
+// Metrics 2.4 publishes the percentile, not the intermediate linear score.
+const history = read("src/app/guide/metrics/changelog/page.tsx");
+check("7a: risk-adjusted ranking compares strictly lower rounded ratios (ko)",
+  /샤프 값[\s\S]{0,120}더 낮은[\s\S]{0,60}백분위/.test(SURFACES.guide));
+check("7a: risk-adjusted ranking compares strictly lower rounded ratios (en)",
+  /Sharpe[\s\S]{0,140}strictly lower[\s\S]{0,90}percentile/i.test(SURFACES.guide));
+check("7b: no obsolete fixed range or unanimity claim",
+  !/[-−]2(?:~| to )\+2|네 각도에서 모두 우호|favorable from all four angles/.test(SURFACES.guide));
+check("7c: missing valuation uses the other three scores (ko/en)",
+  /나머지 세 지표의 평균/.test(SURFACES.guide) && /average of the other three scores/i.test(SURFACES.guide));
+check("7d: version notes distinguish volume ratio and valuation fallback",
+  /거래활성도[^.]*거래량 비율/.test(history) && /나머지 세 지표의 평균/.test(history));
+
 if (failed > 0) {
   console.error(`\n${failed} check(s) failed.`);
   process.exit(1);

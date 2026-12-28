@@ -103,22 +103,14 @@ export const VERIFICATION_SOURCES: VerificationSource[] = [
   { id: "dart", url: "https://dart.fss.or.kr/dsab001/main.do" },
 ];
 
-/** generatedAt(ISO) → "YYYY.MM.DD" (산식 적용일 파생용). 형식 불명 시 undefined. */
-function isoToDotDate(iso?: string): string | undefined {
-  if (!iso || iso.length < 10) return undefined;
-  const y = iso.slice(0, 4);
-  const mo = iso.slice(5, 7);
-  const da = iso.slice(8, 10);
-  if (!/^\d{4}$/.test(y) || !/^\d{2}$/.test(mo) || !/^\d{2}$/.test(da)) return undefined;
-  return `${y}.${mo}.${da}`;
-}
-
 // ── 파생 값 ────────────────────────────────────────────────────────────
 const asOf = dataMetadata.asOfBusinessDate; // YYYYMMDD | undefined
 const stale = isDataStale(asOf);
 const status: DataStatusKind = stale ? "delayed" : "normal";
 const statusMeta = DATA_STATUS_META[status];
 const metricsVersion = dataMetadata.metricsVersion; // "2.4" | undefined
+// scripts/compute_metrics.py에 명시된 버전별 적용일. 일일 생성 시각으로 추정하지 않는다.
+const metricsEffectiveDate = metricsVersion === "2.4" ? "2026.06.14" : undefined;
 const bizDays = businessDaysSince(asOf);
 
 // ── 도메인별 실판정 (설계서 §12 / §17.3) ────────────────────────────────
@@ -333,8 +325,7 @@ export const dataStatus = {
   metricsVersion,
   /** 전 화면 단일 표기 — "Metrics 2.4". */
   metricsVersionLabel: metricsVersion ? `Metrics ${metricsVersion}` : "Metrics —",
-  /** 산식 적용일 — 전용 필드가 없어 생성 시각에서 파생(스펙상 잔여 리스크). */
-  metricsEffectiveDate: isoToDotDate(dataMetadata.generatedAt),
+  metricsEffectiveDate,
 
   sources: DATA_SOURCES,
 
@@ -505,7 +496,7 @@ const dataStatusEn: LocalizedDataStatus = {
   universeCount: dataMetadata.count,
   metricsVersion,
   metricsVersionLabel: metricsVersion ? `Metrics ${metricsVersion}` : "Metrics —",
-  metricsEffectiveDate: isoToDotDate(dataMetadata.generatedAt),
+  metricsEffectiveDate,
   sources: DATA_SOURCES.map((s) => ({ ...s, usage: DATA_SOURCES_EN_USAGE[s.id] ?? s.usage })),
   notices: {
     investment: "OrnScore is a data tool that reduces stock-research time — not investment advice.",

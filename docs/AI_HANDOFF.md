@@ -7,6 +7,12 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-29 KST: distinguish risk percentiles from volume ratios
+
+- On 8e1bff8 the metric guide described an intermediate linear Sharpe transform as the final score. The published Metrics 2.4 generator instead ranks rounded Sharpe values using the strictly lower count over eligible stocks. On the Dec 24 snapshot this reproduced 138/138 scores. The TypeScript illustration is not the publication source.
+- Guide, FAQ and version notes explain the percentile, ties, volume ratio, unavailable valuation and why a high average can hide a weak component. Use the effective date explicitly declared by the 2.4 generator, not a changing file timestamp. Unknown versions get no inferred date. No changes to calculations, snapshot, history or jobs.
+- npm run test:score-scale, test:freshness, test:status-dimensions, test:momentum-regime and test:trading-activity passed. Local offline preflight 25/25 including build, routes 6/6 excluding performance. At 1440/390/320 px checked the risk anchor, calculation summaries, FAQ parity, version notes and source dialog. When the public version changes, recheck these explanations against the final generator, not the example implementation.
+
 ### 2026-12-28 KST: close labels on returning tabs
 
 - At 16533fe after the Dec 28 cutoff with the Dec 24 snapshot, the header warned while the footer, data dialog, finder and briefing badges still indicated normal. A tab left open before the cutoff missed the change. Price age on the status page also needs the visitor's KST date.
