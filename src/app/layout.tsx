@@ -191,6 +191,7 @@ export default function RootLayout({
                 >
                   <div className="max-w-5xl mx-auto px-3 md:px-4 py-4 md:py-6">{children}</div>
                   <AppFooter
+                    globalAsOfDate={dataStatus.globalAsOfDate}
                     globalAsOfLabel={dataStatus.globalAsOfLabel}
                     metricsVersionLabel={dataStatus.metricsVersionLabel}
                     dataStale={dataStatus.dataStale}

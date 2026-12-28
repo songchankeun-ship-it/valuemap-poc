@@ -6,8 +6,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { GlobalSearch } from "@/components/GlobalSearch";
 import { homeHeroCopy } from "@/lib/i18n";
 import { useLanguage } from "@/components/LanguageProvider";
-import { useMarketFreshness } from "@/components/trust/useMarketFreshness";
-import { marketFreshnessCopy } from "@/lib/freshness";
+import { useCloseNotice } from "@/components/trust/useMarketFreshness";
 import { HomeMarketPulse, type HomeMarketPulseData } from "./HomeMarketPulse";
 
 interface SearchStockItem {
@@ -41,11 +40,8 @@ export function HomeHero({
 }: HomeHeroProps) {
   const { locale } = useLanguage();
   const copy = homeHeroCopy[locale];
-  const f = marketFreshnessCopy[locale];
-  // 방문 시각 기준 신선도 — 전 거래일 종가만 있고 오늘 장마감 수집 전이면 "정상"으로 보이지 않게 경고 톤.
-  const freshness = useMarketFreshness(dataAsOfRaw);
-  const awaitingClose = freshness?.state === "awaiting_close" && !dataStale;
-  const dataWarn = dataStale || awaitingClose;
+  const notice = useCloseNotice(dataAsOfRaw, locale, dataStale);
+  const dataWarn = !!notice?.short;
   // 검색이 홈의 1차 동선임을 드러내는 예시 칩 — 잘 알려진 대형주를 실제 분석 풀에서만 노출(없으면 자동 제외).
   // 하드코딩된 종목명 대신 풀에서 이름을 조회해 이름/코드 불일치를 방지한다.
   const searchExamples = SEARCH_EXAMPLE_TICKERS.map((ticker) => {
@@ -62,7 +58,7 @@ export function HomeHero({
             <span className="flex items-center gap-1.5 text-[11px] text-[var(--muted)] tabular-nums">
               <span aria-hidden="true" className={"h-1.5 w-1.5 rounded-full " + (dataWarn ? "bg-amber-500" : "bg-emerald-600")} />
               {dataAsOf} {copy.marketClose}
-              {dataWarn && <span className="text-[var(--status-warn)]">{dataStale ? copy.delayed : f.awaitingShort}</span>}
+              {dataWarn && <span className="text-[var(--status-warn)]">{notice.short}</span>}
             </span>
           </div>
           <h1 className="mt-2 text-[34px] font-extrabold leading-tight text-[var(--foreground)]">{copy.brand}</h1>

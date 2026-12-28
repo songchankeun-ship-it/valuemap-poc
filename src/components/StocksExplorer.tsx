@@ -8,6 +8,7 @@ import { listSavedSearches, addSavedSearch, removeSavedSearch, consumeQueuedSave
 import { getRecentViews, type RecentView } from "@/lib/recentViews";
 import { addConditionAlert } from "@/lib/conditionAlerts";
 import { DataStatusBadge, DataLagBadge } from "@/components/trust/badges";
+import { useCloseNotice } from "@/components/trust/useMarketFreshness";
 import { StockResultsTable, deriveSignals } from "@/components/stocks/StockResultsTable";
 import { financialEvidenceCopy } from "@/lib/financialEvidence";
 import { compareValuation, DEFAULT_PBR_MAX, DEFAULT_PER_MAX, matchesValuationFilters, measuredValue, NO_MAX } from "@/lib/valuationFilters";
@@ -52,6 +53,7 @@ interface Props {
   initialQuery?: string;
   totalCount?: number;
   asOf?: string;
+  asOfRaw?: string;
   metricsVersion?: string;
   dataStale?: boolean;
   /** 가격 기준일이 전역 기준일보다 과거인(최신 배치 미반영) 종목 티커 — '데이터 지연' 배지용. */
@@ -270,10 +272,11 @@ function badgesFromConfig(c: PresetConfig, t: StocksCopyT): string[] {
   return b;
 }
 
-export function StocksExplorer({ stocks, allThemes, initialThemes, initialSector, initialQuery, totalCount, asOf, metricsVersion, dataStale, laggedTickers = [] }: Props) {
+export function StocksExplorer({ stocks, allThemes, initialThemes, initialSector, initialQuery, totalCount, asOf, asOfRaw, metricsVersion, dataStale, laggedTickers = [] }: Props) {
   const laggedSet = useMemo(() => new Set(laggedTickers), [laggedTickers]);
   const { locale } = useLanguage();
   const t = stocksCopy[locale];
+  const notice = useCloseNotice(asOfRaw, locale, dataStale);
   const saveSearchStatusCopy =
     locale === "ko"
       ? {
@@ -1061,7 +1064,7 @@ export function StocksExplorer({ stocks, allThemes, initialThemes, initialSector
           {asOf ? <span className="tabular-nums">{asOf} {t.marketCloseSuffix}</span> : null}
           {metricsVersion ? <><span aria-hidden>·</span><span>{t.metricsPrefix} {metricsVersion}</span></> : null}
           <span aria-hidden>·</span>
-          <DataStatusBadge tone={dataStale ? "delayed" : "normal"} label={dataStale ? t.dataStaleLabel : t.dataNormalLabel} />
+          <DataStatusBadge tone={notice?.tone ?? "normal"} label={notice?.label ?? t.dataNormalLabel} />
           <span aria-hidden>·</span>
           <span className="inline-flex items-center border-l border-zinc-200 pl-2 dark:border-zinc-700">{t.notAdvice}</span>
           <span aria-hidden>·</span>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { dataMetadata, allThemes, formatBizDateLong, formatBizDateMobile, businessDaysSince, isDataStale } from "@/lib/realStocks";
+import { dataMetadata, allThemes, formatBizDateLong, formatBizDateMobile, isDataStale } from "@/lib/realStocks";
 import { getAllStocks } from "@/lib/mockData";
 import { compositeOf } from "@/lib/score";
 import { createClient } from "@/lib/supabase/server";
@@ -51,7 +51,6 @@ async function getUserEmail(): Promise<string | null> {
 export async function AppHeader() {
   const businessDate = formatBizDateLong(dataMetadata.asOfBusinessDate);
   const businessDateShort = formatBizDateMobile(dataMetadata.asOfBusinessDate);
-  const bizDaysSince = businessDaysSince(dataMetadata.asOfBusinessDate);
   const isStale = isDataStale(dataMetadata.asOfBusinessDate);
 
   const stocks = getAllStocks().map((s) => ({
@@ -95,7 +94,6 @@ export async function AppHeader() {
         businessDate={businessDate}
         businessDateShort={businessDateShort}
         businessDateRaw={dataMetadata.asOfBusinessDate ?? ""}
-        bizDaysSince={bizDaysSince}
         isStale={isStale}
         hasData={businessDate !== "데이터 준비 중"}
         metricsVersionLabel={dataStatus.metricsVersionLabel}

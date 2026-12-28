@@ -9,8 +9,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { headerBarCopy } from "@/lib/copy/trust";
 import { MetricsVersionBadge } from "./trust/badges";
 import { LocalizedDataTrustModal } from "./trust/TrustLayer";
-import { useMarketFreshness } from "./trust/useMarketFreshness";
-import { marketFreshnessCopy } from "@/lib/freshness";
+import { useCloseNotice } from "./trust/useMarketFreshness";
 import type { LocalizedDataStatus } from "@/lib/dataStatus";
 import type { Locale } from "@/lib/i18n";
 
@@ -18,7 +17,6 @@ export function HeaderDataBar({
   businessDate,
   businessDateShort,
   businessDateRaw,
-  bizDaysSince,
   isStale,
   hasData,
   metricsVersionLabel,
@@ -28,7 +26,6 @@ export function HeaderDataBar({
   businessDateShort: string;
   /** 데이터 기준일 YYYYMMDD (방문 시각 기준 신선도 계산용). */
   businessDateRaw: string;
-  bizDaysSince: number | null;
   isStale: boolean;
   hasData: boolean;
   metricsVersionLabel: string;
@@ -36,12 +33,8 @@ export function HeaderDataBar({
 }) {
   const { locale } = useLanguage();
   const t = headerBarCopy[locale];
-  const f = marketFreshnessCopy[locale];
-  // 방문 시각 기준 신선도 — 마운트 전에는 null(빌드 시각으로 굳지 않도록).
-  const freshness = useMarketFreshness(businessDateRaw);
-  // 전 거래일 종가만 있고 오늘 장마감 데이터 수집 전이면, isStale이 아니어도 "정상"으로 보이지 않게 경고 톤.
-  const awaitingClose = hasData && freshness?.state === "awaiting_close" && !isStale;
-  const warn = isStale || awaitingClose;
+  const notice = useCloseNotice(businessDateRaw, locale, isStale);
+  const warn = hasData && !!notice?.short;
   return (
     <div className="ui-status-strip" data-state={warn ? "warn" : "ok"}>
       <div className="flex items-center justify-end px-3 py-1.5 text-[10px] md:px-4 md:text-[11px]">
@@ -61,10 +54,8 @@ export function HeaderDataBar({
                   <strong className={"tabular-nums " + (warn ? "text-amber-900 dark:text-amber-100" : "text-zinc-900 dark:text-zinc-100")}>{businessDate}</strong>
                   <span className="text-zinc-600 dark:text-zinc-300"> {t.marketClose}</span>
                 </span>
-                {isStale && bizDaysSince !== null ? (
-                  <span className="ml-1.5 font-semibold">{t.bizDaysAgo(bizDaysSince)}</span>
-                ) : awaitingClose ? (
-                  <span className="ml-1.5 font-semibold">· {f.awaitingShort}</span>
+                {notice?.short ? (
+                  <span className="ml-1.5 font-semibold">· {notice.short}</span>
                 ) : null}
               </>
             ) : (

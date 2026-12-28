@@ -31,6 +31,15 @@ export interface MarketFreshness {
  */
 export const COLLECTION_CUTOFF_MINUTES = 19 * 60 + 30; // 19:30 KST
 
+// Only these two clock boundaries can change a date-only freshness verdict.
+export function marketClockWindow(now: number) {
+  const midnight = kstDay(new Date(now)).getTime() - 9 * 3_600_000;
+  const cutoff = midnight + COLLECTION_CUTOFF_MINUTES * 60_000;
+  return now < cutoff
+    ? { start: midnight, next: cutoff }
+    : { start: cutoff, next: midnight + 86_400_000 };
+}
+
 /** Before the existing 19:30 cutoff only the prior close is required. */
 export function computeMarketFreshness(asOf: string | undefined, now: Date): MarketFreshness {
   const asOfDate = marketDay(asOf);
@@ -71,26 +80,32 @@ export const marketFreshnessCopy = {
     /** 배지 소형 라벨(신선도 = awaiting_close). */
     awaitingBadge: "전 거래일 기준",
     /** 헤더/홈 짧은 보조 문구. */
-    awaitingShort: "오늘 마감 수집 전",
+    awaitingShort: "오늘 마감 미반영",
     /** /status 등 한 줄 설명. */
-    awaitingNote: "오늘 장마감 데이터 수집 전",
+    awaitingNote: "오늘 종가 미반영",
     awaitingDetail:
-      "지금 표시된 가격·점수는 전 거래일 종가 기준입니다. 오늘 장마감 데이터는 장 종료 후 배치에서 반영됩니다.",
+      "표시된 가격과 점수는 전 거래일 종가 기준입니다. 오늘 종가는 아직 이 화면에 반영되지 않았습니다.",
+    delayedBadge: "갱신 지연",
+    delayedDetail: "최근 거래일 종가가 반영되지 않았습니다. 표시된 기준일을 확인해 주세요.",
+    checkDate: "기준일 확인",
     freshShort: "최신 거래일 반영",
     staleNote: "갱신 지연 · 확인 필요",
     /** 파이프라인 정상 ≠ 최신 시세 — 신뢰 분리 핵심 문구. */
     pipelineVsLatest:
-      "‘데이터 정상’은 생성 파이프라인이 정상 동작했다는 뜻이며, 표시된 가격이 실시간 최신 시세라는 의미는 아닙니다.",
+      "가격과 점수는 표시된 기준일의 종가로 계산합니다. 실시간 시세나 자동 저장 결과를 나타내지 않습니다.",
   },
   en: {
     awaitingBadge: "Prior trading day",
     awaitingShort: "today's close pending",
-    awaitingNote: "Today's market-close data not yet collected",
+    awaitingNote: "Today's close not yet reflected",
     awaitingDetail:
-      "The prices and scores shown are from the previous trading day's close. Today's market-close data is applied in the after-close batch.",
+      "Prices and scores reflect the previous trading day's close, not today's close.",
+    delayedBadge: "Update delayed",
+    delayedDetail: "The latest close is not reflected here. Check the displayed date.",
+    checkDate: "Check date",
     freshShort: "Latest trading day reflected",
     staleNote: "Update delayed · needs review",
     pipelineVsLatest:
-      "“Data normal” means the generation pipeline ran without failure; it does not mean the prices shown are the latest real-time quote.",
+      "Prices and scores reflect the displayed closing date, not live quotes or confirmation of storage.",
   },
 } as const satisfies Record<Locale, unknown>;

@@ -133,13 +133,13 @@ export function buildStatusDimensions(
       (input.price.stale
         ? " · update may be delayed"
         : input.price.awaitingClose
-          ? " · today's close not yet collected"
+          ? " · today's close not yet reflected"
           : "")
     : `${input.price.asOfLabel} 장마감 기준${input.price.ageLabel}` +
       (input.price.stale
         ? " · 갱신 지연 가능"
         : input.price.awaitingClose
-          ? " · 오늘 마감 수집 전"
+          ? " · 오늘 마감 미반영"
           : "");
 
   // A successful calculation does not make its market-close input current.

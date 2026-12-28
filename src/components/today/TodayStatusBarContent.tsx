@@ -2,6 +2,7 @@
 
 import { DataStatusBadge, AsOfDateBadge, MetricsVersionBadge } from "@/components/trust/badges";
 import { useLanguage } from "@/components/LanguageProvider";
+import { useCloseNotice } from "@/components/trust/useMarketFreshness";
 import { todayStatusBarCopy } from "@/lib/copy/status";
 import type { LocalizedDataStatus } from "@/lib/dataStatus";
 import type { Locale } from "@/lib/i18n";
@@ -33,6 +34,7 @@ export function TodayStatusBarContent({
   const { locale } = useLanguage();
   const t = todayStatusBarCopy[locale];
   const ds = dataStatusByLocale[locale];
+  const notice = useCloseNotice(ds.globalAsOfDate, locale, ds.dataStale);
 
   return (
     <section
@@ -41,7 +43,7 @@ export function TodayStatusBarContent({
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] md:text-xs">
         <Field label={t.dataStatus}>
-          <DataStatusBadge tone={ds.statusTone} label={ds.statusLabel} className="font-semibold" />
+          <DataStatusBadge tone={notice?.tone ?? ds.statusTone} label={notice?.label ?? ds.statusLabel} className="font-semibold" />
         </Field>
         <Divider />
         <Field label={t.priceBasis}>

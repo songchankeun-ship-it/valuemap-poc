@@ -7,6 +7,12 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-28 KST: close labels on returning tabs
+
+- At 16533fe after the Dec 28 cutoff with the Dec 24 snapshot, the header warned while the footer, data dialog, finder and briefing badges still indicated normal. A tab left open before the cutoff missed the change. Price age on the status page also needs the visitor's KST date.
+- Keep the existing UI cutoff (19:30 KST, separate from the 19:00 operations check). Re-evaluate the displayed date at the cutoff, midnight, visibility changes and page restoration, with one shared timer and no polling. A previous close says nothing about the cause of a delay. Do not infer DART availability or score persistence from the calculation date. No data, schedule, storage, analytics or score changes.
+- Test with npm run test:freshness and npm run test:status-dimensions. Checked Dec 28 19:29 to 19:30 and restored Dec 29 tabs using a controlled clock. Home, watchlist, stocks, today and status at 1440/390/320 px: all 15 local checks agreed, including the source dialog at 320 px. Offline preflight 25/25 with build, local routes 6/6 excluding performance. A successful label test is not a refresh or a storage receipt.
+
 ### 2026-12-28 KST: same-path stock searches
 
 - On 0805ab6, using header search while already on /stocks changed the URL but left the previous tickers on screen. Reapply the incoming query, themes and sector when those values change, not when a ref or hash changes. Do not remount the saved-search reader. Close drafts for the old conditions without submitting them. Existing saved lists and the comparison basket must survive.

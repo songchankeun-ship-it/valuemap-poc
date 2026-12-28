@@ -88,13 +88,13 @@ export const statusCopy = {
     sources: {
       price: { name: "가격·지표 (Naver Finance 전달 · FDR 수집)", detail: "장마감 배치 · 권리 검토 중 · 기존 무료 베타만" },
       quote: { name: "종목 표시 가격 (공개 장마감 종가)", detail: "별도 실시간 조회 없음 · 화면에 기준일 표시" },
-      disclosure: { name: "공시 (DART)", detail: "DART 연동 상태: 정상" },
+      disclosure: { name: "공시 (DART)", detail: "공시 화면에서 조회 범위와 원문을 확인하세요." },
       alert: {
         name: "KRX 시장경보",
         detailActive: (n: number) => `활성 ${n}종목`,
         detailIdle: "보류 — 무료 공식 소스 없음(인프라만 준비)",
       },
-      scores: { name: "점수 변화 기록", detail: "장 마감 후 자동 저장" },
+      scores: { name: "점수 변화 기록", detail: "종가 공개 후 저장을 시도합니다. 이 화면에서는 저장 완료 여부를 확인할 수 없습니다." },
     },
 
     // 원본 소스 직접 확인 (evidence cockpit)
@@ -189,13 +189,13 @@ export const statusCopy = {
     sources: {
       price: { name: "Price · metrics (Delivered via Naver Finance · collected by FDR)", detail: "Market-close batch · rights under review · existing free beta only" },
       quote: { name: "Displayed price (published market close)", detail: "No separate live quote request · as-of date shown on screen" },
-      disclosure: { name: "Disclosures (DART)", detail: "DART connection: active" },
+      disclosure: { name: "Disclosures (DART)", detail: "Check coverage and original filings on the disclosures page." },
       alert: {
         name: "KRX market alerts",
         detailActive: (n: number) => `${n} stocks active`,
         detailIdle: "On hold — no free official source (infrastructure only)",
       },
-      scores: { name: "Score-change records", detail: "Saved automatically after market close" },
+      scores: { name: "Score-change records", detail: "Saving is attempted after closing prices are published. This page does not verify storage." },
     },
 
     // Verify at the original source (evidence cockpit)

@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
+import { useCloseNotice } from "./trust/useMarketFreshness";
 
 type AppFooterProps = {
+  globalAsOfDate: string | undefined;
   globalAsOfLabel: string;
   metricsVersionLabel: string;
   dataStale: boolean;
@@ -11,12 +13,14 @@ type AppFooterProps = {
 };
 
 export function AppFooter({
+  globalAsOfDate,
   globalAsOfLabel,
   metricsVersionLabel,
   dataStale,
   commitSha,
 }: AppFooterProps) {
-  const { copy } = useLanguage();
+  const { copy, locale } = useLanguage();
+  const notice = useCloseNotice(globalAsOfDate, locale, dataStale);
 
   return (
     <footer className="max-w-5xl mx-auto px-3 md:px-4 pb-10 pt-3 mt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-zinc-600 dark:text-zinc-300">
@@ -31,12 +35,12 @@ export function AppFooter({
       <Link
         href="/status"
         className={
-          (dataStale
+          (notice?.tone === "limited" ? "text-zinc-600 dark:text-zinc-300" : notice
             ? "text-amber-700 dark:text-amber-300"
             : "text-emerald-700 dark:text-emerald-300") + " inline-flex min-h-8 items-center hover:underline"
         }
       >
-        {copy.footer.dataStatus} {dataStale ? copy.footer.dataStale : copy.footer.dataNormal}
+        {copy.footer.dataStatus} {notice?.label ?? copy.footer.dataNormal}
       </Link>
       <span>·</span>
       <span>{copy.footer.disclaimer}</span>

@@ -186,6 +186,7 @@ export default async function StocksPage({ searchParams }: PageProps) {
         initialQuery={typeof q === "string" ? q : ""}
         totalCount={stocks.length}
         asOf={formatBizDateLong(dataMetadata.asOfBusinessDate)}
+        asOfRaw={dataMetadata.asOfBusinessDate}
         metricsVersion={dataMetadata.metricsVersion}
         dataStale={isDataStale(dataMetadata.asOfBusinessDate)}
         laggedTickers={laggedTickers}

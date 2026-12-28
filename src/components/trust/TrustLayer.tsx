@@ -15,6 +15,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { trustModalCopy } from "@/lib/copy/trust";
 import { DataStatusBadge, AsOfDateBadge, MetricsVersionBadge } from "./badges";
 import { trapTabKey } from "@/lib/focusTrap";
+import { useCloseNotice } from "./useMarketFreshness";
 
 const TONE_RING: Record<DataStatusKind, string> = {
   normal: "border-emerald-200 dark:border-emerald-900",
@@ -92,6 +93,7 @@ export function DataTrustModal({
   const { locale } = useLanguage();
   const t = trustModalCopy[locale];
   const [open, setOpen] = useState(false);
+  const notice = useCloseNotice(status.globalAsOfDate, locale, status.dataStale);
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -167,12 +169,17 @@ export function DataTrustModal({
                 </div>
               </Section>
 
+              <Section title={t.secStatus}>
+                <DataStatusBadge tone={notice?.tone ?? status.statusTone} label={notice?.label ?? status.statusLabel} />
+                <div className="text-[12px] text-zinc-600 dark:text-zinc-300 mt-0.5">{notice?.detail ?? status.statusMeaning}</div>
+              </Section>
+
               <Section title={t.secSources}>
-                <ul className="space-y-1">
+                <ul className="space-y-2">
                   {status.sources.map((s) => (
-                    <li key={s.id} className="flex gap-1.5">
-                      <strong className="shrink-0 text-zinc-800 dark:text-zinc-100">{s.label}</strong>
-                      <span className="text-zinc-500 dark:text-zinc-400">{s.usage}</span>
+                    <li key={s.id} className="break-words">
+                      <strong className="block text-zinc-800 dark:text-zinc-100">{s.label}</strong>
+                      <span className="block text-[12px] text-zinc-600 dark:text-zinc-300">{s.usage}</span>
                     </li>
                   ))}
                 </ul>
@@ -188,11 +195,6 @@ export function DataTrustModal({
                 <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">{t.metricsDesc}</div>
               </Section>
 
-              <Section title={t.secStatus}>
-                <DataStatusBadge tone={status.statusTone} label={status.statusLabel} />
-                <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">{status.statusMeaning}</div>
-              </Section>
-
               <Section title={t.secLimits}>
                 <ul className="space-y-1 text-[12px] text-zinc-600 dark:text-zinc-300">
                   <li>· {status.limits.disclosure}</li>
@@ -200,7 +202,7 @@ export function DataTrustModal({
                 </ul>
               </Section>
 
-              <div className={"rounded-lg border bg-zinc-50/70 dark:bg-zinc-800/40 px-3 py-2 " + TONE_RING[status.statusTone]}>
+              <div className={"rounded-lg border bg-zinc-50/70 dark:bg-zinc-800/40 px-3 py-2 " + TONE_RING[notice?.tone ?? status.statusTone]}>
                 <div className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400 mb-0.5">{t.secNotice}</div>
                 <p className="text-[12px] text-zinc-600 dark:text-zinc-300 leading-relaxed">{status.notices.investment}</p>
               </div>
@@ -220,13 +222,14 @@ export function DataTrustModal({
 export function DataTrustBar({ status }: { status: LocalizedDataStatus }) {
   const { locale } = useLanguage();
   const t = trustModalCopy[locale];
+  const notice = useCloseNotice(status.globalAsOfDate, locale, status.dataStale);
   return (
     <div className="flex items-center justify-between gap-2 text-[11px]">
       {/* 데스크톱 */}
       <div className="hidden sm:flex items-center gap-1.5 min-w-0 text-zinc-600 dark:text-zinc-300">
         <AsOfDateBadge label={status.globalAsOfLabel} />
         <span className="text-zinc-300 dark:text-zinc-600">·</span>
-        <DataStatusBadge tone={status.statusTone} label={status.statusLabel} />
+        <DataStatusBadge tone={notice?.tone ?? status.statusTone} label={notice?.label ?? status.statusLabel} />
         <span className="text-zinc-300 dark:text-zinc-600">·</span>
         <MetricsVersionBadge label={status.metricsVersionLabel} />
         <span className="hidden md:inline-flex ml-1">
@@ -238,7 +241,7 @@ export function DataTrustBar({ status }: { status: LocalizedDataStatus }) {
         <strong className="tabular-nums text-zinc-900 dark:text-zinc-100">{status.marketDateLabel}</strong>
         <span className="text-zinc-600 dark:text-zinc-300">{t.marketClose}</span>
         <span className="text-zinc-300 dark:text-zinc-600">·</span>
-        <DataStatusBadge tone={status.statusTone} label={status.statusLabel} />
+        <DataStatusBadge tone={notice?.tone ?? status.statusTone} label={notice?.label ?? status.statusLabel} />
       </div>
       <DataTrustModal status={status} triggerClassName="shrink-0" />
     </div>

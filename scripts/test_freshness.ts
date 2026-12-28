@@ -5,7 +5,7 @@
 // - 금요일 장마감 이후(수집 컷오프 경과) 전 거래일 데이터만 있으면 awaiting_close(경미), 정상 아님.
 // - 오늘 종가가 반영됐거나 아직 장중/컷오프 전이면 fresh.
 // - 2영업일 이상 뒤처지면 stale(파이프라인 지연).
-import { computeMarketFreshness, type MarketFreshnessState } from "../src/lib/freshness";
+import { computeMarketFreshness, marketClockWindow, type MarketFreshnessState } from "../src/lib/freshness";
 import { calendarDaysSince } from "../src/lib/marketCalendar";
 import { businessDaysSince } from "../src/lib/realStocks";
 
@@ -71,6 +71,20 @@ check("one missing real session still flagged on closure", state("20261229", kst
 check("two missed closes", state("20261229", kst(2027, 1, 4, 19, 30)) === "stale");
 check("invalid date cannot roll forward", state("20260231", kst(2026, 3, 3, 10, 0)) === "unknown");
 check("next Monday counts once", businessDaysSince("20261224", kst(2026, 12, 28, 0, 0)) === 1);
+
+// The shared browser clock must not retain a green badge through cutoff or midnight.
+for (const [at, next, wanted] of [
+  ["2026-12-28T19:29:59.999", "2026-12-28T19:30", "fresh"],
+  ["2026-12-28T19:30", "2026-12-29T00:00", "awaiting_close"],
+  ["2026-12-28T23:59:59.999", "2026-12-29T00:00", "awaiting_close"],
+  ["2026-12-29T00:00", "2026-12-29T19:30", "stale"],
+  ["2026-12-29T19:30", "2026-12-30T00:00", "stale"],
+] as const) {
+  const when = Date.parse(at + "+09:00");
+  const window = marketClockWindow(when);
+  check(at + " next change", window.start <= when && window.next === Date.parse(next + "+09:00"));
+  check(at + " live status", state("20261224", new Date(window.start)) === wanted);
+}
 
 if (failed > 0) {
   console.error(`\n${failed} assertion(s) failed.`);
