@@ -7,6 +7,12 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-29 KST: separate risk-adjusted performance from observed losses
+
+- A low Sharpe percentile does not imply high volatility. On the Dec 28 snapshot, 37 of 56 stocks scoring under 40 had below-median annualized volatility. The score breakdown and summary now show peak-to-trough drawdown and worst daily return separately from the inputs to the score. Both use the same published close window, not the selected chart range. Missing values are not zeros.
+- Keep the tooltip inside narrow screens: its right edge previously reached 346px on a 320px viewport. Checked all five score explanations, resizing, and the two risk readings in both tabs for 005930, 088980 and 033780 at 1440/390/320px against the public snapshot. All 138 records matched through the app adapter.
+- Run npx tsx scripts/test_riskObservations.ts for boundary, missing-data and score-independence cases. Offline preflight 25/25 including build and local routes 6/6 excluding performance passed. No formula, public snapshot, history or collection changes.
+
 ### 2026-12-29 KST: distinguish risk percentiles from volume ratios
 
 - On 8e1bff8 the metric guide described an intermediate linear Sharpe transform as the final score. The published Metrics 2.4 generator instead ranks rounded Sharpe values using the strictly lower count over eligible stocks. On the Dec 24 snapshot this reproduced 138/138 scores. The TypeScript illustration is not the publication source.

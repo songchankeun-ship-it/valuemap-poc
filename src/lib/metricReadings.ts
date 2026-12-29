@@ -92,18 +92,18 @@ export function readValue(score: number, per: number, pbr: number): Reading {
 export function readVol(score: number): Reading {
   const r: Reading = { label: "위험조정", score, emoji: "⚖️", meaning: "", action: "", tone: "watch" };
   if (score >= 70) {
-    r.meaning = "관측 기간엔 주가 출렁임 대비 수익 효율이 좋은 편이었어요";
-    r.action = "안전 점수가 아님 · 출렁임이 작다는 뜻도 아님 — 실제 일간 변동·최대낙폭도 함께 확인";
+    r.meaning = "과거 변동성 대비 초과수익이 높은 편이에요.";
     r.tone = "good";
   } else if (score >= 40) {
-    r.meaning = "출렁임과 수익률이 무난하게 균형을 이룬 편이에요";
-    r.action = "특별히 안정적이지도 위험하지도 않음 — 다른 지표로 판단";
+    r.meaning = Math.round(score) === 50
+      ? "변동성 대비 초과수익을 비교하는 점수예요. 계산할 수 없을 때도 50점으로 표시돼요."
+      : "과거 변동성 대비 초과수익이 비교 대상의 중간 구간에 있어요.";
     r.tone = "watch";
   } else {
-    r.meaning = "주가 출렁임(변동성)이 큰 편이에요";
-    r.action = "오르내림 폭이 큰 구간 — 실제 일간 변동·최대낙폭과 본인이 견딜 범위를 함께 확인";
+    r.meaning = "과거 변동성 대비 초과수익이 낮은 편이에요. 주가가 크게 흔들렸다는 뜻은 아니에요.";
     r.tone = "caution";
   }
+  r.action = "안전도는 점수로 알 수 없어요. 최대낙폭과 최악의 하루를 함께 보세요.";
   return r;
 }
 

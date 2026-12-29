@@ -1,5 +1,5 @@
 // 종합 점수 근거(설계서 2 §5.1~5.2) 표시 파생 — 순수 함수.
-// 4지표 점수·실데이터(수익률/거래량 추세/PER·PBR·ROE·업종 상대/변동성·낙폭·Sharpe)를
+// 4지표 점수·실데이터(수익률/거래량 추세/PER·PBR·ROE·업종 상대/변동성·Sharpe)를
 // "왜 이 점수가 나왔는지" 근거 factor로 변환한다.
 // ⚠️ 점수 계산식(score.ts/metrics.ts/sector.ts)은 절대 건드리지 않는다 — 표시 파생만.
 // ⚠️ 없는 데이터는 지어내지 않고 missingNote("추후 데이터 축적 후 제공")로 분리한다.
@@ -53,6 +53,14 @@ export interface BasisPart {
 export interface ScoreBasis {
   composite: number;
   parts: BasisPart[];
+  risk: ObservedRisk | null;
+}
+
+export interface ObservedRisk {
+  days: number | null;
+  annualStd: number | null;
+  maxDrawdown: number | null;
+  worstDay: number | null;
 }
 
 export interface MetricRank {
@@ -70,11 +78,26 @@ export interface ScoreBasisInput {
   roe: number;
   total: number;
   returns?: { r1m?: number; r3m?: number; r6m?: number } | null;
-  volStats?: { annualStd?: number; maxDrawdown?: number; sharpe?: number; days?: number } | null;
+  volStats?: (Partial<ObservedRisk> & { sharpe?: number }) | null;
   flowStats?: { ratio?: number } | null;
   /** sectorValueScore() 결과(score<0이면 표본 부족). */
   sectorValue: { score: number; sector: string; peers: number };
   ranks: { momentum: MetricRank; flow: MetricRank; value: MetricRank; vol: MetricRank };
+}
+
+// Both tabs show the same published window, independent of the chart's selected range.
+function observedRisk(stats: ScoreBasisInput["volStats"]): ObservedRisk | null {
+  if (!stats) return null;
+  const { days, annualStd, maxDrawdown, worstDay } = stats;
+  const valid = (v: number | null | undefined, min: number): v is number =>
+    v != null && Number.isFinite(v) && v >= min;
+  const risk = {
+    days: valid(days, 2) && Number.isSafeInteger(days) ? days : null,
+    annualStd: valid(annualStd, 0) ? annualStd : null,
+    maxDrawdown: valid(maxDrawdown, -100) && maxDrawdown <= 0 ? maxDrawdown : null,
+    worstDay: valid(worstDay, -100) ? worstDay : null,
+  };
+  return risk.annualStd == null && risk.maxDrawdown == null && risk.worstDay == null ? null : risk;
 }
 
 /** 부호 있는 퍼센트 문자열(없으면 null). */
@@ -155,14 +178,12 @@ export function buildScoreBasis(input: ScoreBasisInput): ScoreBasis {
   }
   const valueMissing = "PER·PBR이 결측(적자 등)이라 밸류 근거 수치를 표시할 수 없습니다.";
 
-  // ── 위험조정: 변동성·낙폭·Sharpe 중 존재하는 값만 ─────────────
+  // 낙폭과 최악의 하루는 샤프 점수의 입력이 아니라 별도 관측값이다.
+  const risk = observedRisk(volStats);
   const volFactors: BasisFactor[] = [];
-  if (volStats) {
-    if (volStats.annualStd != null && Number.isFinite(volStats.annualStd)) volFactors.push({ label: "연환산 변동성", value: volStats.annualStd.toFixed(1) + "%" });
-    if (volStats.maxDrawdown != null && Number.isFinite(volStats.maxDrawdown)) volFactors.push({ label: "최대낙폭", value: volStats.maxDrawdown.toFixed(1) + "%" });
-    if (volStats.sharpe != null && Number.isFinite(volStats.sharpe)) volFactors.push({ label: "Sharpe", value: volStats.sharpe.toFixed(2) });
-  }
-  const volMissing = "변동성·낙폭·Sharpe 통계가 아직 없어 추후 데이터 축적 후 제공합니다.";
+  if (risk?.annualStd != null) volFactors.push({ label: "연환산 변동성", value: risk.annualStd.toFixed(1) + "%" });
+  if (volStats?.sharpe != null && Number.isFinite(volStats.sharpe)) volFactors.push({ label: "Sharpe", value: volStats.sharpe.toFixed(2) });
+  const volMissing = "변동성과 샤프 값을 확인할 수 없어요.";
 
   // 모멘텀 국면 — 1·3·6개월 수익률 부호로만 결정적 분류(점수 계산과 무관). 장·단기 대비를
   // 한 문장 해석으로 뭉개지 않도록 추세 파트에만 붙여 표시한다.
@@ -181,5 +202,6 @@ export function buildScoreBasis(input: ScoreBasisInput): ScoreBasis {
   return {
     composite: Math.round(compositeOf({ momentum, flow, value, vol })),
     parts,
+    risk,
   };
 }

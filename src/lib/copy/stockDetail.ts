@@ -47,6 +47,11 @@ export const stockDetailCopy = {
       annualVol: "연환산 변동성",
       maxDrawdown: "최대낙폭",
       worstDay: "최악의 하루",
+      peakToLow: "고점에서 이후 저점까지",
+      lowestDaily: "하루 등락률 중 최저",
+      windowUnknown: "관측 기간 미확인",
+      closes: "종가 기준",
+      unavailable: "자료 없음",
       note: "위험조정 점수가 높아도 절대 변동성이 낮거나 향후 하락 위험이 작다는 의미는 아닙니다.",
     },
     dataBasis: {
@@ -128,6 +133,11 @@ export const stockDetailCopy = {
       annualVol: "Annualized volatility",
       maxDrawdown: "Max drawdown",
       worstDay: "Worst day",
+      peakToLow: "Peak to subsequent low",
+      lowestDaily: "Lowest daily return",
+      windowUnknown: "Unknown observation period",
+      closes: "Closing prices",
+      unavailable: "No data",
       note: "A high risk-adjusted score does not mean low absolute volatility or a small chance of future declines.",
     },
     dataBasis: {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { HelpCircle } from "lucide-react";
 
 export type ScoreKind = "composite" | "momentum" | "flow" | "value" | "vol";
@@ -44,10 +44,10 @@ const EXPLANATIONS: Record<ScoreKind, ScoreExplanation> = {
   },
   vol: {
     title: "위험조정 · 과거 수익-변동성 효율",
-    oneLine: "과거 수익을 변동성으로 나눈 효율 — 안전(저위험) 점수가 아닙니다.",
-    detail: "관측 기간에 '출렁임 대비 얼마나 효율적으로 벌었나'를 봅니다(Sharpe 유사). 같은 수익률이어도 출렁임이 적으면 점수가 높음. 점수가 높다고 변동성이 작거나 안전하다는 뜻은 아닙니다.",
-    howToRead: "70 이상은 과거 변동성 대비 수익 효율이 좋았던 구간 — 앞으로의 안전을 보장하지 않습니다. 30 이하는 변동성 대비 수익이 부진.",
-    caveat: "이 점수는 '안전' 지표가 아니에요 — 실제 위험은 아래 '위험 상세'의 절대 변동성·최대낙폭으로 함께 확인하세요. 표본 기간이 짧거나 거래가 적으면 변동성이 낮아 보이는 착시도 생길 수 있어요.",
+    oneLine: "변동성 대비 초과수익을 비교한 값으로, 안전 점수가 아닙니다.",
+    detail: "80점이면 계산 가능한 종목 중 약 80%가 이 종목보다 샤프 값이 낮습니다. 동점은 낮은 쪽에 세지 않습니다.",
+    howToRead: "낮은 점수가 큰 변동을 뜻하지는 않습니다. ‘위험 상세’의 최대낙폭과 최악의 하루는 점수와 별개입니다.",
+    caveat: "계산할 수 없어도 50점으로 표시합니다. 요약 탭에서 지표 상세를 펼쳐 관측값을 확인하세요.",
   },
 };
 
@@ -60,6 +60,22 @@ interface Props {
 export function ScoreTooltip({ kind, inline = true, size = "sm" }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+
+  // Labels can start near the right edge, including in the last metric column.
+  useLayoutEffect(() => {
+    const anchor = ref.current;
+    const panel = dialog.current;
+    if (!open || !anchor || !panel) return;
+    const align = () => {
+      const x = anchor.getBoundingClientRect().left;
+      const limit = document.documentElement.clientWidth - panel.offsetWidth - 12;
+      panel.style.left = Math.max(12, Math.min(x, limit)) - x + "px";
+    };
+    align();
+    window.addEventListener("resize", align);
+    return () => window.removeEventListener("resize", align);
+  }, [open]);
 
   // 바깥 클릭 시 닫기
   useEffect(() => {
@@ -101,12 +117,13 @@ export function ScoreTooltip({ kind, inline = true, size = "sm" }: Props) {
 
       {open ? (
         <div
+          ref={dialog}
           className="absolute z-50 top-full left-0 mt-1.5 w-72 max-w-[80vw] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-lg shadow-xl p-3.5 text-left"
           role="dialog"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-baseline justify-between mb-1.5 gap-2">
-            <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">{exp.title}</h4>
+            <h4 className="text-balance break-keep text-sm font-bold text-zinc-900 dark:text-zinc-100">{exp.title}</h4>
             <button
               type="button"
               onClick={() => setOpen(false)}

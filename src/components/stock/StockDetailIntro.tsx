@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { stockDetailCopy, priceBasisLagCopy } from "@/lib/copy/stockDetail";
 import { financialEvidenceCopy } from "@/lib/financialEvidence";
+import type { ObservedRisk } from "@/lib/scoreBasis";
 
 /**
  * 종목 상세 서버 페이지가 직접 그리던 한글 JSX 블록을 다국어로 옮긴 클라이언트 자식들.
@@ -73,42 +74,50 @@ export function MetricsDetailsSection({ children }: { children: ReactNode }) {
   );
 }
 
-// 위험 상세 카드 — 연환산 변동성·최대낙폭·최악의 하루(서버 계산값 props).
-export function RiskDetailCard({
-  days,
-  annualStd,
-  maxDrawdown,
-  worstDay,
-}: {
-  days: number;
-  annualStd: number | null;
-  maxDrawdown: number | null;
-  worstDay: number | null;
-}) {
+export function RiskObservations({ risk }: { risk: ObservedRisk }) {
   const { locale } = useLanguage();
   const t = stockDetailCopy[locale].riskDetail;
+  const period = risk.days == null ? t.windowUnknown : `${t.observedPrefix} ${risk.days}${locale === "ko" ? "" : " "}${t.observedSuffix}`;
+  return (
+    <div className="space-y-1.5 border-t border-zinc-200 pt-2 dark:border-zinc-700">
+      <p className="flex flex-wrap justify-between gap-x-2 text-[11px] text-zinc-600 dark:text-zinc-300">
+        <span className="font-medium">{t.subtitle}</span>
+        <span className="tabular-nums">{period} · {t.closes}</span>
+      </p>
+      <dl className="grid grid-cols-2 divide-x divide-zinc-200 dark:divide-zinc-700">
+        {([
+          [t.maxDrawdown, t.peakToLow, risk.maxDrawdown],
+          [t.worstDay, t.lowestDaily, risk.worstDay],
+        ] as const).map(([label, description, value]) => (
+          <div key={label} className="flex min-w-0 flex-col justify-between first:pr-2 last:pl-3">
+            <dt className="text-xs font-medium text-zinc-800 dark:text-zinc-100">
+              {label}
+              <span className="block text-[11px] font-normal text-zinc-600 dark:text-zinc-400 break-keep">{description}</span>
+            </dt>
+            <dd className="mt-0.5 text-base font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
+              {value == null ? <span className="text-xs font-normal">{t.unavailable}</span> : value.toFixed(1) + "%"}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+export function RiskDetailCard({ risk }: { risk: ObservedRisk }) {
+  const { locale } = useLanguage();
+  const t = stockDetailCopy[locale].riskDetail;
+  const days = risk.days ?? 0;
   const reliability =
     days >= 252 ? t.reliabilityNormal : days >= 200 ? t.reliabilityModerate : days >= 120 ? t.reliabilityLow : t.reliabilityInsufficient;
   return (
     <section className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 md:p-4">
-      <div className="flex items-baseline justify-between mb-2">
-        <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{t.title} <span className="text-[10px] font-normal text-zinc-400">{t.subtitle}</span></div>
-        <span className="text-[10px] text-zinc-600 dark:text-zinc-300 tabular-nums">{t.observedPrefix} {days}{t.observedSuffix} · {t.reliabilityPrefix} {reliability}</span>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 mb-2">
+        <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{t.title}</h3>
+        <span className="text-xs tabular-nums">{t.annualVol} <strong>{risk.annualStd == null ? t.unavailable : risk.annualStd.toFixed(1) + "%"}</strong></span>
+        {days > 0 && <span className="text-[11px] text-zinc-600 dark:text-zinc-300">{t.reliabilityPrefix} {reliability}</span>}
       </div>
-      <div className="grid grid-cols-3 gap-2 text-center">
-        <div className="rounded-md bg-zinc-50 dark:bg-zinc-800/50 p-2">
-          <div className="text-[10px] text-zinc-500 dark:text-zinc-400">{t.annualVol}</div>
-          <div className="text-sm font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">{annualStd != null ? annualStd.toFixed(1) + "%" : "—"}</div>
-        </div>
-        <div className="rounded-md bg-zinc-50 dark:bg-zinc-800/50 p-2">
-          <div className="text-[10px] text-zinc-500 dark:text-zinc-400">{t.maxDrawdown}</div>
-          <div className="text-sm font-semibold tabular-nums text-rose-600 dark:text-rose-400">{maxDrawdown != null ? maxDrawdown.toFixed(1) + "%" : "—"}</div>
-        </div>
-        <div className="rounded-md bg-zinc-50 dark:bg-zinc-800/50 p-2">
-          <div className="text-[10px] text-zinc-500 dark:text-zinc-400">{t.worstDay}</div>
-          <div className="text-sm font-semibold tabular-nums text-rose-600 dark:text-rose-400">{worstDay != null ? worstDay.toFixed(1) + "%" : "—"}</div>
-        </div>
-      </div>
+      <RiskObservations risk={risk} />
       <p className="text-[10px] text-zinc-600 dark:text-zinc-300 mt-2">{t.note}</p>
     </section>
   );

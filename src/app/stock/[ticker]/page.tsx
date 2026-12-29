@@ -674,14 +674,7 @@ export default async function StockDetailPage({ params }: PageProps) {
         </section>
 
         {/* 위험 상세 — 위험조정 점수와 별개로 실제 변동성·낙폭 (설계서 6.4) */}
-        {vs && (vs.annualStd != null || vs.maxDrawdown != null) ? (
-          <RiskDetailCard
-            days={vs.days ?? 0}
-            annualStd={vs.annualStd ?? null}
-            maxDrawdown={vs.maxDrawdown ?? null}
-            worstDay={vs.worstDay ?? null}
-          />
-        ) : null}
+        {scoreBasis.risk && <RiskDetailCard risk={scoreBasis.risk} />}
 
         {/* 같은 업종 비교(종합점수 순위 표) — 업종 대비 밸류 카드는 근거 탭(항상 노출)로 옮겨
             접근성을 높였고(Slice G), 여기서는 상세 순위 시각화만 유지한다. */}

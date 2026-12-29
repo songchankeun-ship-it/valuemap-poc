@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ScoreTooltip } from "@/components/ScoreTooltip";
 import { scoreColorOf } from "@/lib/scoreColor";
+import { RiskObservations } from "./StockDetailIntro";
 import { useLanguage } from "@/components/LanguageProvider";
 import { scoreBasisCopy, stockDetailCopy } from "@/lib/copy/stockDetail";
 import type { Locale } from "@/lib/i18n";
@@ -49,7 +50,7 @@ export function ScoreBasisBreakdown({ basis, valuationBasis }: { basis: ScoreBas
             <p className="text-xs font-semibold">{stockDetailCopy[locale].metricLabels.value} · {evidence.noValue}</p>
             <p className="text-xs text-[var(--muted)]">{evidence.noValueDetail}</p>
           </div>
-        ) : <BasisRow key={p.kind} part={p} locale={locale} showContribution={measured} />)}
+        ) : <BasisRow key={p.kind} part={p} locale={locale} showContribution={measured} risk={p.kind === "vol" ? basis.risk : null} />)}
       </div>
 
       <div className="border-t border-zinc-200 dark:border-zinc-800 pt-2.5">
@@ -62,7 +63,9 @@ export function ScoreBasisBreakdown({ basis, valuationBasis }: { basis: ScoreBas
   );
 }
 
-function BasisRow({ part, locale, showContribution }: { part: BasisPart; locale: Locale; showContribution: boolean }) {
+function BasisRow({ part, locale, showContribution, risk }: {
+  part: BasisPart; locale: Locale; showContribution: boolean; risk: ScoreBasis["risk"];
+}) {
   const t = scoreBasisCopy[locale];
   const label = stockDetailCopy[locale].metricLabels[part.kind];
   const v = part.score;
@@ -164,6 +167,7 @@ function BasisRow({ part, locale, showContribution }: { part: BasisPart; locale:
         </span>
         <span>{r.action}</span>
       </p>
+      {risk && (risk.maxDrawdown != null || risk.worstDay != null) && <RiskObservations risk={risk} />}
     </div>
   );
 }
