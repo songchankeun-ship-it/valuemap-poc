@@ -7,6 +7,12 @@ Path: C:\dev\OrnScore
 
 ## Operating Agreement
 
+### 2026-12-30 KST: low-PER search to same-sector comparison
+
+- Only /topics/low-per-stocks gets an inline example. Choose the closest displayed PER among existing canonical pairs with both members in the visible list, same known internal sector, measured ratios, positive ROE and no financial flags. No eligible pair means the original intro. Same list order, warnings, search metadata, three-stock CTA and analytics definitions. The new crawlable link goes to the curated page, not the top-three event.
+- The curated PER and ROE and direct comparison PER range now retain the list precision. On the Dec 29 snapshot, 055550 vs 105560 displayed 4.8 vs 4.8 and 8.4 vs 8.4; now 4.78 vs 4.77 and 8.36 vs 8.39. No market data or scoring changes.
+- Local: offline 25/25 including build, routes 6/6 excluding performance, test:theme-authority, test:comparison-pages, test:comparison-language, test:compare-entry, SEO contract/stability and locale passed. Checked 9 topics and 7 curated pairs at 320/390/1440px, plus the linked direct comparison. Treat this topic separately from the Dec 28 topic cohort. Check the selected pair again on each snapshot; page totals alone cannot attribute conversions.
+
 ### 2026-12-29 KST: separate risk-adjusted performance from observed losses
 
 - A low Sharpe percentile does not imply high volatility. On the Dec 28 snapshot, 37 of 56 stocks scoring under 40 had below-median annualized volatility. The score breakdown and summary now show peak-to-trough drawdown and worst daily return separately from the inputs to the score. Both use the same published close window, not the selected chart range. Missing values are not zeros.

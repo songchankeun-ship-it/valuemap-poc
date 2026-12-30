@@ -140,9 +140,9 @@ function buildMetrics(sa: RealStock, sb: RealStock): ComparisonMetric[] {
     metricRow("flow", "거래활성도", "최근 거래량 활성도(0~100)", scoreValue(sa.flow), scoreValue(sb.flow), n.a, n.b),
     metricRow("value", "밸류", "이익·자산 대비 저평가 정도(0~100)", valuationValue(sa), valuationValue(sb), n.a, n.b),
     metricRow("vol", "위험조정", "변동성 대비 수익 안정성(0~100)", scoreValue(sa.vol), scoreValue(sb.vol), n.a, n.b),
-    metricRow("per", "PER", "주가수익비율(배)", ratioValue(sa.per, 1, "배"), ratioValue(sb.per, 1, "배"), n.a, n.b),
+    metricRow("per", "PER", "주가수익비율(배)", ratioValue(sa.per, 2, "배"), ratioValue(sb.per, 2, "배"), n.a, n.b),
     metricRow("pbr", "PBR", "주가순자산비율(배)", ratioValue(sa.pbr, 2, "배"), ratioValue(sb.pbr, 2, "배"), n.a, n.b),
-    metricRow("roe", "ROE", "자기자본이익률(%)", ratioValue(sa.roe, 1, "%"), ratioValue(sb.roe, 1, "%"), n.a, n.b),
+    metricRow("roe", "ROE", "자기자본이익률(%)", ratioValue(sa.roe, 2, "%"), ratioValue(sb.roe, 2, "%"), n.a, n.b),
     metricRow("dividendYield", "배당수익률", "연 배당수익률(%)", ratioValue(sa.dividendYield, 1, "%"), ratioValue(sb.dividendYield, 1, "%"), n.a, n.b),
     metricRow("marketCap", "시가총액", "발행주식 × 현재가", marketCapValue(sa.marketCap), marketCapValue(sb.marketCap), n.a, n.b),
   ];

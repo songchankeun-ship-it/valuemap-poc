@@ -8,7 +8,7 @@ import { financialEvidenceCopy } from "@/lib/financialEvidence";
 import { sectorOf } from "@/lib/sector";
 import { getSeoTopic, seoTopics } from "@/lib/seoTopics";
 import { metricKeywords, stockDiscoveryKeywords, trustKeywords, uniqueKeywords } from "@/lib/seoKeywords";
-import { buildTopicCompareStart } from "@/lib/topicCompare";
+import { buildTopicCompareStart, lowPerExample } from "@/lib/topicCompare";
 
 export const revalidate = 3600;
 
@@ -76,6 +76,7 @@ export default async function TopicPage({ params }: PageProps) {
   if (!topic) notFound();
 
   const stocks = topic.stockSelector();
+  const peer = topic.slug === "low-per-stocks" ? lowPerExample(stocks) : null;
   const flagged = stocks.filter(isSuspect).length;
   const compareStart = buildTopicCompareStart(stocks);
   const relatedTopics = seoTopics
@@ -142,13 +143,52 @@ export default async function TopicPage({ params }: PageProps) {
           <h1 className="text-2xl font-semibold tracking-normal text-zinc-950 dark:text-zinc-50 md:text-3xl">
             {topic.h1}
           </h1>
-          <p className="max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-300">
-            {topic.intro}
-          </p>
+          {peer ? (
+            <section aria-labelledby="peer-heading" className="max-w-xl">
+              <div className="flex items-center justify-between gap-2">
+                <h2 id="peer-heading" className="break-keep text-[13px] font-semibold sm:text-base">
+                  {peer.sector} 두 종목, PER {peer.gap === 0 ? "동일" : `차이 ${peer.gap.toFixed(2)}배`}
+                </h2>
+                <Link
+                  href={`/compare/${peer.slug}`}
+                  prefetch={false}
+                  aria-label={`두 종목 비교: ${peer.stocks[0].name} vs ${peer.stocks[1].name}`}
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs font-semibold text-blue-700 hover:underline focus-visible:outline-2 dark:text-blue-300"
+                >
+                  두 종목 비교 <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <table aria-labelledby="peer-heading" className="w-full text-right text-xs tabular-nums sm:text-sm">
+                <thead className="text-zinc-600 dark:text-zinc-400">
+                  <tr>
+                    <th scope="col" className="text-left font-medium">종목</th>
+                    <th scope="col" className="font-medium">PER</th>
+                    <th scope="col" className="font-medium">PBR</th>
+                    <th scope="col" className="font-medium">ROE</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {peer.stocks.map((s) => (
+                    <tr key={s.ticker} className="border-t border-zinc-200 dark:border-zinc-800">
+                      <th scope="row" className="py-1 text-left font-semibold [overflow-wrap:anywhere]">{s.name}</th>
+                      <td className="pl-1 font-semibold">{formatNumber(s.per, "배")}</td>
+                      <td className="pl-1">{formatNumber(s.pbr, "배")}</td>
+                      <td className="pl-1">{formatNumber(s.roe, "%")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          ) : (
+            <p className="max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+              {topic.intro}
+            </p>
+          )}
         </div>
         <aside className="border-l-2 border-amber-500 pl-3 text-xs leading-5 text-zinc-700 dark:text-zinc-300">
           <strong className="block font-semibold text-zinc-950 dark:text-zinc-50">{financialEvidenceCopy.ko.financialPeriod}</strong>
-          PER·PBR·ROE·배당수익률은 저장된 값입니다. 종가가 바뀌어도 매일 다시 계산하지 않습니다.
+          {peer ? "재무 지표는 매일 갱신되지 않습니다. 낮은 PER은 일회성 이익 때문일 수도 있습니다."
+            : "PER·PBR·ROE·배당수익률은 저장된 값입니다. 종가가 바뀌어도 매일 다시 계산하지 않습니다."}
         </aside>
       </section>
 
@@ -156,7 +196,7 @@ export default async function TopicPage({ params }: PageProps) {
         <div className="flex flex-wrap items-center justify-between gap-2 py-3">
           <div>
             <h2 id="candidates" className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
-              {topic.selectionLabel}
+              {peer ? "PER 낮은 순 (0배 초과)" : topic.selectionLabel}
             </h2>
             <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
               분석 {dataMetadata.count}개 중 {stocks.length}개 표시
@@ -272,7 +312,7 @@ export default async function TopicPage({ params }: PageProps) {
             data-analytics-topic={topic.slug}
             className="inline-flex min-h-11 items-center gap-1 font-medium text-blue-700 hover:underline dark:text-blue-400"
           >
-            전체 탐색
+            {topic.slug === "low-per-stocks" ? "전체 종목 보기 (종합점수순)" : "전체 탐색"}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
@@ -281,6 +321,7 @@ export default async function TopicPage({ params }: PageProps) {
       <section className="grid gap-3 md:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="rounded-md border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/40">
           <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">이 화면을 보는 방법</h2>
+          {peer && <p className="mt-2 text-xs leading-6 text-zinc-700 dark:text-zinc-300">{topic.intro}</p>}
           {flagged > 0 && (
             <p className="mt-2 text-xs leading-6 text-amber-800 dark:text-amber-300">
               검증보류 종목에는 이례적으로 높거나 낮은 재무 수치가 있습니다. 종목 상세에서 해당 지표와 공시를 먼저 확인하세요.

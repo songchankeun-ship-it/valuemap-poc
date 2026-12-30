@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { buildTopicCompareStart, TOPIC_COMPARE_LIMIT } from "../src/lib/topicCompare";
+import { buildTopicCompareStart, lowPerExample, TOPIC_COMPARE_LIMIT } from "../src/lib/topicCompare";
 import { sanitizeClickProps } from "../src/lib/clickAnalytics";
 import { FUNNEL_STAGE_DEFS, GROWTH_OUTCOME_DEFS } from "../src/lib/adminTrafficMetrics";
 
@@ -21,6 +21,22 @@ assert.deepEqual(
   },
 );
 assert.equal(buildTopicCompareStart([{ ticker: "005930" }, { ticker: "bad" }]), null);
+
+const bank = { ticker: "105560", name: "KB금융", themes: ["은행"], per: 4.77, pbr: 0.36, roe: 8.39 };
+const peer = { ...bank, ticker: "055550", name: "신한지주", per: 4.78 };
+const other = { ...bank, ticker: "086790", name: "하나금융지주", per: 3.74 };
+assert.deepEqual(lowPerExample([other, bank, peer]), {
+  slug: "055550-vs-105560", sector: "금융", stocks: [peer, bank], gap: 0.01,
+});
+assert.equal(lowPerExample([peer, other]), null, "do not invent an unlisted pair");
+assert.equal(lowPerExample([bank, bank]), null);
+assert.equal(lowPerExample([bank, { ...peer, per: bank.per }])?.gap, 0);
+assert.equal(lowPerExample([bank, { ...peer, themes: ["자동차"] }]), null);
+assert.equal(lowPerExample([{ ...bank, themes: [] }, { ...peer, themes: [] }]), null);
+for (const bad of [{ per: 0.33 }, { per: 0 }, { pbr: NaN }, { pbr: 0 }, { roe: 80 },
+  { roe: Infinity }, { roe: 0 }, { valueNA: true }]) {
+  assert.equal(lowPerExample([bank, { ...peer, ...bad }]), null);
+}
 
 assert.deepEqual(
   sanitizeClickProps("topic_compare_start", {

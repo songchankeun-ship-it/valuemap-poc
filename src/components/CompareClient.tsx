@@ -582,8 +582,10 @@ export function CompareClient({
   // "먼저 무엇을 비교하는지" 프레임 — 표를 보기 전에 이 묶음의 성격을 한 줄로 짚어준다(비자문·사실).
   const compareSectors = Array.from(new Set(stocks.map((s) => sectorOf(s.themes, s.ticker))));
   const sameSector = compareSectors.length === 1;
-  const perValues = stocks.map((s) => s.per).filter((v) => v > 0);
-  const perRange = perValues.length >= 2 ? { min: Math.min(...perValues), max: Math.max(...perValues) } : null;
+  const perValues = stocks.map((s) => s.per).filter((v) => Number.isFinite(v) && v > 0);
+  const perRange = perValues.length >= 2
+    ? [...new Set([Math.min(...perValues).toFixed(2), Math.max(...perValues).toFixed(2)])].join("~")
+    : null;
   const withDisclosures = stocks.filter((s) => (disclosureByTicker[s.ticker]?.length ?? 0) > 0).length;
   const flaggedCount = stocks.filter((s) => isSuspect(s) || getDataWarnings(s).length > 0).length;
 
@@ -608,7 +610,7 @@ export function CompareClient({
           <p className="text-xs text-[var(--muted)]">{financialEvidenceCopy.ko.priceBasis} · {priceBasisDate}</p>
           <p className="text-xs text-[var(--muted)]">
             {sameSector ? compareSectors[0] : "업종 혼합 · PER·PBR은 업종 차이 고려"}
-            {perRange ? ` · PER ${perRange.min.toFixed(1)}~${perRange.max.toFixed(1)}배` : ""}
+            {perRange ? ` · PER ${perRange}배` : ""}
           </p>
         </div>
         <div className="research-comparison-actions">

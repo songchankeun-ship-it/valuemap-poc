@@ -61,6 +61,13 @@ for (const slug of EXPECTED_SLUGS) {
   const r = resolveComparison(slug);
   check(`1 resolve ${slug} → both real stocks`, !!r && !!r.a.ticker && !!r.b.ticker && r.a.ticker !== r.b.ticker);
   check(`1 resolve ${slug} → 10 metric rows`, !!r && r.metrics.length === 10);
+  for (const m of r?.metrics ?? []) {
+    if (!["per", "pbr", "roe"].includes(m.key)) continue;
+    for (const v of [m.a, m.b]) {
+      check(`1 ${slug} ${m.key} matches topic precision`,
+        v.display === (v.valid ? v.raw.toFixed(2) + (m.key === "roe" ? "%" : "배") : "—"));
+    }
+  }
   check(`1 resolve ${slug} → interactive href carries both tickers`, !!r && r.interactiveHref.includes(slug.split("-vs-")[0]) && r.interactiveHref.includes(slug.split("-vs-")[1]) && r.interactiveHref.startsWith("/compare?stocks="));
 }
 
